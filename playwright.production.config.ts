@@ -21,7 +21,11 @@ const webkitExecutable = existsSync(webkit.executablePath())
 export default defineConfig({
   testDir: "./tests",
   outputDir: "./test-results/production",
-  testMatch: "production-styles.spec.ts",
+  testMatch: [
+    "production-styles.spec.ts",
+    "notification-transition.spec.ts",
+    "popover-resize.spec.ts",
+  ],
   fullyParallel: true,
   workers: process.env.CI ? 2 : 3,
   timeout: 60_000,

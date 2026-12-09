@@ -318,9 +318,19 @@ export function Popover({
     };
     panel.addEventListener("toggle", nativeToggle);
     const reposition = () => position();
+    let resizeFrame = 0;
+    const repositionAfterResize = () => {
+      if (resizeFrame) return;
+      // Positioning can change this panel's max-height. Defer those writes
+      // until the next frame instead of resizing a target during RO delivery.
+      resizeFrame = requestAnimationFrame(() => {
+        resizeFrame = 0;
+        if (openRef.current) position();
+      });
+    };
     const observer =
       typeof ResizeObserver === "function"
-        ? new ResizeObserver(reposition)
+        ? new ResizeObserver(repositionAfterResize)
         : undefined;
     observer?.observe(panel);
     if (triggerRef.current) observer?.observe(triggerRef.current);
@@ -333,6 +343,7 @@ export function Popover({
     window.visualViewport?.addEventListener("scroll", reposition);
     return () => {
       observer?.disconnect();
+      cancelAnimationFrame(resizeFrame);
       const stackIndex = activePopovers.indexOf(panel);
       if (stackIndex >= 0) activePopovers.splice(stackIndex, 1);
       panel.removeEventListener("toggle", nativeToggle);
