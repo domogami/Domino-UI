@@ -12,7 +12,7 @@
   margin: 28px 0 40px;
   border: 1px solid var(--dm-border);
   border-radius: var(--dm-radius);
-  overflow: hidden;
+  overflow: visible;
   background: var(--dm-surface);
 }
 .layers-hero-copy {
@@ -74,22 +74,6 @@
 .layers-incoming {
   margin-block: 10px 0;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .layers-incoming {
-    animation: dm-layer-arrive var(--dm-layer-duration) var(--dm-layer-easing)
-      both;
-  }
-}
-@keyframes dm-layer-arrive {
-  from {
-    opacity: 0.2;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
 .layers-queue-controls {
   display: flex;
   align-items: center;
@@ -109,6 +93,17 @@
 .layers-queue-controls button:disabled {
   opacity: 0.4;
   cursor: default;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .layers-queue-controls button {
+    transition:
+      transform 120ms var(--dm-layer-easing),
+      background-color 120ms;
+  }
+  .layers-queue-controls button:not(:disabled):active {
+    transform: scale(0.92);
+    background: color-mix(in srgb, var(--dm-accent) 12%, var(--dm-surface));
+  }
 }
 .layers-queue-controls button > svg {
   width: 14px;

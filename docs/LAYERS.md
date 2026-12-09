@@ -153,6 +153,32 @@ export default function NotebookLayers() {
 
 Native article attributes and a forwarded `HTMLElement` ref are supported. The title supplies its accessible name unless the consumer provides `aria-label` or `aria-labelledby`. Custom icons are decorative; put any essential meaning in the title or body. Place the component in an application-owned live region only when delivery genuinely needs an announcement; do not announce an entire inbox on every render.
 
+### NotificationTransition
+
+Wrap the currently selected card in `NotificationTransition` to reuse the Layers tray's paper exchange. Keep the wrapper mounted and change `transitionKey` to the item's stable ID. `direction="next"` brings the next sheet from the right while the old sheet leaves to the left; `"previous"` mirrors it. `"dismiss"` flicks the old sheet up and right. A small rotation, a slight overshoot, and a quick settle give the movement its paper character. The first item is immediately readable without an entrance.
+
+```tsx
+import { Button, NotificationCard, NotificationTransition } from "@domlee/ui";
+
+// Your queue supplies note, notes, direction, and dismiss.
+<NotificationTransition transitionKey={note.id} direction={direction}>
+  <NotificationCard
+    source={note.source}
+    title={note.title}
+    count={notes.length}
+    actions={<Button onClick={dismiss}>Dismiss note</Button>}
+  >
+    <p>{note.body}</p>
+  </NotificationCard>
+</NotificationTransition>;
+```
+
+Keep navigation controls outside the wrapper so their DOM and focus stay stable. Pass an empty-state element with its own `transitionKey` when the queue becomes empty; a refill button can then participate in the same exchange. The host owns queue updates, direction, delivery, and announcements. Content or color changes under the same key update without replaying.
+
+The incoming sheet settles in **300ms**, and the old sheet exits in **180ms**. Both run together, with at most one departing sheet. Rapid navigation updates the selected content immediately and retargets a returning sheet from its current painted pose. The outgoing sheet is temporarily `inert`, hidden from assistive technology, and excluded from native tap enhancement. If focus was inside that sheet, the same named control in the new sheet receives it, falling back to its first available control. Focus on navigation or elsewhere stays put.
+
+Height differences ease over the exchange instead of snapping the navigation. `quiet` and `prefers-reduced-motion` use the immediate, finished state, including a preference change during motion. Browsers without Web Animations render the selected item immediately. Server-rendered output contains only the current content. Native `div` attributes, `className`, and `style` pass through; preserve visible overflow around the wrapper so the moving corners remain visible. Canonical `notification-duration` and `notification-exit-duration` tokens control the shared timings.
+
 ### Popover
 
 Supply one focusable `trigger` that forwards its ref to a DOM element, plus `children`. Domino's `Button` works directly. Use `title` for a visible accessible name, or `label` if there is no title. Optional `description`, `eyebrow`, `footer`, and `closeLabel` customize the surrounding content. `side` is `"top"` or `"bottom"`; `align` is `"start"`, `"center"`, or `"end"`.

@@ -1,7 +1,10 @@
 import { useRef, useState, type MouseEvent } from "react";
 import { Button, Checkbox, Dialog, Input, Switch } from "../lib/components";
 import { Popover } from "../lib/popover";
-import { NotificationCard } from "../lib/notification-card";
+import {
+  NotificationCard,
+  NotificationTransition,
+} from "../lib/notification-card";
 import { HandwrittenNote, SketchArrow } from "../lib/brand";
 import { Chevron } from "../lib/chevron";
 import { Icon } from "../Icons";
@@ -68,6 +71,9 @@ export function NotebookLayers() {
 export function LayersPage({ copy }: { copy: (text: string) => void }) {
   const [notes, setNotes] = useState(initialNotes);
   const [index, setIndex] = useState(0);
+  const [direction, setDirection] = useState<"next" | "previous" | "dismiss">(
+    "next",
+  );
   const [ink, setInk] = useState(true);
   const [editorOpen, setEditorOpen] = useState(false);
   const [pinned, setPinned] = useState(false);
@@ -80,6 +86,7 @@ export function LayersPage({ copy }: { copy: (text: string) => void }) {
   };
   const note = notes[index];
   const dismiss = () => {
+    setDirection("dismiss");
     setNotes((items) => items.filter((_, i) => i !== index));
     setIndex((value) => Math.max(0, Math.min(value, notes.length - 2)));
   };
@@ -123,11 +130,13 @@ export function LayersPage({ copy }: { copy: (text: string) => void }) {
             <span>THE INCOMING TRAY</span>
             <span>LOCAL DEMO</span>
           </div>
-          {note ? (
-            <>
+          <NotificationTransition
+            className="layers-incoming"
+            transitionKey={note?.id ?? "empty"}
+            direction={direction}
+          >
+            {note ? (
               <NotificationCard
-                key={note.id}
-                className="layers-incoming"
                 source={note.source}
                 title={note.title}
                 time={note.time}
@@ -147,55 +156,60 @@ export function LayersPage({ copy }: { copy: (text: string) => void }) {
               >
                 <p>{note.body}</p>
               </NotificationCard>
-              <div
-                className="layers-queue-controls"
-                role="group"
-                aria-label="Notification queue"
-              >
-                <button
-                  type="button"
-                  aria-label="Previous notification"
-                  disabled={notes.length < 2}
-                  onClick={() =>
-                    setIndex(
-                      (value) => (value - 1 + notes.length) % notes.length,
-                    )
-                  }
+            ) : (
+              <div className="layers-empty">
+                <Icon name="leaf" size={32} />
+                <h3>All caught up.</h3>
+                <HandwrittenNote animate={false}>
+                  room for what comes next
+                </HandwrittenNote>
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  onClick={() => {
+                    setDirection("next");
+                    setNotes(initialNotes);
+                    setIndex(0);
+                  }}
                 >
-                  <Chevron direction="left" />
-                </button>
-                <span>
-                  {index + 1} <i>/</i> {notes.length}
-                </span>
-                <button
-                  type="button"
-                  aria-label="Next notification"
-                  disabled={notes.length < 2}
-                  onClick={() =>
-                    setIndex((value) => (value + 1) % notes.length)
-                  }
-                >
-                  <Chevron direction="right" />
-                </button>
+                  Refill the tray
+                </Button>
               </div>
-            </>
-          ) : (
-            <div className="layers-empty">
-              <Icon name="leaf" size={32} />
-              <h3>All caught up.</h3>
-              <HandwrittenNote animate={false}>
-                room for what comes next
-              </HandwrittenNote>
-              <Button
-                size="sm"
-                variant="secondary"
+            )}
+          </NotificationTransition>
+          {note && (
+            <div
+              className="layers-queue-controls"
+              role="group"
+              aria-label="Notification queue"
+            >
+              <button
+                type="button"
+                aria-label="Previous notification"
+                disabled={notes.length < 2}
                 onClick={() => {
-                  setNotes(initialNotes);
-                  setIndex(0);
+                  setDirection("previous");
+                  setIndex(
+                    (value) => (value - 1 + notes.length) % notes.length,
+                  );
                 }}
               >
-                Refill the tray
-              </Button>
+                <Chevron direction="left" />
+              </button>
+              <span>
+                {index + 1} <i>/</i> {notes.length}
+              </span>
+              <button
+                type="button"
+                aria-label="Next notification"
+                disabled={notes.length < 2}
+                onClick={() => {
+                  setDirection("next");
+                  setIndex((value) => (value + 1) % notes.length);
+                }}
+              >
+                <Chevron direction="right" />
+              </button>
             </div>
           )}
         </div>

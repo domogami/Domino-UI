@@ -1,5 +1,9 @@
 import { forwardRef, useId, type HTMLAttributes, type ReactNode } from "react";
 import "./notification-card.css";
+export {
+  NotificationTransition,
+  type NotificationTransitionProps,
+} from "./notification-transition";
 
 export interface NotificationCardProps extends Omit<
   HTMLAttributes<HTMLElement>,

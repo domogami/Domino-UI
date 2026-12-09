@@ -1,0 +1,31 @@
+.dm-notification-transition {
+  position: relative;
+  isolation: isolate;
+  inline-size: min(100%, 28rem);
+  min-inline-size: 0;
+  overflow: visible;
+}
+.dm-notification-transition__panel {
+  inline-size: 100%;
+  min-inline-size: 0;
+  transform-origin: 50% 80%;
+}
+.dm-notification-transition__panel[data-slot="current"] {
+  position: relative;
+  z-index: 2;
+}
+.dm-notification-transition__panel[data-slot="departing"] {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+}
+.dm-notification-transition__panel > .dm-notification-card {
+  inline-size: 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dm-notification-transition__panel[data-slot="departing"] {
+    display: none;
+  }
+}

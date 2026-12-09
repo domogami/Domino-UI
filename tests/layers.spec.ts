@@ -4,7 +4,9 @@ test("the notification tray navigates, dismisses the real queue, and can start a
   page,
 }) => {
   await page.goto("/#layers");
-  const card = page.locator(".layers-stage .dm-notification-card");
+  const card = page.locator(
+    '.layers-stage [data-slot="current"] .dm-notification-card',
+  );
   await expect(card).toHaveAccessibleName("A small idea is ready to grow.");
   await expect(card.getByText("3 in queue")).toBeVisible();
   expect(
@@ -57,7 +59,9 @@ for (const theme of ["light", "hybrid", "dark"]) {
       .getByRole("button", { name: `${theme} theme`, exact: false })
       .click();
     await page.evaluate(() => document.fonts.ready);
-    const card = page.locator(".layers-stage .dm-notification-card");
+    const card = page.locator(
+      '.layers-stage [data-slot="current"] .dm-notification-card',
+    );
     const header = card.locator(".dm-notification-card__header");
     const colors = await header.evaluate((element) => ({
       background: getComputedStyle(element).backgroundColor,

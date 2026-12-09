@@ -1,5 +1,5 @@
 /* GENERATED from tokens/system.json — Domino UI 0.1.0.
-   Source SHA-256: 3833324a942ed060e58100d7cbca892f6ca907d8633067c64d82ed1a51c38091
+   Source SHA-256: 6cf51b0af859c777ad7143f14608542b15d5fcacb58222a8bf70b10ffdb1cecb
    Edit the canonical source, then run npm run build:system. */
 :root {
   --dm-grid-size: 32px;
@@ -62,6 +62,8 @@
   --dm-ribbon-label-duration: 320ms;
   --dm-ribbon-stagger: 80ms;
   --dm-layer-duration: 240ms;
+  --dm-notification-duration: 300ms;
+  --dm-notification-exit-duration: 180ms;
   --dm-dialog-duration: 360ms;
   --dm-dialog-exit-duration: 240ms;
   --dm-polaroid-duration: 480ms;
@@ -160,6 +162,8 @@
   --dm-ribbon-label-duration: 320ms;
   --dm-ribbon-stagger: 80ms;
   --dm-layer-duration: 240ms;
+  --dm-notification-duration: 300ms;
+  --dm-notification-exit-duration: 180ms;
   --dm-dialog-duration: 360ms;
   --dm-dialog-exit-duration: 240ms;
   --dm-polaroid-duration: 480ms;
@@ -258,6 +262,8 @@
   --dm-ribbon-label-duration: 320ms;
   --dm-ribbon-stagger: 80ms;
   --dm-layer-duration: 240ms;
+  --dm-notification-duration: 300ms;
+  --dm-notification-exit-duration: 180ms;
   --dm-dialog-duration: 360ms;
   --dm-dialog-exit-duration: 240ms;
   --dm-polaroid-duration: 480ms;
@@ -356,6 +362,8 @@
   --dm-ribbon-label-duration: 320ms;
   --dm-ribbon-stagger: 80ms;
   --dm-layer-duration: 240ms;
+  --dm-notification-duration: 300ms;
+  --dm-notification-exit-duration: 180ms;
   --dm-dialog-duration: 360ms;
   --dm-dialog-exit-duration: 240ms;
   --dm-polaroid-duration: 480ms;
