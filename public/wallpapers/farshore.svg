@@ -9,13 +9,33 @@
     <clipPath id="tide-mask">
       <circle cx="774" cy="287" r="87" fill="#fff" opacity="1"/>
     </clipPath>
+    <linearGradient id="lantern-light" gradientUnits="userSpaceOnUse" x1="221" y1="257" x2="640" y2="363">
+      <stop stop-color="#ffe2a3" stop-opacity=".52"/>
+      <stop offset=".18" stop-color="#ffda91" stop-opacity=".34"/>
+      <stop offset=".47" stop-color="#ffd18a" stop-opacity=".19"/>
+      <stop offset=".76" stop-color="#ffcd80" stop-opacity=".065"/>
+      <stop offset="1" stop-color="#ffcd80" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="lantern-halo" gradientUnits="userSpaceOnUse" cx="211" cy="256" r="57">
+      <stop stop-color="#ffe7a9" stop-opacity=".28"/>
+      <stop offset=".46" stop-color="#ffbd59" stop-opacity=".085"/>
+      <stop offset="1" stop-color="#f6a94f" stop-opacity="0"/>
+    </radialGradient>
   </defs>
   <rect x="-3" y="-3" width="957" height="675" fill="#070f13"/>
   <rect x="-3" y="-3" width="957" height="675" fill="url(#notebook)"/>
-  <g id="beam">
-    <path d="M223 248L584 307 570 383 220 266Z" fill="#f6cb80" opacity="0.067"/>
-    <path d="M223 250L537 310 522 359 220 265Z" fill="#f1c273" opacity="0.096"/>
-    <path d="M223 255L401 289 393 308 220 262Z" fill="#f8ce8a" opacity="0.129"/>
+  <g id="beam" fill="url(#lantern-light)">
+    <path d="M218 245 680 302 680 427 218 266Z" fill-opacity=".4"/>
+    <path d="M218 249 680 329 680 407 218 264Z" fill-opacity=".62"/>
+    <path d="M218 254 680 350 680 387 218 261Z" fill-opacity=".5"/>
+    <circle cx="211" cy="256" r="57" fill="url(#lantern-halo)"/>
+    <g fill="#ffda91">
+      <circle cx="383" cy="303" r="1.2" opacity=".54"/>
+      <circle cx="398" cy="294" r=".7" opacity=".5"/>
+      <circle cx="466" cy="307" r="1" opacity=".74"/>
+      <circle cx="529" cy="346" r="1.25" opacity=".75"/>
+      <use xlink:href="#glint" transform="translate(550 335) scale(.58)"/>
+    </g>
   </g>
   <g id="tide-moon">
     <circle cx="774" cy="287" r="87" fill="#78bfb5" opacity="1"/>

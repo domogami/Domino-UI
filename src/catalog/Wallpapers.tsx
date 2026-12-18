@@ -34,7 +34,11 @@ const landscapes: Scene[] = [
     "Balloon",
     "Striped balloons drift above the last clouds of the day.",
   ],
-  ["afterglow", "Afterglow", "A marble skips between islands in the sky."],
+  [
+    "afterglow",
+    "Afterglow",
+    "Golden leaves drift from a windswept tree on a floating island.",
+  ],
 ];
 const focus: Scene[] = [
   ["work", "Work", "A paper plane takes off from an open notebook."],
