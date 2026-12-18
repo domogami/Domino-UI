@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="5459" height="3840" viewBox="0 0 951 669" preserveAspectRatio="xMidYMid slice">
+  <title>Nightfold &#xB7; Observatory</title>
+  <desc>A brass telescope follows a comet as a paper crane glides past a ringed planet.</desc>
+  <defs>
+    <pattern id="notebook" width="32" height="32" patternUnits="userSpaceOnUse" x="11.5" y="14.5">
+      <circle cx="16" cy="16" r=".8" fill="#efe7d7" fill-opacity="0.103"/>
+    </pattern>
+    <path id="glint" d="M0 -7.5 C.74 -1.3 1.3 -.74 7.5 0 C1.3 .74 .74 1.3 0 7.5 C-.74 1.3 -1.3 .74 -7.5 0 C-1.3 -.74 -.74 -1.3 0 -7.5Z"/>
+    <clipPath id="globe">
+      <circle cx="0" cy="0" r="78" fill="#fff" opacity="1"/>
+    </clipPath>
+  </defs>
+  <rect x="-3" y="-3" width="957" height="675" fill="#080c16"/>
+  <rect x="-3" y="-3" width="957" height="675" fill="url(#notebook)"/>
+  <g id="night-ridges">
+    <path d="M-6 421L79 463 316 395 361 387 461 453 503 437 586 484 751 504 857 458 960 472V676H-6Z" fill="#17243a" opacity="1"/>
+    <path d="M-6 495L175 431 302 474 409 448 605 530 682 505 752 539 858 521 959 437V680H-6Z" fill="#101c2c" opacity="1"/>
+    <path d="M-6 482Q109 391 226 397C360 404 437 514 579 544C697 570 875 530 959 499V680H-6Z" fill="#263450" opacity="1"/>
+    <path d="M-6 482Q90 455 136 455T315 482Q355 494 374 498Q495 517 579 544C697 570 875 530 959 499V676H-6Z" fill="#1b2944" opacity="1"/>
+    <path d="M-5 476L100 478 261 510 316 502 431 546 645 583 680 574 716 582 882 535 956 537V679H-5Z" fill="#0d1422" opacity="1"/>
+    <path d="M-4 550Q139 507 328 568T653 612T956 552V680H-4Z" fill="#060a12" opacity="1"/>
+  </g>
+  <g id="observatory">
+    <rect x="141" y="337" width="149" height="68" fill="#617897"/>
+    <ellipse cx="215.5" cy="405" rx="74.5" ry="12" fill="#617897"/>
+    <path d="M142 343V406Q160 417 208 416V358Z" fill="#354663" opacity="1"/>
+    <path d="M234 346V415Q260 415 278 411V346Z" fill="#7692af" opacity="1"/>
+    <path d="M141 340H290V365Q216 383 141 365Z" fill="#21304c" opacity="1"/>
+    <path d="M141 355H290V362Q216 380 141 362Z" fill="#354663" opacity="1"/>
+    <rect x="151" y="373" width="5" height="15" fill="#1c2b46"/>
+    <rect x="163" y="376" width="7" height="15" fill="#1c2b46"/>
+    <rect x="164" y="378" width="6" height="10" fill="#ffd28b"/>
+    <rect x="178" y="379" width="8" height="15" fill="#1c2b46"/>
+    <rect x="202" y="381" width="9" height="15" fill="#1c2b46"/>
+    <rect x="203" y="383" width="8" height="10" fill="#ffd28b"/>
+    <rect x="221" y="381" width="9" height="15" fill="#1c2b46"/>
+    <rect x="222" y="383" width="8" height="10" fill="#ffd28b"/>
+    <rect x="240" y="380" width="9" height="15" fill="#1c2b46"/>
+    <rect x="241" y="382" width="8" height="10" fill="#ffd28b"/>
+    <rect x="264" y="378" width="7" height="15" fill="#1c2b46"/>
+    <rect x="279" y="374" width="5" height="15" fill="#1c2b46"/>
+    <rect x="280" y="376" width="4" height="10" fill="#ffd28b"/>
+    <ellipse cx="215.5" cy="347" rx="83" ry="13" fill="#182839"/>
+    <rect x="132.5" y="340" width="166" height="7" fill="#263753"/>
+    <ellipse cx="215.5" cy="340" rx="83" ry="13" fill="#a5b7c5"/>
+    <path d="M137 340A78.5 78.5 0 0 1 294 340Q216 361 137 340Z" fill="#93acc3" opacity="1"/>
+    <path d="M137 340A78.5 78.5 0 0 1 221 261.7Q183 279 180 348Q147 344 137 340Z" fill="#4d668b" opacity="1"/>
+    <path d="M180 348Q183 279 221 261.7Q201 286 211 350.5Z" fill="#7691af" opacity="1"/>
+    <path d="M232 263Q263 292 258 349Q276 346 291 341Q287 286 232 263Z" fill="#c5cfcd" opacity="1"/>
+    <path d="M222 262Q246 290 237 350Q259 349 282 343Q286 286 235 264Z" fill="#1e2e4c" opacity="1"/>
+    <path d="M222 262Q246 290 237 350L246 350Q255 291 222 262Z" fill="#111d30" opacity="1"/>
+    <g id="telescope" transform="translate(257 312) rotate(-29)">
+      <rect x="-14" y="-9" width="53" height="18" fill="#c59056"/>
+      <rect x="-14" y="-9" width="17" height="18" fill="#98573f"/>
+      <rect x="10" y="-14" width="75" height="28" fill="#7493b3"/>
+      <rect x="10" y="-14" width="75" height="11" fill="#c4d4d9"/>
+      <rect x="10" y="-15.5" width="6" height="31" fill="#deaa68"/>
+      <rect x="47" y="-15.5" width="6" height="31" fill="#344569"/>
+      <rect x="70" y="-18" width="23" height="36" fill="#ba7545"/>
+      <rect x="70" y="-18" width="23" height="15" fill="#f5bb69"/>
+      <rect x="89" y="-19.5" width="7" height="39" fill="#f7d69d"/>
+      <ellipse cx="96" cy="0" rx="6" ry="19.5" fill="#344568"/>
+      <ellipse cx="97" cy="0" rx="4.1" ry="15.5" fill="#172841"/>
+      <ellipse cx="98" cy="-3" rx="1.4" ry="7.5" fill="#b8e0e4"/>
+    </g>
+    <path d="M223 307H240 Q241 330 238 343H223Z" fill="#93acc3" opacity="1"/>
+    <path d="M240 307H248Q249 330 247 343L238 343Q241 330 240 307Z" fill="#111d30" opacity="1"/>
+    <path d="M139 340 Q203 360 292 340" fill="none" stroke="#eff0da" stroke-width="1" stroke-opacity="0.64" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="meteors">
+    <path d="M392 236Q439 209 480 206Q436 213 392 239Z" fill="#edd09c" opacity="1"/>
+    <path d="M414 232 Q439 220 457 217" fill="none" stroke="#f4c87b" stroke-width="0.85" stroke-opacity="0.56" stroke-linecap="round" stroke-linejoin="round"/>
+    <use xlink:href="#glint" transform="translate(388 240) scale(1.08)" fill="#ffe3ab"/>
+    <use xlink:href="#glint" transform="translate(107 284) scale(0.56)" fill="#a6bfdb"/>
+    <use xlink:href="#glint" transform="translate(180 204) scale(0.8)" fill="#efe7d7"/>
+    <use xlink:href="#glint" transform="translate(370 330) scale(0.47)" fill="#a6bfdb"/>
+    <use xlink:href="#glint" transform="translate(605 260) scale(0.88)" fill="#f7d69d"/>
+    <use xlink:href="#glint" transform="translate(841 211) scale(0.67)" fill="#efe7d7"/>
+    <use xlink:href="#glint" transform="translate(877 384) scale(0.45)" fill="#a6bfdb"/>
+    <circle cx="570" cy="279" r="1.5" fill="#a6bfdb" opacity="1"/>
+    <circle cx="646" cy="227" r="1.2" fill="#a6bfdb" opacity="1"/>
+    <circle cx="131" cy="236" r="1.4" fill="#a6bfdb" opacity="1"/>
+    <circle cx="355" cy="195" r="1.3" fill="#a6bfdb" opacity="1"/>
+    <circle cx="835" cy="386" r="5.5" fill="#ab774f" opacity="1"/>
+    <circle cx="818" cy="399" r="1.55" fill="#f4c87b" opacity="1"/>
+  </g>
+  <g id="ringed-planet" transform="translate(771 290) rotate(18)">
+    <ellipse cx="0" cy="0" rx="125" ry="25" stroke="#b48961" stroke-width="1.1" fill="none"/>
+    <ellipse cx="0" cy="0" rx="114" ry="19.5" stroke="#eac698" stroke-width="6.4" fill="none"/>
+    <circle cx="0" cy="0" r="78" fill="#e29d58" opacity="1"/>
+    <g clip-path="url(#globe)">
+      <path d="M-91 -49C-48 -43 7 -30 91 -48V-92H-91Z" fill="#f3c27c" opacity="1"/>
+      <path d="M-91 -36C-20 -19 23 -16 91 -34V-28C23 -12 -26 -14 -91 -30Z" fill="#f8cc8d" opacity="1"/>
+      <path d="M-92 -13C-31 -5 53 1 92 -13V5C57 15 -32 19 -92 5Z" fill="#d1884e" opacity="1"/>
+      <path d="M-87 8Q-31 32 88 15V86H-87Z" fill="#b76b4a" opacity="1"/>
+      <path d="M-86 17Q-8 39 88 21V33Q-8 49 -86 28Z" fill="#945441" opacity="1"/>
+      <path d="M-74 46Q30 69 71 47V55Q0 74 -74 55Z" fill="#d08355" opacity="1"/>
+    </g>
+    <path d="M-114 0 A114 19.5 0 0 0 114 0" fill="none" stroke="#f8d9a6" stroke-width="6.4" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M-125 0 A125 25 0 0 0 125 0" fill="none" stroke="#ecc383" stroke-width="1.1" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M-105 0 A105 15 0 0 0 105 0" fill="none" stroke="#f6d699" stroke-width="0.95" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="crane" transform="translate(666 373) rotate(-2) scale(0.559603 0.559603) translate(-199 -112.5)">
+    <g stroke="#efe7d7" stroke-linejoin="round" stroke-width="1.5" fill="#efe7d7">
+      <path d="M48 99 76 85 70 73Z"/>
+      <path d="M80 68 142 194 160 142Z"/>
+      <path d="M168 89 218 26 229 76 183 98 164 131Z" fill="#dedbc5"/>
+      <path d="M154 192 186 117 194 177Z" fill="#bbcbd1"/>
+      <path d="M196 110 309 46 265 197 205 177Z"/>
+      <path d="M275 199 291 146 350 142Z"/>
+    </g>
+  </g>
+  <path d="M760 412 Q851 465 965 376" fill="none" stroke="#f4c87b" stroke-width="0.95" stroke-opacity="0.72" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5.4 7.5"/>
+</svg>

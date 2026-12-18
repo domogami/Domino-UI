@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="5459" height="3840" viewBox="0 0 951 669" preserveAspectRatio="xMidYMid slice">
+  <title>Nightfold &#xB7; Balloon</title>
+  <desc>Two striped balloons drift above folded clouds. A paper crane traces a loop beside a coral sun.</desc>
+  <defs>
+    <pattern id="notebook" width="32" height="32" patternUnits="userSpaceOnUse" x="11.5" y="14.5">
+      <circle cx="16" cy="16" r=".8" fill="#efe7d7" fill-opacity="0.12"/>
+    </pattern>
+    <path id="glint" d="M0 -7.5 C.74 -1.3 1.3 -.74 7.5 0 C1.3 .74 .74 1.3 0 7.5 C-.74 1.3 -1.3 .74 -7.5 0 C-1.3 -.74 -.74 -1.3 0 -7.5Z"/>
+  </defs>
+  <rect x="-3" y="-3" width="957" height="675" fill="#120e17"/>
+  <rect x="-3" y="-3" width="957" height="675" fill="url(#notebook)"/>
+  <g id="folded-hills">
+    <path d="M-3 466L75 449 213 503 289 494 480 529 647 498 790 526 954 448V674H-3Z" fill="#2a1c2c" opacity="1"/>
+    <polygon points="75,449 213,503 78,535 10,484" fill="#241827"/>
+    <path d="M-3 511L69 534 235 491 353 516 490 493 733 556 895 488 958 481V678H-3Z" fill="#362539" opacity="1"/>
+    <path d="M-3 540L235 491 147 558 58 567Z" fill="#483046" opacity="1"/>
+    <path d="M-4 494Q74 558 205 552T455 555T644 572T818 537T973 492V685H-4Z" fill="#211724" opacity="1"/>
+    <path d="M-5 569Q183 602 308 582T562 600Q755 631 956 541V682H-5Z" fill="#0d0a12" opacity="1"/>
+  </g>
+  <g id="sun">
+    <circle cx="771" cy="284" r="84" fill="#ec775e" opacity="1"/>
+    <path d="M687 284H855A84 84 0 0 1 687 284Z" fill="#d95756" opacity="1"/>
+    <path d="M696.56 323H845.44A84 84 0 0 1 696.56 323Z" fill="#b84759" opacity="1"/>
+    <g transform="translate(862 307) scale(-0.9477611940298507 0.9477611940298507)">
+      <path d="M-67 0L-47 -13L-31 -13L-17 -28L6 -31L29 -12L47 -12L67 0Z" fill="#e6a69b" opacity="1"/>
+      <polygon points="-67,0 -31,-13 -13,0" fill="#bc7986"/>
+      <polygon points="-13,0 -17,-28 29,-12" fill="#bc7986"/>
+      <polygon points="21,0 47,-12 67,0" fill="#bc7986"/>
+    </g>
+  </g>
+  <g id="breeze">
+    <path d="M751 408C846 426 919 354 871 351S851 448 964 383" fill="none" stroke="#ffc398" stroke-width="1" stroke-opacity="0.86" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 8"/>
+    <use xlink:href="#glint" transform="translate(96 233) scale(0.66)" fill="#ffe6c9"/>
+    <use xlink:href="#glint" transform="translate(307 262) scale(0.97)" fill="#ffc398"/>
+    <use xlink:href="#glint" transform="translate(284 413) scale(0.64)" fill="#d69da2"/>
+    <use xlink:href="#glint" transform="translate(633 259) scale(0.86)" fill="#ffe6c9"/>
+    <use xlink:href="#glint" transform="translate(852 208) scale(0.46)" fill="#ffc398"/>
+    <circle cx="277" cy="241" r="1.6" fill="#6f536f" opacity="1"/>
+    <circle cx="615" cy="273" r="1.35" fill="#6f536f" opacity="1"/>
+    <circle cx="907" cy="327" r="1.6" fill="#6f536f" opacity="1"/>
+  </g>
+  <g id="in-the-distance" transform="translate(374 236) rotate(8) scale(0.30864)">
+    <path d="M-16 102Q-23 86 -53 59C-113 -2 -74 -89 0 -89C74 -89 113 -2 53 59Q23 86 16 102Z" fill="#775a78" opacity="1"/>
+    <path d="M-13 102Q-18 85 -41 57C-85 -2 -58 -89 0 -89C58 -89 85 -2 41 57Q18 85 13 102Z" fill="#e0b9ac" opacity="1"/>
+    <path d="M-9 102Q-13 85 -25 57C-55 -6 -38 -89 0 -89C38 -89 55 -6 25 57Q13 85 9 102Z" fill="#9e758b" opacity="1"/>
+    <path d="M-4 102Q-5 86 -9 55C-20 -22 -14 -89 0 -89C14 -89 20 -22 9 55Q5 86 4 102Z" fill="#e0b9ac" opacity="1"/>
+    <path d="M-16 102Q-23 86 -53 59C-85 29 -81 -7 -79 -19L-54 19L-21 46L24 45L67 20L81 -10Q81 27 53 59Q23 86 16 102Z" fill="#7d3655" opacity="0.19"/>
+    <path d="M0 -89C74 -89 113 -2 53 59Q23 86 16 102H0Z" fill="#613054" opacity="0.12"/>
+    <path d="M-77 20 Q-51 31 0 31 T77 20 L74 27Q47 40 0 40T-74 27Z" fill="#e2ab8c" opacity="1"/>
+    <path d="M-14 102L-10 119M14 102L10 119M-4 102L-3 119M4 102L3 119" fill="none" stroke="#e2ab8c" stroke-width="1.4" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M-19 96H19L16 104H-16Z" fill="#e2ab8c" opacity="1"/>
+    <path d="M-14 118H14L11 137H-11Z" fill="#b67958" opacity="1"/>
+    <path d="M4 119H14L11 137H3Z" fill="#865253" opacity="1"/>
+    <rect x="-16" y="117" width="32" height="5" rx="1.1" fill="#f1b77e"/>
+  </g>
+  <g transform="translate(96 338) scale(1.1417910447761195 1.1417910447761195)">
+    <path d="M-67 0L-47 -13L-31 -13L-17 -28L6 -31L29 -12L47 -12L67 0Z" fill="#775778" opacity="1"/>
+    <polygon points="-67,0 -31,-13 -13,0" fill="#584660"/>
+    <polygon points="-13,0 -17,-28 29,-12" fill="#584660"/>
+    <polygon points="21,0 47,-12 67,0" fill="#584660"/>
+  </g>
+  <g id="silk" transform="translate(198 313) rotate(-5) scale(0.99383)">
+    <path d="M-16 102Q-23 86 -53 59C-113 -2 -74 -89 0 -89C74 -89 113 -2 53 59Q23 86 16 102Z" fill="#c2525a" opacity="1"/>
+    <path d="M-13 102Q-18 85 -41 57C-85 -2 -58 -89 0 -89C58 -89 85 -2 41 57Q18 85 13 102Z" fill="#ffe6c9" opacity="1"/>
+    <path d="M-9 102Q-13 85 -25 57C-55 -6 -38 -89 0 -89C38 -89 55 -6 25 57Q13 85 9 102Z" fill="#ed795d" opacity="1"/>
+    <path d="M-4 102Q-5 86 -9 55C-20 -22 -14 -89 0 -89C14 -89 20 -22 9 55Q5 86 4 102Z" fill="#ffe6c9" opacity="1"/>
+    <path d="M-16 102Q-23 86 -53 59C-85 29 -81 -7 -79 -19L-54 19L-21 46L24 45L67 20L81 -10Q81 27 53 59Q23 86 16 102Z" fill="#a73d54" opacity="0.19"/>
+    <path d="M0 -89C74 -89 113 -2 53 59Q23 86 16 102H0Z" fill="#7d4850" opacity="0.12"/>
+    <path d="M-77 20 Q-51 31 0 31 T77 20 L74 27Q47 40 0 40T-74 27Z" fill="#edac69" opacity="1"/>
+    <path d="M-14 102L-10 119M14 102L10 119M-4 102L-3 119M4 102L3 119" fill="none" stroke="#edac69" stroke-width="1.4" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M-19 96H19L16 104H-16Z" fill="#edac69" opacity="1"/>
+    <path d="M-14 118H14L11 137H-11Z" fill="#b67958" opacity="1"/>
+    <path d="M4 119H14L11 137H3Z" fill="#865253" opacity="1"/>
+    <rect x="-16" y="117" width="32" height="5" rx="1.1" fill="#f1b77e"/>
+  </g>
+  <g id="clouds">
+    <g transform="translate(349 366) scale(-0.8656716417910447 0.8656716417910447)">
+      <path d="M-67 0L-47 -13L-31 -13L-17 -28L6 -31L29 -12L47 -12L67 0Z" fill="#795878" opacity="1"/>
+      <polygon points="-67,0 -31,-13 -13,0" fill="#57425f"/>
+      <polygon points="-13,0 -17,-28 29,-12" fill="#57425f"/>
+      <polygon points="21,0 47,-12 67,0" fill="#57425f"/>
+    </g>
+    <g transform="translate(449 302) scale(0.39552238805970147 0.39552238805970147)">
+      <path d="M-67 0L-47 -13L-31 -13L-17 -28L6 -31L29 -12L47 -12L67 0Z" fill="#4e3b56" opacity="1"/>
+      <polygon points="-67,0 -31,-13 -13,0" fill="#3a2b43"/>
+      <polygon points="-13,0 -17,-28 29,-12" fill="#3a2b43"/>
+      <polygon points="21,0 47,-12 67,0" fill="#3a2b43"/>
+    </g>
+    <g transform="translate(145 394) scale(0.7388059701492538 0.7388059701492538)">
+      <path d="M-67 0L-47 -13L-31 -13L-17 -28L6 -31L29 -12L47 -12L67 0Z" fill="#bd8890" opacity="1"/>
+      <polygon points="-67,0 -31,-13 -13,0" fill="#92627a"/>
+      <polygon points="-13,0 -17,-28 29,-12" fill="#92627a"/>
+      <polygon points="21,0 47,-12 67,0" fill="#92627a"/>
+    </g>
+    <g transform="translate(576 461) scale(0.7761194029850746 0.7761194029850746)">
+      <path d="M-67 0L-47 -13L-31 -13L-17 -28L6 -31L29 -12L47 -12L67 0Z" fill="#49344d" opacity="1"/>
+      <polygon points="-67,0 -31,-13 -13,0" fill="#37283f"/>
+      <polygon points="-13,0 -17,-28 29,-12" fill="#37283f"/>
+      <polygon points="21,0 47,-12 67,0" fill="#37283f"/>
+    </g>
+  </g>
+  <g id="crane" transform="translate(659 373) rotate(2) scale(0.566225 0.566225) translate(-199 -112.5)">
+    <g stroke="#efe7d7" stroke-linejoin="round" stroke-width="1.5" fill="#efe7d7">
+      <path d="M48 99 76 85 70 73Z"/>
+      <path d="M80 68 142 194 160 142Z"/>
+      <path d="M168 89 218 26 229 76 183 98 164 131Z" fill="#eacbba"/>
+      <path d="M154 192 186 117 194 177Z" fill="#d9ada7"/>
+      <path d="M196 110 309 46 265 197 205 177Z"/>
+      <path d="M275 199 291 146 350 142Z"/>
+    </g>
+  </g>
+</svg>

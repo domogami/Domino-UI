@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="5459" height="3840" viewBox="0 0 951 669" preserveAspectRatio="xMidYMid slice">
+  <title>Nightfold &#xB7; Sleep</title>
+  <desc>A blue crescent hangs over a dark sea. A folded whale sends stars up into the night.</desc>
+  <defs>
+    <pattern id="notebook" width="32" height="32" patternUnits="userSpaceOnUse" x="11.5" y="14.5">
+      <circle cx="16" cy="16" r=".8" fill="#efe7d7" fill-opacity="0.071"/>
+    </pattern>
+    <path id="glint" d="M0 -7.5 C.74 -1.3 1.3 -.74 7.5 0 C1.3 .74 .74 1.3 0 7.5 C-.74 1.3 -1.3 .74 -7.5 0 C-1.3 -.74 -.74 -1.3 0 -7.5Z"/>
+  </defs>
+  <rect x="-3" y="-3" width="957" height="675" fill="#060910"/>
+  <rect x="-3" y="-3" width="957" height="675" fill="url(#notebook)"/>
+  <g id="waning-moon">
+    <mask id="shadow" maskUnits="userSpaceOnUse" x="666" y="170" width="220" height="220">
+      <path d="M666 170H886V390H666Z" fill="white"/>
+      <circle cx="812" cy="257" r="86" fill="black" opacity="1"/>
+    </mask>
+    <circle cx="771" cy="287" r="87" fill="#829acb" mask="url(#shadow)"/>
+    <use xlink:href="#glint" transform="translate(809 270) scale(1.05)" fill="#b9c4df"/>
+    <use xlink:href="#glint" transform="translate(842 301) scale(0.4)" fill="#7c93bb"/>
+    <use xlink:href="#glint" transform="translate(603 296) scale(0.61)" fill="#adbfe5"/>
+    <use xlink:href="#glint" transform="translate(696 208) scale(0.45)" fill="#778ebd"/>
+    <use xlink:href="#glint" transform="translate(878 382) scale(0.45)" fill="#778ebd"/>
+    <circle cx="622" cy="279" r="1.3" fill="#778ebd" opacity="1"/>
+    <circle cx="779" cy="287" r="1.3" fill="#778ebd" opacity="1"/>
+  </g>
+  <g id="breach" transform="translate(0 -10)">
+    <g id="star-spray">
+      <path d="M279 312Q293 225 350 240" fill="none" stroke="#778ebd" stroke-width="1.05" stroke-opacity="0.75" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 7"/>
+      <path d="M277 304Q263 242 214 239" fill="none" stroke="#778ebd" stroke-width="1.05" stroke-opacity="0.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 7"/>
+      <path d="M278 271Q268 227 287 194" fill="none" stroke="#778ebd" stroke-width="1" stroke-opacity="0.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 7"/>
+      <use xlink:href="#glint" transform="translate(292 183) scale(1.1)" fill="#adbfe5"/>
+      <use xlink:href="#glint" transform="translate(362 242) scale(1.07)" fill="#e0d9be"/>
+      <use xlink:href="#glint" transform="translate(201 239) scale(0.85)" fill="#a4b3db"/>
+      <use xlink:href="#glint" transform="translate(248 208) scale(0.45)" fill="#778ebd"/>
+      <use xlink:href="#glint" transform="translate(319 220) scale(0.49)" fill="#778ebd"/>
+      <circle cx="305" cy="282" r="1.5" fill="#778ebd" opacity="1"/>
+      <circle cx="256" cy="273" r="1.3" fill="#adbfe5" opacity="1"/>
+      <circle cx="344" cy="204" r="1.1" fill="#778ebd" opacity="1"/>
+      <circle cx="177" cy="209" r="1" fill="#778ebd" opacity="1"/>
+      <use xlink:href="#glint" transform="translate(416 326) scale(0.4)" fill="#adbfe5"/>
+      <use xlink:href="#glint" transform="translate(123 246) scale(0.45)" fill="#778ebd"/>
+    </g>
+    <g id="whale">
+      <polygon points="61,289 117,300 143,332 162,290 207,270 183,325 148,346 176,380 156,386 126,344 88,330" fill="#3a5784"/>
+      <polygon points="61,289 117,300 143,332 126,344" fill="#5879a8"/>
+      <polygon points="143,332 162,290 207,270 148,346" fill="#7393bd"/>
+      <polygon points="126,344 148,346 176,380 156,386" fill="#263d65"/>
+      <polygon points="146,376 186,378 254,332 323,328 366,349 387,389 367,419 302,447 227,433 171,401" fill="#496797"/>
+      <polygon points="186,378 254,332 323,328 289,359" fill="#7393bf"/>
+      <polygon points="289,359 323,328 366,349 387,389" fill="#5679a8"/>
+      <polygon points="146,376 186,378 286,420 227,433 171,401" fill="#294874"/>
+      <polygon points="186,378 289,359 256,409" fill="#385987"/>
+      <polygon points="256,409 289,359 303,411 286,420" fill="#426090"/>
+      <polygon points="163,394 218,413 291,414 340,408 387,389 367,419 302,447 227,433 171,401" fill="#869fbe"/>
+      <polygon points="291,414 340,408 387,389 367,419 302,447" fill="#b4c5d4"/>
+      <polygon points="220,414 291,414 302,447" fill="#9eb3c9"/>
+      <polygon points="286,393 236,410 207,462 271,439" fill="#263f66"/>
+      <polygon points="286,393 207,462 271,439" fill="#36527e"/>
+      <circle cx="329" cy="381" r="3.15" fill="#060910" opacity="1"/>
+      <circle cx="329.7" cy="380.3" r="0.8" fill="#c6d5e5" opacity="1"/>
+      <path d="M345 402L381 388" fill="none" stroke="#253956" stroke-width="1.4" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <g id="night-sea">
+    <path d="M-4 460 Q61 439 131 454 T266 453 T400 454 T535 453 T669 454 T803 453 T960 452 V677 H-4Z" fill="#101a2b" opacity="1"/>
+    <path d="M-4 482 Q65 459 160 478 T330 472 T516 475 T703 477 T870 471 T960 482 V677 H-4Z" fill="#0a1120" opacity="1"/>
+    <path d="M-4 540 Q114 499 220 516 T443 522 T645 529 T862 512 T960 523V677 H-4Z" fill="#05080f" opacity="1"/>
+    <path d="M715 467h52" fill="none" stroke="#778ebd" stroke-width="1.5" stroke-opacity="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M783 467h16" fill="none" stroke="#778ebd" stroke-width="1.5" stroke-opacity="0.44" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M745 479h48" fill="none" stroke="#778ebd" stroke-width="1.5" stroke-opacity="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M709 490h16" fill="none" stroke="#778ebd" stroke-width="1.5" stroke-opacity="0.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M735 490h37" fill="none" stroke="#778ebd" stroke-width="1.5" stroke-opacity="0.45" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M764 502h21" fill="none" stroke="#778ebd" stroke-width="1.5" stroke-opacity="0.36" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M746 520h11" fill="none" stroke="#778ebd" stroke-width="1.5" stroke-opacity="0.25" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M116 467h45" fill="none" stroke="#324c77" stroke-width="1.3" stroke-opacity="0.53" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M174 467h13" fill="none" stroke="#324c77" stroke-width="1.3" stroke-opacity="0.53" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M222 485h66" fill="none" stroke="#324c77" stroke-width="1.3" stroke-opacity="0.53" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M331 469h24" fill="none" stroke="#324c77" stroke-width="1.3" stroke-opacity="0.53" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M386 481h48" fill="none" stroke="#324c77" stroke-width="1.3" stroke-opacity="0.53" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M89 494h20" fill="none" stroke="#324c77" stroke-width="1.3" stroke-opacity="0.53" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M571 487h41" fill="none" stroke="#324c77" stroke-width="1.3" stroke-opacity="0.53" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M862 494h23" fill="none" stroke="#324c77" stroke-width="1.3" stroke-opacity="0.53" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="crane" transform="translate(675 385) rotate(-4) scale(0.516556 0.516556) translate(-199 -112.5)">
+    <g stroke="#b1becf" stroke-linejoin="round" stroke-width="1.5" fill="#b1becf">
+      <path d="M48 99 76 85 70 73Z"/>
+      <path d="M80 68 142 194 160 142Z"/>
+      <path d="M168 89 218 26 229 76 183 98 164 131Z" fill="#839aba"/>
+      <path d="M154 192 186 117 194 177Z" fill="#6b81a7"/>
+      <path d="M196 110 309 46 265 197 205 177Z"/>
+      <path d="M275 199 291 146 350 142Z"/>
+    </g>
+  </g>
+  <path d="M617 440h102" fill="none" stroke="#778ebd" stroke-width="1.2" stroke-opacity="0.57" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M623 450h52" fill="none" stroke="#778ebd" stroke-width="1.2" stroke-opacity="0.48" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M679 450h19" fill="none" stroke="#778ebd" stroke-width="1.2" stroke-opacity="0.32" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

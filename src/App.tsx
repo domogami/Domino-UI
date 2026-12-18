@@ -23,6 +23,7 @@ import { NavTrail } from "./lib/nav-trail";
 import { HapticsPage } from "./catalog/HapticsPage";
 import { SharedSystemPage } from "./catalog/SharedSystem";
 import { SketchbookPage } from "./catalog/Sketchbook";
+import { Wallpapers } from "./catalog/Wallpapers";
 import { LayersPage } from "./catalog/Layers";
 import {
   AccessibilityPage,
@@ -43,6 +44,13 @@ const foundations = [
 const guides = [
   { id: "layers", name: "Layers & notifications", icon: "book" },
   { id: "sketchbook", name: "The sketchbook", icon: "pen" },
+  {
+    id: "wallpapers",
+    name: "Wallpapers",
+    icon: "wallpaper",
+    summary:
+      "Nightfold wallpapers for iPhone Duo. Folded and unfolded 4K backgrounds for Focus.",
+  },
   { id: "haptics", name: "Touch & haptics", icon: "sparkle" },
   { id: "shared-system", name: "One shared system", icon: "grid" },
   { id: "style-guide", name: "Style guide", icon: "pen" },
@@ -451,6 +459,7 @@ export default function App() {
             {route === "style-guide" && <StylePage />}
             {route === "shared-system" && <SharedSystemPage copy={copy} />}
             {route === "sketchbook" && <SketchbookPage copy={copy} />}
+            {route === "wallpapers" && <Wallpapers />}
             {route === "layers" && <LayersPage copy={copy} />}
             {route === "motion" && <MotionPage copy={copy} />}
             {route === "haptics" && <HapticsPage copy={copy} />}
@@ -466,6 +475,7 @@ export default function App() {
               "style-guide",
               "shared-system",
               "sketchbook",
+              "wallpapers",
               "layers",
               "motion",
               "haptics",
@@ -1029,6 +1039,12 @@ function ComponentDetail({
             <div className="detail-summary">
               <h2>A small note on using it</h2>
               <p>{entry.guidance}</p>
+              {entry.id === "crane" && (
+                <a className="text-link" href="#wallpapers">
+                  See the crane in Nightfold wallpapers
+                  <Icon name="arrow" size={15} />
+                </a>
+              )}
             </div>
             <CodeBlock copy={copy} code={entry.code} />
           </>

@@ -521,6 +521,7 @@ for (const width of [320, 390, 768, 1440]) {
       "typography",
       "spacing",
       "style-guide",
+      "wallpapers",
       "motion",
       "getting-started",
       "haptics",

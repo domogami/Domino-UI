@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="5459" height="3840" viewBox="0 0 951 669" preserveAspectRatio="xMidYMid slice">
+  <title>Nightfold &#xB7; Foxfire</title>
+  <desc>Leaves tumble from a persimmon sky. A paper fox naps with its nose tucked into its tail.</desc>
+  <defs>
+    <pattern id="notebook" width="32" height="32" patternUnits="userSpaceOnUse" x="11.5" y="14.5">
+      <circle cx="16" cy="16" r=".8" fill="#efe7d7" fill-opacity="0.103"/>
+    </pattern>
+    <path id="glint" d="M0 -7.5 C.74 -1.3 1.3 -.74 7.5 0 C1.3 .74 .74 1.3 0 7.5 C-.74 1.3 -1.3 .74 -7.5 0 C-1.3 -.74 -.74 -1.3 0 -7.5Z"/>
+  </defs>
+  <rect x="-3" y="-3" width="957" height="675" fill="#100e12"/>
+  <rect x="-3" y="-3" width="957" height="675" fill="url(#notebook)"/>
+  <g id="autumn">
+    <path d="M-10 402Q114 347 238 436T473 468T695 480T959 430V680H-10Z" fill="#281a20" opacity="1"/>
+    <path d="M-10 444Q143 385 299 432T545 516T744 507T960 466V680H-10Z" fill="#1c151b" opacity="1"/>
+    <path d="M-10 445 C154 434 275 457 408 499S664 582 965 510V680H-10Z" fill="#120f13" opacity="1"/>
+    <path d="M-10 521 Q171 467 334 521T587 566T960 552V680H-10Z" fill="#09090d" opacity="1"/>
+  </g>
+  <g id="persimmon">
+    <circle cx="777" cy="291" r="87" fill="#be3f36" opacity="1"/>
+    <path d="M691 306H773Q787 306 787 310T773 314H690Z" fill="#100e12" opacity="1"/>
+    <path d="M874 275H819Q807 275 807 278T819 281H874Z" fill="#100e12" opacity="1"/>
+    <path d="M834 260h54" fill="none" stroke="#df7754" stroke-width="1.1" stroke-opacity="0.72" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M675 298h51" fill="none" stroke="#df7754" stroke-width="1.1" stroke-opacity="0.72" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="sleeping-fox">
+    <polygon points="120,377 145,313 197,280 250,294 300,351 329,410 192,449 136,424" fill="#e06841"/>
+    <polygon points="120,377 145,313 197,280 172,375" fill="#c74f33"/>
+    <polygon points="172,375 197,280 250,294 257,371" fill="#e6683e"/>
+    <polygon points="250,294 300,351 245,401 205,349" fill="#a54135"/>
+    <polygon points="215,307 222,238 282,297" fill="#df5c32"/>
+    <polygon points="227,254 258,296 232,302" fill="#692830"/>
+    <polygon points="306,285 359,246 341,333" fill="#de6036"/>
+    <polygon points="319,286 348,265 336,312" fill="#71252a"/>
+    <polygon points="215,307 272,282 306,285 341,313 355,349 298,399 234,361" fill="#ea7440"/>
+    <polygon points="215,307 272,282 263,326 234,361" fill="#c8492f"/>
+    <polygon points="272,282 306,285 296,379 263,326" fill="#ee8849"/>
+    <polygon points="306,285 341,313 320,326 296,379" fill="#e56230"/>
+    <polygon points="222,339 263,326 296,379 298,399 234,366" fill="#f6dfbb"/>
+    <polygon points="320,326 355,349 298,399 296,379" fill="#efd0a1"/>
+    <polygon points="285,376 308,375 298,386" fill="#322029"/>
+    <path d="M252 340 Q262 350 273 341" fill="none" stroke="#572329" stroke-width="2.6" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M317 341 Q325 348 334 341" fill="none" stroke="#572329" stroke-width="2.6" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="138,344 87,364 104,416 158,451 289,447 366,404 316,390 234,396 172,387" fill="#b34031"/>
+    <polygon points="87,364 138,344 172,387 234,396 175,419" fill="#e06a3c"/>
+    <polygon points="87,364 175,419 158,451 104,416" fill="#c15033"/>
+    <polygon points="175,419 234,396 280,421 158,451" fill="#ef8850"/>
+    <polygon points="158,451 280,421 289,447" fill="#cf4f2f"/>
+    <polygon points="234,396 303,389 339,386 380,369 361,412 289,447 280,421" fill="#f6dfbb"/>
+    <polygon points="280,421 339,410 380,369 361,412 289,447" fill="#e1ae83"/>
+    <polygon points="280,421 303,389 339,386 380,369 339,410" fill="#f4d5aa"/>
+  </g>
+  <g id="crane" transform="translate(660 372) rotate(-6) scale(0.599338 0.599338) translate(-199 -112.5)">
+    <g stroke="#efe7d7" stroke-linejoin="round" stroke-width="1.5" fill="#efe7d7">
+      <path d="M48 99 76 85 70 73Z"/>
+      <path d="M80 68 142 194 160 142Z"/>
+      <path d="M168 89 218 26 229 76 183 98 164 131Z" fill="#ebc79d"/>
+      <path d="M154 192 186 117 194 177Z" fill="#dfa67e"/>
+      <path d="M196 110 309 46 265 197 205 177Z"/>
+      <path d="M275 199 291 146 350 142Z"/>
+    </g>
+  </g>
+  <g id="leaves">
+    <path d="M308 208 C400 174 369 334 514 309 Q551 301 575 281" fill="none" stroke="#cf6744" stroke-width="1" stroke-opacity="0.75" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 7"/>
+    <g transform="translate(339 206) rotate(28) scale(0.82)">
+      <polygon points="-16,0 0,-6 16,0 0,6" fill="#e06841"/>
+      <polygon points="-16,0 0,6 16,0" fill="#70282c" opacity=".44"/>
+    </g>
+    <g transform="translate(419 291) rotate(49) scale(1.05)">
+      <polygon points="-16,0 0,-6 16,0 0,6" fill="#e99b5b"/>
+      <polygon points="-16,0 0,6 16,0" fill="#70282c" opacity=".44"/>
+    </g>
+    <g transform="translate(547 298) rotate(-31) scale(0.76)">
+      <polygon points="-16,0 0,-6 16,0 0,6" fill="#e06841"/>
+      <polygon points="-16,0 0,6 16,0" fill="#70282c" opacity=".44"/>
+    </g>
+    <g transform="translate(174 219) rotate(-30) scale(0.9)">
+      <polygon points="-16,0 0,-6 16,0 0,6" fill="#d76037"/>
+      <polygon points="-16,0 0,6 16,0" fill="#70282c" opacity=".44"/>
+    </g>
+    <g transform="translate(119 260) rotate(34) scale(0.51)">
+      <polygon points="-16,0 0,-6 16,0 0,6" fill="#cf5735"/>
+      <polygon points="-16,0 0,6 16,0" fill="#70282c" opacity=".44"/>
+    </g>
+    <g transform="translate(755 438) rotate(22) scale(0.82)">
+      <polygon points="-16,0 0,-6 16,0 0,6" fill="#eb8649"/>
+      <polygon points="-16,0 0,6 16,0" fill="#70282c" opacity=".44"/>
+    </g>
+    <g transform="translate(842 418) rotate(-43) scale(1.09)">
+      <polygon points="-16,0 0,-6 16,0 0,6" fill="#d25639"/>
+      <polygon points="-16,0 0,6 16,0" fill="#70282c" opacity=".44"/>
+    </g>
+    <g transform="translate(890 368) rotate(24) scale(0.5)">
+      <polygon points="-16,0 0,-6 16,0 0,6" fill="#e69952"/>
+      <polygon points="-16,0 0,6 16,0" fill="#70282c" opacity=".44"/>
+    </g>
+    <g transform="translate(387 464) rotate(-10) scale(0.84)">
+      <polygon points="-16,0 0,-6 16,0 0,6" fill="#a63e2e"/>
+      <polygon points="-16,0 0,6 16,0" fill="#70282c" opacity=".44"/>
+    </g>
+    <g transform="translate(91 459) rotate(12) scale(0.67)">
+      <polygon points="-16,0 0,-6 16,0 0,6" fill="#e06841"/>
+      <polygon points="-16,0 0,6 16,0" fill="#70282c" opacity=".44"/>
+    </g>
+  </g>
+  <use xlink:href="#glint" transform="translate(630 236) scale(0.93)" fill="#f4d5aa"/>
+  <use xlink:href="#glint" transform="translate(403 196) scale(0.46)" fill="#f4d5aa"/>
+  <use xlink:href="#glint" transform="translate(878 317) scale(0.5)" fill="#efe7d7"/>
+</svg>

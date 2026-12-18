@@ -83,6 +83,13 @@ export function Icon({
         <path d="m14 4 6 6M4 20l2-7L17 2l5 5L11 18l-7 2Z" />
       </>
     ),
+    wallpaper: (
+      <>
+        <rect x="2" y="4" width="20" height="16" rx="2" />
+        <circle cx="8" cy="9" r="1.7" />
+        <path d="m2 17 5-4 4 3 6-7 5 6" />
+      </>
+    ),
     play: <path d="m8 4 12 8-12 8V4Z" />,
     replay: (
       <>

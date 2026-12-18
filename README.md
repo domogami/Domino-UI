@@ -264,6 +264,12 @@ The **Paper layers** notebook route (`/#layers`) brings them together in all thr
 
 Eighteen completed SVGs cover all six original scenes in Light, Hybrid, and Dark, with embedded caption fonts and OFL notices. [Sketch APIs and reusable assets](docs/SKETCHES.md).
 
+## Nightfold wallpapers
+
+[Open the wallpaper gallery](https://ui.dominicklee.net/#wallpapers) to fold and unfold thirteen iPhone Duo scenes. Each scene uses the six folds of Domino’s crane. Download [the collection](https://ui.dominicklee.net/wallpapers/nightfold.zip) or choose an individual PNG or editable SVG.
+
+The gallery lives in `src/catalog/Wallpapers.tsx`. The 5459 × 3840 open PNG and its rightmost 2639 × 3840 cover crop share a basename with the source in `public/wallpapers/`. Keep the subject inside that crop and the reveal left of the hinge. After changing the artwork, rebuild the ZIP from that directory with `zip -qX9 -FS nightfold.zip *.png *.svg`. Gallery assets stay on the site and out of the component package.
+
 ## One system, native destinations
 
 | Destination            | Integration                                                     | Current boundary                                                  |

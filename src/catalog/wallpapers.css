@@ -1,0 +1,302 @@
+.wallpapers {
+  container-type: inline-size;
+}
+.wallpapers-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.nightfold {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(270px, 1fr);
+  align-items: center;
+  gap: clamp(24px, 4cqw, 54px);
+  padding: 12px 0 32px;
+}
+.nightfold-stage {
+  width: 100%;
+  scroll-margin-top: 76px;
+  aspect-ratio: 5459 / 3840;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+.nightfold-stage img {
+  display: block;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  object-position: right center;
+  border-radius: clamp(12px, 2cqw, 26px);
+  box-shadow:
+    0 0 0 2px #0b1012,
+    0 0 0 3px #787c7d,
+    0 0 0 5px #161b1e,
+    0 13px 25px -9px #080b0e66;
+  transition: width 460ms var(--dm-nav-easing);
+}
+.nightfold-stage img.is-sliding {
+  transition: none;
+}
+.nightfold-info {
+  min-width: 0;
+}
+.nightfold-nav,
+.nightfold-reveal,
+.nightfold-grid span,
+.nightfold-source {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.nightfold-nav span,
+.nightfold-source,
+.nightfold-files small,
+.nightfold-gallery small {
+  font: 400 11px/1.4 var(--dm-font-mono);
+  color: var(--dm-muted);
+}
+.nightfold-nav span {
+  letter-spacing: 0.07em;
+  margin-right: auto;
+}
+.nightfold-nav .dm-button {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+}
+.nightfold-info h2 {
+  font-size: clamp(22px, 3.3cqw, 34px);
+  margin: 14px 0 4px;
+  line-height: 1.2;
+}
+.nightfold-caption {
+  font: 400 clamp(21px, 2.55cqw, 27px)/1.12 var(--dm-font-hand);
+  color: var(--dm-accent);
+  min-height: 2.24em;
+}
+.nightfold-reveal {
+  margin: 14px 0;
+  border-top: 1px dashed var(--dm-border);
+  padding-top: 10px;
+  gap: 14px;
+}
+.nightfold-reveal button {
+  padding: 0;
+  min-height: 44px;
+  font-size: 12px;
+}
+.nightfold-reveal [aria-pressed="true"] {
+  color: var(--dm-accent);
+  font-weight: 500;
+}
+.nightfold-reveal input {
+  width: 100%;
+  min-width: 0;
+  accent-color: var(--dm-accent);
+  height: 40px;
+  margin: 0;
+  cursor: ew-resize;
+}
+.nightfold-files {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.nightfold-files .dm-button {
+  padding: 10px 6px;
+  text-align: left;
+  gap: 8px;
+  font-size: 12px;
+}
+.nightfold-files small {
+  display: block;
+  font-size: 10px;
+  margin-top: 3px;
+}
+.nightfold-source {
+  width: fit-content;
+  min-height: 38px;
+  margin-top: 5px;
+  color: var(--dm-accent);
+}
+.nightfold-source:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.nightfold-gallery {
+  margin-top: 22px;
+}
+.nightfold-gallery h2 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.nightfold-gallery h2::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: var(--dm-border);
+}
+.nightfold-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px 20px;
+}
+.nightfold-gallery:last-of-type .nightfold-grid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.nightfold-grid button {
+  padding: 0;
+  text-align: left;
+  transition: transform 200ms ease-out;
+}
+.nightfold-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--dm-radius);
+  box-shadow: var(--dm-shadow);
+}
+.nightfold-grid span {
+  min-height: 36px;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 500;
+}
+.nightfold-grid [aria-pressed="true"] {
+  color: var(--dm-accent);
+}
+.nightfold-grid [aria-pressed="true"] img {
+  outline: 2px solid var(--dm-accent);
+  outline-offset: 3px;
+}
+.nightfold-note {
+  max-width: 640px;
+  margin-top: 24px;
+  font-size: 12px;
+  color: var(--dm-muted);
+}
+@media (hover: hover) {
+  .nightfold-grid button:hover {
+    transform: translateY(-3px);
+  }
+}
+@container (max-width:820px) {
+  .nightfold-grid,
+  .nightfold-gallery:last-of-type .nightfold-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .wallpapers-header .dm-button {
+    font-size: 12px;
+    padding-inline: 12px;
+  }
+  .nightfold-info h2 {
+    margin-top: 8px;
+  }
+  .nightfold-reveal {
+    margin: 8px 0;
+    padding-top: 3px;
+  }
+}
+@media (max-height: 610px) and (orientation: landscape) {
+  .wallpapers-header .page-intro {
+    padding-block: 0 10px;
+  }
+  .wallpapers-header .page-intro h1 {
+    margin-top: 4px;
+  }
+  .wallpapers-header .page-intro p {
+    margin-top: 5px;
+  }
+  .nightfold {
+    padding-block: 8px;
+  }
+  .nightfold-stage {
+    max-width: 82vh;
+    justify-self: center;
+  }
+  .nightfold-reveal {
+    margin-block: 4px;
+  }
+  .nightfold-info h2 {
+    margin-top: 4px;
+  }
+}
+@container (max-width:570px) {
+  .wallpapers-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0;
+  }
+  .wallpapers-header .page-intro {
+    padding-bottom: 12px;
+  }
+  .wallpapers-header .dm-button {
+    min-height: 40px;
+  }
+  .nightfold {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 26px 4px 0;
+  }
+  .nightfold-info {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+  .nightfold-info [aria-live] {
+    display: contents;
+  }
+  .nightfold-nav {
+    grid-area: 1/2;
+  }
+  .nightfold-nav span {
+    font-size: 10px;
+  }
+  .nightfold-info h2 {
+    grid-area: 1/1;
+    margin: 0;
+    font-size: 20px;
+  }
+  .nightfold-caption,
+  .nightfold-reveal,
+  .nightfold-files,
+  .nightfold-source {
+    grid-column: 1/-1;
+  }
+  .nightfold-caption {
+    margin-top: 6px;
+    min-height: 0;
+  }
+  .nightfold-grid,
+  .nightfold-gallery:last-of-type .nightfold-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 14px;
+  }
+  .nightfold-gallery h2 {
+    font-size: 18px;
+  }
+  .nightfold-grid span {
+    font-size: 12px;
+  }
+}
+@container (max-width:340px) {
+  .nightfold-nav span {
+    display: none;
+  }
+  .nightfold-grid span {
+    font-size: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nightfold-stage img,
+  .nightfold-grid button {
+    transition: none;
+  }
+}
