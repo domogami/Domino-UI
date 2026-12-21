@@ -1,0 +1,153 @@
+.dm-slider {
+  width: 100%;
+  min-width: 0;
+  color: var(--dm-ink);
+}
+.dm-slider__label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 30px;
+  overflow-wrap: anywhere;
+}
+.dm-slider output {
+  position: relative;
+  flex: none;
+  max-width: 50%;
+  padding-inline: 3px;
+  color: var(--dm-accent);
+  font: 600 23px/1.1 var(--dm-font-hand);
+  transform: rotate(-3deg);
+}
+.dm-slider output::after {
+  content: "";
+  position: absolute;
+  inset: calc(100% + 2px) 0 auto;
+  height: 3px;
+  border-top: 1.5px solid currentColor;
+  border-radius: 50%;
+  opacity: 0.7;
+}
+.dm-slider__control {
+  --dm-slider-thumb: 24px;
+  position: relative;
+  height: 44px;
+}
+.dm-slider input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  accent-color: var(--dm-accent);
+  cursor: grab;
+}
+.dm-slider input:active {
+  cursor: grabbing;
+}
+.dm-slider input:disabled {
+  cursor: not-allowed;
+}
+.dm-slider:has(input:disabled) {
+  opacity: 0.5;
+}
+
+/* The native range owns every gesture. Match its thumb width so both
+   layers reach the same position, including at the two extremes. */
+.dm-slider__ruler {
+  display: none;
+}
+@media (forced-colors: none) {
+  .dm-slider input {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+  }
+  .dm-slider input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: var(--dm-slider-thumb);
+    height: var(--dm-slider-thumb);
+    background: transparent;
+  }
+  .dm-slider input::-moz-range-thumb {
+    width: var(--dm-slider-thumb);
+    height: var(--dm-slider-thumb);
+    border: 0;
+    background: transparent;
+  }
+  .dm-slider input::-moz-range-track {
+    background: transparent;
+  }
+  .dm-slider__ruler {
+    display: block;
+    position: absolute;
+    inset: 0 calc(var(--dm-slider-thumb) / 2);
+    pointer-events: none;
+  }
+}
+.dm-slider__ruler > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.dm-slider__ruler > svg path {
+  vector-effect: non-scaling-stroke;
+}
+.dm-slider__ticks {
+  stroke: var(--dm-muted);
+  stroke-width: 1.25;
+  opacity: 0.65;
+}
+.dm-slider__rail {
+  stroke: var(--dm-muted);
+  stroke-width: 2;
+}
+.dm-slider__fill {
+  stroke: var(--dm-accent);
+  stroke-width: 4.5;
+  clip-path: inset(0 calc(100% - var(--dm-position)) 0 -3px);
+}
+.dm-slider__ruler:dir(rtl) > svg {
+  transform: scaleX(-1);
+}
+.dm-slider__thumb {
+  position: absolute;
+  top: 50%;
+  inset-inline-start: var(--dm-position);
+  width: var(--dm-slider-thumb);
+  height: var(--dm-slider-thumb);
+  margin: calc(var(--dm-slider-thumb) / -2);
+}
+.dm-slider__thumb svg {
+  display: block;
+  overflow: visible;
+}
+.dm-slider__disc {
+  fill: var(--dm-accent);
+  stroke: var(--dm-ink);
+  filter: drop-shadow(1px 2px 0 color-mix(in srgb, var(--dm-ink) 16%, transparent));
+}
+.dm-slider__marks {
+  stroke: var(--dm-accent);
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dm-slider__thumb {
+    transition: transform var(--dm-switch-duration, 360ms) var(--dm-switch-easing, ease-out);
+  }
+  .dm-slider__marks {
+    transition: opacity var(--dm-duration-fast, 160ms);
+  }
+  .dm-slider input:enabled:active + .dm-slider__ruler .dm-slider__thumb {
+    transform: rotate(-9deg) scale(1.16);
+    transition-duration: var(--dm-control-press-duration, 100ms);
+  }
+  .dm-slider input:enabled:active + .dm-slider__ruler .dm-slider__marks {
+    opacity: 1;
+  }
+}

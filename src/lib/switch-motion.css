@@ -1,6 +1,57 @@
 /* Resistance on press, then a soft settle into the next position.
    State stays on the native checkbox, so a second tap reverses the transition. */
+.dm-switch__control {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  width: 40px;
+  height: 24px;
+  cursor: pointer;
+}
+
+/* The real control receives touch, keyboard input and focus. Its sibling
+   paints the same spring whether Safari supplies a native tick or not. */
+input.dm-switch__input {
+  appearance: none;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+  touch-action: manipulation;
+}
+input.dm-switch__input[switch]:is([role="switch"], .dm-ink-switch--native) {
+  appearance: auto;
+  accent-color: var(--dm-accent);
+}
+.dm-switch__input:focus-visible + .dm-switch__track {
+  outline: 3px solid var(--dm-focus);
+  outline-offset: 4px;
+}
+.dm-switch__input:disabled {
+  cursor: not-allowed;
+}
+.dm-ink-switch:disabled + .dm-switch__track {
+  opacity: 0.45;
+}
+
 .dm-switch__track {
+  pointer-events: none;
+  position: relative;
+  flex: none;
+  display: block;
+  box-sizing: border-box;
+  width: 38px;
+  height: 22px;
+  border: 1.5px solid var(--dm-muted);
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--dm-muted) 15%, var(--dm-surface));
   box-shadow: inset 0 1px 2px color-mix(in srgb, var(--dm-ink) 9%, transparent);
   transition:
     background-color var(--dm-duration-base, 240ms) ease,
@@ -9,6 +60,13 @@
 }
 
 .dm-switch__track::after {
+  content: "";
+  position: absolute;
+  left: calc(50% - 14.5px);
+  top: calc(50% - 6.5px);
+  width: 13px;
+  height: 13px;
+  background: var(--dm-muted);
   border-radius: 46% 49% 47% 48%;
   box-shadow: 0 1px 2px color-mix(in srgb, var(--dm-ink) 24%, transparent);
   transform: translateX(0) scale(1);
@@ -20,25 +78,33 @@
     box-shadow var(--dm-duration-fast, 160ms) ease;
 }
 
+.dm-switch__input:checked + .dm-switch__track {
+  background: var(--dm-accent);
+  border-color: var(--dm-accent);
+}
 .dm-switch__input:checked + .dm-switch__track::after {
+  background: var(--dm-accent-ink);
   transform: translateX(16px) scale(1);
 }
 
-.dm-switch:active .dm-switch__input:not(:disabled) + .dm-switch__track {
+:is(label, .dm-switch__control):active
+  .dm-switch__input:not(:disabled)
+  + .dm-switch__track {
   box-shadow: inset 0 1px 3px color-mix(in srgb, var(--dm-ink) 15%, transparent);
 }
 
-.dm-switch:active .dm-switch__input:not(:disabled) + .dm-switch__track::after {
+:is(label, .dm-switch__control):active
+  .dm-switch__input:not(:disabled)
+  + .dm-switch__track::after {
   transform: translateX(1.5px) scale(1.24, 0.88);
   box-shadow: 0 0.5px 1px color-mix(in srgb, var(--dm-ink) 19%, transparent);
   transition-duration:
-    var(--dm-switch-press-duration, 80ms),
-    var(--dm-duration-base, 240ms),
+    var(--dm-switch-press-duration, 80ms), var(--dm-duration-base, 240ms),
     var(--dm-switch-press-duration, 80ms);
   transition-timing-function: ease-out;
 }
 
-.dm-switch:active
+:is(label, .dm-switch__control):active
   .dm-switch__input:checked:not(:disabled)
   + .dm-switch__track::after {
   transform: translateX(14.5px) scale(1.24, 0.88);
@@ -50,13 +116,26 @@
     transition: none;
   }
 
-  .dm-switch:active .dm-switch__input:not(:disabled) + .dm-switch__track::after {
+  :is(label, .dm-switch__control):active
+    .dm-switch__input:not(:disabled)
+    + .dm-switch__track::after {
     transform: translateX(0) scale(1);
   }
 
-  .dm-switch:active
+  :is(label, .dm-switch__control):active
     .dm-switch__input:checked:not(:disabled)
     + .dm-switch__track::after {
     transform: translateX(16px) scale(1);
+  }
+}
+
+@media (forced-colors: active) {
+  .dm-switch__track {
+    forced-color-adjust: none;
+    --dm-muted: ButtonText;
+    --dm-surface: Canvas;
+    --dm-accent: Highlight;
+    --dm-accent-ink: HighlightText;
+    --dm-focus: Highlight;
   }
 }

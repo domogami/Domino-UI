@@ -5,14 +5,13 @@ import {
   useLayoutEffect,
   useRef,
   useState,
-  useSyncExternalStore,
   type CSSProperties,
   type HTMLAttributes,
   type ReactNode,
   type SVGProps,
 } from "react";
 import type { DrawingProps } from "./brand";
-import { SketchReplay } from "./sketch-replay";
+import { SketchReplay, useQuietDrawing } from "./sketch-replay";
 import "./journal-art.css";
 
 export interface TripleBannerProps
@@ -43,28 +42,6 @@ export interface BookmarkDrawingProps
   variant?: "notched" | "pointed";
   /** A stable native button redraws the ink on click, tap, Enter, or Space. */
   replayOnClick?: boolean;
-}
-
-const reducedQuery = "(prefers-reduced-motion: reduce)";
-function subscribeReducedMotion(onChange: () => void) {
-  const media = window.matchMedia(reducedQuery);
-  media.addEventListener("change", onChange);
-  return () => media.removeEventListener("change", onChange);
-}
-function readReducedMotion() {
-  return window.matchMedia(reducedQuery).matches;
-}
-function reducedMotionOnServer() {
-  return true;
-}
-function useQuietDrawing(quiet: boolean) {
-  return (
-    useSyncExternalStore(
-      subscribeReducedMotion,
-      readReducedMotion,
-      reducedMotionOnServer,
-    ) || quiet
-  );
 }
 
 const useDrawingLayoutEffect =

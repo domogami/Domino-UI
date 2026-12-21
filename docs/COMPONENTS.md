@@ -28,7 +28,7 @@ This inventory defines the scope of Domino UI and the states its visual website 
 
 The package root is `@domlee/ui`. Its shared CSS and fonts are separate assets; applications must serve the `/fonts/` paths used by the bundled font stylesheet. Consult `package.json` and the generated API reference for the implemented import surface.
 
-Each component implementation imports the CSS required to render it; `components.tsx` also imports its switch motion. Do not put required component CSS only in the `index.ts` re-export barrel: production tree-shaking can discard the barrel’s side effects while preserving its named component exports. Verify both development and built-site previews with `npm test` and `npm run test:production`.
+Each component imports its own CSS. The shared switch control imports `switch-motion.css` and the slider imports `slider.css`. Keep these imports with the implementations. A production build can discard styles imported only by the re-export barrel in `index.ts`. Verify development and built-site previews with `npm test` and `npm run test:production`.
 
 The implemented public catalogue has **58 components**. The inventory below also records source patterns and composition goals; a table entry does not imply an additional exported component. For example, reading mode, a table of contents, quote composition, and graph panels remain source-pattern references. They are not documented as public React exports.
 
@@ -61,7 +61,11 @@ For generic controls, examples need resting, hover/focus, pressed/selected, disa
 
 `RadioGroup` uses a 320ms color bloom, springing inner dot and 100ms press compression. Selection can reverse immediately while native group/arrow-key behavior stays intact. `quiet` and reduced motion settle without animation.
 
-`Switch` keeps its native input and dimensions, with a 360ms reversible spring settle and 80ms press deformation. Disabled inputs do not deform, and reduced motion changes checked state without movement. Safari’s real native `InkSwitch` keeps its browser-managed appearance and feedback path.
+Use `Switch` for a labeled setting and `InkSwitch` inside your own label. Both use one native input and the same track. Pressing compresses the thumb over 80 ms. Releasing lets it spring across over 360 ms, even if you reverse it mid-slide. Disabled inputs stay still. Reduced motion changes the state immediately. `TouchFeedbackSetting` uses this same control. See [Safari and touch feedback](HAPTICS.md) for the native input behavior.
+
+`Slider` keeps a native range over a drawn ruler. Use `formatValue={size => size + " px"}` to add units to both the handwritten value and the accessible value. The [pen size example](https://ui.dominicklee.net/#component/slider) shows why the units matter. Dragging the thumb changes the thickness of the scribble above it.
+
+`<Crane label="origami crane" replayOnClick />` draws the six folds on mount and again on tap, click, Enter or Space. Within a link or button, use `<Crane animate />` and change `replayKey` to redraw it. A plain `<Crane />` is static. Quiet mode and reduced motion always show the finished shape.
 
 | Pattern          | States/examples to expose                                                                    | Native behavior expectations                                                  |
 | ---------------- | -------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |

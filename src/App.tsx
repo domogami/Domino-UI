@@ -638,7 +638,7 @@ function Overview({ copy }: { copy: (text: string) => void }) {
             <div className="specimen-rule" />
             <div className="specimen-bottom">
               <span>DOMINICKLEE.NET</span>
-              <Crane />
+              <Crane animate />
             </div>
             <span className="specimen-fold" />
           </div>

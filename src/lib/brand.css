@@ -19,9 +19,10 @@
 .dm-crane {
   display: block;
   width: 100%;
+  height: auto;
   max-width: 420px;
   overflow: visible;
-  color: var(--dm-paper, #efe7d7);
+  color: var(--dm-accent, #0e7c79);
 }
 .dm-crane path {
   fill: currentColor;
@@ -29,11 +30,12 @@
   stroke-width: 1.5;
   stroke-linejoin: round;
 }
+/* Both sides follow the caller's ink, even on an inverted surface. */
 .dm-crane path:nth-of-type(3) {
-  fill: var(--dm-crane-facet-1, #d6e2d5);
+  color: var(--dm-crane-facet-1, color-mix(in srgb, currentColor 84%, white));
 }
 .dm-crane path:nth-of-type(4) {
-  fill: var(--dm-crane-facet-2, #c6d9d0);
+  color: var(--dm-crane-facet-2, color-mix(in srgb, currentColor 80%, black));
 }
 .dm-sketch-arrow {
   display: inline-block;
@@ -194,11 +196,12 @@
       calc(var(--dm-name-period-delay) * var(--dm-drawing-rate, 1)) backwards;
   }
   .dm-crane[data-animate="true"] path {
-    stroke-dasharray: 1;
+    stroke-dasharray: 1 1;
     animation: dm-crane-draw
-      calc(var(--dm-crane-duration) * var(--dm-drawing-rate, 1)) both;
+      calc(var(--dm-crane-duration, 2400ms) * var(--dm-drawing-rate, 1))
+      cubic-bezier(0.32, 0, 0.16, 1) both;
     animation-delay: calc(
-      var(--dm-fold) * var(--dm-crane-stagger) * var(--dm-drawing-rate, 1)
+      var(--dm-fold) * var(--dm-crane-stagger, 130ms) * var(--dm-drawing-rate, 1)
     );
   }
   .dm-handwritten-note[data-animate="true"] .dm-ink-letter {
@@ -282,15 +285,18 @@
   0% {
     stroke-dashoffset: 1;
     fill-opacity: 0;
-    transform: translateY(8px);
+    stroke-width: 2.5;
+    transform: translateY(7px);
   }
-  65% {
+  40% {
     stroke-dashoffset: 0;
     fill-opacity: 0;
+    transform: translateY(-2px);
   }
   100% {
     stroke-dashoffset: 0;
     fill-opacity: 1;
+    stroke-width: 1.5;
     transform: translateY(0);
   }
 }

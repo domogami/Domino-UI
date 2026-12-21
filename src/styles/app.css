@@ -265,9 +265,11 @@ button {
   color: var(--dm-sidebar-ink);
   font: 400 11px var(--dm-font-body);
   cursor: pointer;
-}
-.sidebar-touch-feedback input.dm-ink-switch {
-  color: var(--dm-sidebar-accent);
+  --dm-accent: var(--dm-sidebar-accent);
+  --dm-accent-ink: var(--dm-sidebar);
+  --dm-surface: var(--dm-sidebar);
+  --dm-muted: var(--dm-sidebar-muted);
+  --dm-ink: var(--dm-sidebar-ink);
 }
 .sidebar-note {
   display: block;
@@ -1292,19 +1294,10 @@ button {
 .name-demo svg {
   max-width: 100%;
 }
-.art-demo {
-  width: 300px !important;
-  height: 180px !important;
-  max-width: 100%;
-}
 .plant-demo {
   width: 150px !important;
   height: 190px !important;
   max-width: 100%;
-}
-.tile-preview .art-demo {
-  width: 180px !important;
-  height: 120px !important;
 }
 .tile-preview .plant-demo {
   height: 130px !important;
@@ -3162,10 +3155,6 @@ button {
 }
 .specimen-bottom .dm-crane {
   color: var(--dm-accent);
-}
-.tile-preview--crane,
-.playground-canvas:has(> .art-demo) {
-  background-color: var(--dm-sage);
 }
 @media (max-width: 700px) {
   .sidebar .brand {

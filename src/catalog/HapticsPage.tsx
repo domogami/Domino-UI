@@ -139,10 +139,10 @@ function HapticPlayground() {
           </div>
         </section>
         <section className="haptics-native">
-          <h3>A visible native switch</h3>
+          <h3>Try it on your iPhone</h3>
           <p>
-            Safari recognizes the <code>switch</code> attribute on a checkbox.
-            Keep a real native control for browser-managed feedback.
+            Press and hold the thumb, then let go. The spring is CSS. On a supported
+            iPhone, Safari can add a tick when you tap the switch.
           </p>
           <label className="haptics-switch-label">
             <span>Native switch example</span>
@@ -308,8 +308,9 @@ export function HapticsPage({ copy }: { copy: (text: string) => void }) {
           </li>
           <li>
             <b>Keep a real native switch.</b> Use{" "}
-            <code>&lt;input type="checkbox" switch /&gt;</code>. Native
-            appearance and the default trusted tap must remain intact.
+            <code>&lt;input type="checkbox" switch /&gt;</code>. The input
+            covers the whole track. Your finger lands on it directly, even
+            while the thumb is moving.
           </li>
           <li>
             <b>For a styled button, preserve the direct tap.</b> The source’s

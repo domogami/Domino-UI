@@ -22,6 +22,9 @@ export default defineConfig({
   testDir: "./tests",
   outputDir: "./test-results/production",
   testMatch: [
+    "crane.spec.ts",
+    "slider.spec.ts",
+    "switch-visuals.spec.ts",
     "production-styles.spec.ts",
     "notification-transition.spec.ts",
     "popover-resize.spec.ts",

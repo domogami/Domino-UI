@@ -1,5 +1,27 @@
-import type { ReactNode } from "react";
+import { useSyncExternalStore, type ReactNode } from "react";
 import "./sketch-replay.css";
+
+const reducedQuery = "(prefers-reduced-motion: reduce)";
+function subscribeReducedMotion(onChange: () => void) {
+  const media = window.matchMedia(reducedQuery);
+  media.addEventListener("change", onChange);
+  return () => media.removeEventListener("change", onChange);
+}
+function readReducedMotion() {
+  return window.matchMedia(reducedQuery).matches;
+}
+function reducedMotionOnServer() {
+  return true;
+}
+export function useQuietDrawing(quiet: boolean) {
+  return (
+    useSyncExternalStore(
+      subscribeReducedMotion,
+      readReducedMotion,
+      reducedMotionOnServer,
+    ) || quiet
+  );
+}
 
 /** Keep the replay target and its keyboard focus stable while the artwork redraws. */
 export function SketchReplay({

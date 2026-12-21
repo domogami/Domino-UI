@@ -1,10 +1,12 @@
 import {
   useId,
+  useState,
   type CSSProperties,
   type ReactNode,
   type SVGProps,
 } from "react";
 import { nameGlyphs, nameWidth } from "./nameGlyphs";
+import { SketchReplay, useQuietDrawing } from "./sketch-replay";
 import "./brand.css";
 
 export type DrawingSpeed = 0.5 | 1 | 1.5 | 2;
@@ -92,9 +94,17 @@ const craneFolds = [
   "M275 199 291 146 350 142Z",
 ] as const;
 
-/** The six original origami facets. Omit label when used beside a text brand. */
+export interface CraneProps extends BrandSvgProps {
+  /** Omit beside an equivalent text brand to keep the crane decorative. */
+  label?: string;
+  /** Wrap the crane in a native replay button and draw it on mount. */
+  replayOnClick?: boolean;
+}
+
+/** The six original origami facets. Standalone marks are still by default. */
 export function Crane({
-  animate = false,
+  replayOnClick = false,
+  animate = replayOnClick,
   quiet = false,
   speed = 1,
   replayKey = 0,
@@ -102,20 +112,25 @@ export function Crane({
   className = "",
   style,
   ...props
-}: BrandSvgProps & { label?: string }) {
+}: CraneProps) {
   const title = `${useId().replaceAll(":", "")}-crane-title`;
-  return (
+  const [replay, setReplay] = useState(0);
+  const still = useQuietDrawing(quiet || !animate);
+  const named = label || props["aria-label"] || props["aria-labelledby"];
+  const drawing = (
     <svg
       {...props}
-      key={`${replayKey}-${speed}-${animate}-${quiet}`}
+      key={`${replayKey}-${replay}-${speed}-${still}`}
       className={`dm-crane ${className}`.trim()}
       viewBox="30 10 340 210"
       fill="none"
-      role={label ? "img" : undefined}
-      aria-labelledby={label ? title : undefined}
-      aria-hidden={label ? undefined : true}
+      role={named ? "img" : undefined}
+      aria-labelledby={label ? title : props["aria-labelledby"]}
+      aria-label={label ? undefined : props["aria-label"]}
+      aria-hidden={replayOnClick || !named ? true : undefined}
       focusable="false"
-      data-animate={animate && !quiet ? "true" : "false"}
+      data-replay={replay}
+      data-animate={still ? "false" : "true"}
       style={drawingStyle(speed, style)}
     >
       {label && <title id={title}>{label}</title>}
@@ -128,6 +143,16 @@ export function Crane({
         />
       ))}
     </svg>
+  );
+  return (
+    <SketchReplay
+      enabled={replayOnClick}
+      quiet={still}
+      label={label || props["aria-label"] || "origami crane"}
+      onReplay={() => setReplay((count) => count + 1)}
+    >
+      {drawing}
+    </SketchReplay>
   );
 }
 

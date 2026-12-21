@@ -11,6 +11,41 @@ import {
 import type { DrawingSpeed } from "../lib/brand";
 import { Icon } from "../Icons";
 
+function PenSizeDemo({ compact }: { compact: boolean }) {
+  const [size, setSize] = useState(5);
+  const control = (
+    <UI.Slider
+      label="Pen size"
+      min={1}
+      max={11}
+      step={0.5}
+      value={size}
+      formatValue={(value) => `${value} px`}
+      onChange={(event) => setSize(event.currentTarget.valueAsNumber)}
+    />
+  );
+  if (compact) return control;
+  return (
+    <div className="demo-stack">
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 360 64"
+        width="100%"
+        fill="none"
+        stroke="var(--dm-accent)"
+        strokeWidth={size}
+        strokeLinecap="round"
+      >
+        <path
+          d="M11 42C73 29 109 5 92 10C73 16 38 65 74 51C103 40 136 9 122 16C99 29 95 63 128 46C163 27 183 1 162 11C144 20 124 66 157 49C180 37 214 10 200 18C184 27 179 56 203 44S242 10 236 22C224 44 217 51 252 40Q306 24 349 29"
+          vectorEffect="non-scaling-stroke"
+        />
+      </svg>
+      {control}
+    </div>
+  );
+}
+
 function TaskCheckboxDemo({ compact = false }: { compact?: boolean }) {
   const [completed, setCompleted] = useState([false, true, false]);
   const tasks = [
@@ -670,14 +705,7 @@ export function Demo({
         </div>
       );
     case "slider":
-      return (
-        <UI.Slider
-          label="Room to breathe"
-          min={0}
-          max={100}
-          defaultValue={64}
-        />
-      );
+      return <PenSizeDemo compact={compact} />;
     case "badge":
       return (
         <div className="demo-row">
@@ -1291,7 +1319,17 @@ export function Demo({
         </HandwrittenNote>
       );
     case "crane":
-      return <Crane className="art-demo" />;
+      return compact ? (
+        <Crane style={{ maxWidth: 180 }} />
+      ) : (
+        <Crane
+          label="origami crane"
+          animate
+          replayOnClick
+          quiet={quiet}
+          speed={speed}
+        />
+      );
     case "garden-plant":
       return <GardenPlant className="plant-demo" />;
     case "sketch-arrow":

@@ -18,7 +18,7 @@ import {
 } from "react";
 import { Chevron } from "./chevron";
 import "./components.css";
-import "./switch-motion.css";
+import { SwitchControl } from "./switch-control";
 import "./paper-layers.css";
 
 const cx = (...values: (string | false | null | undefined)[]) =>
@@ -442,13 +442,11 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
       )}
       htmlFor={fieldId}
     >
-      <input
+      <SwitchControl
         {...props}
         ref={ref}
         id={fieldId}
-        type="checkbox"
         role="switch"
-        className="dm-switch__input"
         aria-labelledby={
           props["aria-labelledby"] ??
           (!props["aria-label"] ? `${fieldId}-label` : undefined)
@@ -460,7 +458,6 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
           ) || undefined
         }
       />
-      <span className="dm-switch__track" aria-hidden="true" />
       <span>
         <span id={`${fieldId}-label`} className="dm-choice__label">
           {label}
@@ -478,58 +475,7 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
   );
 });
 
-export interface SliderProps extends Omit<
-  InputHTMLAttributes<HTMLInputElement>,
-  "type"
-> {
-  label: ReactNode;
-  showValue?: boolean;
-  formatValue?: (value: number) => string;
-}
-export const Slider = forwardRef<HTMLInputElement, SliderProps>(function Slider(
-  {
-    label,
-    showValue = true,
-    formatValue,
-    className,
-    id,
-    value,
-    defaultValue = 50,
-    onChange,
-    ...props
-  },
-  ref,
-) {
-  const generated = useId();
-  const fieldId = id ?? generated;
-  const [internal, setInternal] = useState(Number(defaultValue));
-  const current = Number(value ?? internal);
-  return (
-    <div className={cx("dm-slider", className)}>
-      <div className="dm-slider__label">
-        <label htmlFor={fieldId} className="dm-field__label">
-          {label}
-        </label>
-        {showValue && (
-          <output htmlFor={fieldId}>
-            {formatValue ? formatValue(current) : current}
-          </output>
-        )}
-      </div>
-      <input
-        {...props}
-        ref={ref}
-        id={fieldId}
-        type="range"
-        value={value ?? internal}
-        onChange={(event) => {
-          setInternal(Number(event.target.value));
-          onChange?.(event);
-        }}
-      />
-    </div>
-  );
-});
+export { Slider, type SliderProps } from "./slider";
 
 export interface ProgressProps extends HTMLAttributes<HTMLDivElement> {
   value: number;

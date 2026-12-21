@@ -278,7 +278,7 @@ export const entries: Entry[] = [
       ["id", "string", "generated with useId"],
     ],
     guidance:
-      "Use a switch for settings that take effect immediately. Read checked from the native change event; onChange does not receive a boolean directly.",
+      "Press and hold the thumb. It squishes under your finger and springs across when you let go. Use Switch for a setting that changes immediately. Read event.currentTarget.checked in onChange.",
     origin: "Extended",
     usage:
       "Import Switch from @domlee/ui. The example defines quiet state. Native checkbox attributes and a forwarded input ref are supported; type is owned by Switch.",
@@ -288,8 +288,15 @@ export const entries: Entry[] = [
     name: "Slider",
     group: "Inputs",
     summary:
-      "Adjust a continuous value when feeling out a range matters more than exact typing.",
-    code: '<Slider label="Room to breathe"\n  min={0} max={100} defaultValue={48} />',
+      "I usually scribble on the corner of a page to see how thick a pen is. Drag the slider to try a different tip.",
+    code: `const [size, setSize] = useState(5);
+
+<Slider label="Pen size"
+  min={1} max={11} step={0.5}
+  value={size}
+  formatValue={(value) => value + " px"}
+  onChange={(event) => setSize(event.currentTarget.valueAsNumber)}
+/>`,
     props: [
       ["label", "ReactNode", "required"],
       ["min / max / step", "number | string", "0 / 100 / 1 (native)"],
@@ -301,10 +308,10 @@ export const entries: Entry[] = [
       ["disabled", "boolean", "false (native)"],
     ],
     guidance:
-      "Show the current value and meaningful limits. Use an input when precision matters. onChange receives a native event; convert event.currentTarget.value to a number for controlled state.",
+      "Use a slider when you can preview the change as you drag. The ink follows the native range. Try the arrow keys for one step at a time or Home and End for the limits. Use a number field when people need to type an exact value.",
     origin: "Extended",
     usage:
-      "Import the shown components from @domlee/ui. Standard className, style, aria-* and native element attributes are supported unless a narrower API is described here.",
+      "Import Slider from @domlee/ui and useState from React. Pass units with formatValue for the handwritten number and accessible value. You can override aria-valuetext or hide the number with showValue={false}. The forwarded ref points to the native input.",
   },
   {
     id: "badge",
@@ -1225,10 +1232,15 @@ function NotebookNav() {
     name: "Origami crane",
     group: "Brand",
     summary:
-      "Six folded paper shapes form Dom’s origami crane.",
-    code: "<Crane label=\"Origami crane\" animate\n  style={{ width: '240px', color: '#0e7c79' }} />",
+      "I use this crane on my website. Tap it to see the six folds draw themselves again.",
+    code: '<Crane label="origami crane" animate replayOnClick />',
     props: [
-      ["animate", "boolean; draw on mount", "false"],
+      ["animate", "boolean; draw on mount", "replayOnClick"],
+      [
+        "replayOnClick",
+        "boolean; tap, click, Enter, or Space to redraw",
+        "false",
+      ],
       ["quiet", "boolean; completed, still artwork", "false"],
       ["speed", "0.5 | 1 | 1.5 | 2", "1"],
       ["replayKey", "string | number; change to replay", "0"],
@@ -1241,10 +1253,10 @@ function NotebookNav() {
       ],
     ],
     guidance:
-      "Preserve the six original facets. The outline and fill sequence lasts 2400ms per facet with 130ms stagger, ending at 3050ms at normal speed. Paper-colored artwork needs a contrasting panel.",
+      "I use a still crane next to my name and the animated version when it has room to draw. Each fold takes 2.4 seconds and starts 130ms after the previous one. The last fold settles at 3.05 seconds.",
     origin: "Original",
     usage:
-      "Import from @domlee/ui. Change replayKey or the React key to replay; changing speed also remounts the artwork. quiet, animate={false}, and prefers-reduced-motion display completed artwork. className and style are supported.",
+      "The crane uses the theme accent. Set CSS color to change all six folds together. Use replayOnClick for a standalone drawing, or animate and change replayKey when an external button is pressed. Quiet mode, animate={false}, and reduced motion show the finished crane.",
   },
   {
     id: "garden-plant",
@@ -1469,7 +1481,7 @@ entries.push(
     name: "Ink switch",
     group: "Inputs",
     summary:
-      "The original inked setting control, progressively enhanced into a real native switch for Safari touch feedback.",
+      "The same switch I use in the sidebar. Bring your own label and tap the thumb to try it.",
     code: `import { useState } from 'react';
 
 function Example() {
@@ -1487,7 +1499,7 @@ function Example() {
       ["type", "fixed to checkbox", "checkbox"],
     ],
     guidance:
-      "Use for an actual on/off setting with a visible label. The switch attribute is retained only when feedback is enabled and motion is not reduced. Native appearance must remain intact for Safari’s browser-managed feedback; unsupported browsers keep the inked checkbox fallback.",
+      "Use Switch when you need a label and description. Use InkSwitch when you already have a label. Both draw the same track and thumb. Tap the track directly to try Safari’s native feedback on your iPhone.",
     usage:
       "Import InkSwitch from @domlee/ui and styles.css. Native input attributes except type pass through. A surrounding label or aria-label must name the control. Use with TouchFeedbackProvider for the shared interaction scope, and TouchFeedbackSetting for the global preference. API detection does not prove a physical motor pulse.",
     origin: "Adapted",

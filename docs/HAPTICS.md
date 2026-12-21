@@ -80,7 +80,11 @@ The smallest standalone example is a genuine on/off setting, with a label and th
 </style>
 ```
 
-On an unsupported browser this remains a checkbox. On supported Safari, let the user activate the control directly. Keep native appearance for the native feedback path. The custom journal appearance is the fallback used when native feedback is unavailable or disabled. WebKit documents `accent-color` support and checkbox fallback for this markup. [WebKit: HTML switch](https://webkit.org/blog/15054/an-html-switch-control/).
+On an unsupported browser the HTML above remains a checkbox. [WebKit documents the switch and its fallback](https://webkit.org/blog/15054/an-html-switch-control/).
+
+Domino draws one track and thumb for `Switch`, `InkSwitch` and `TouchFeedbackSetting`. A transparent 40 × 24 px input covers the track and receives the tap directly. The input keeps native appearance on supported Safari. Its checked state drives the spring, and the track shows its keyboard focus ring.
+
+Use `Switch` inside `TouchFeedbackProvider` for a labeled setting with the site's feedback preferences. `InkSwitch` also works inside your own label without a provider. Turning off touch feedback removes the native switch attribute and keeps the visual spring. Reduced motion silences feedback and skips the spring.
 
 The production source additionally enhances eligible buttons. Disclosure summaries, controls inside summaries, and controls with `aria-expanded` retain their native touch targets and receive no auxiliary switch overlay. It feature-detects `"switch" in document.createElement("input")`, checks that the Vibration API is absent and a coarse pointer is available, and creates a transparent but rendered native switch target matching the visible control's geometry. The switch is a sibling in a separate layer, not an interactive child inside a button. Its real trusted tap toggles the switch; the handler then focuses and activates the original button once.
 

@@ -1,4 +1,5 @@
 import {
+  forwardRef,
   useEffect,
   useRef,
   useSyncExternalStore,
@@ -7,6 +8,7 @@ import {
   type ReactNode,
 } from "react";
 import { nativeTapTargets } from "./nativeTapTargets";
+import { SwitchControl, SwitchFeedbackContext } from "./switch-control";
 import "./haptics.css";
 
 /** The personal notebook's small, deliberate touch vocabulary. Milliseconds. */
@@ -253,18 +255,20 @@ export type InkSwitchProps = Omit<
   InputHTMLAttributes<HTMLInputElement>,
   "type"
 >;
-export function InkSwitch({ className = "", ...props }: InkSwitchProps) {
-  const { enabled, reducedMotion, supportsNativeSwitch } = useTouchFeedback();
-  const native = enabled && !reducedMotion;
-  return (
-    <input
-      {...props}
-      {...(native ? nativeSwitchProps : { switch: undefined })}
-      className={`dm-ink-switch ${native && supportsNativeSwitch ? "dm-ink-switch--native" : ""} ${className}`.trim()}
-      type="checkbox"
-    />
-  );
-}
+export const InkSwitch = forwardRef<HTMLInputElement, InkSwitchProps>(
+  function InkSwitch({ className = "", ...props }, ref) {
+    const { enabled, reducedMotion, supportsNativeSwitch } = useTouchFeedback();
+    const native = enabled && !reducedMotion;
+    return (
+      <SwitchControl
+        {...props}
+        ref={ref}
+        {...(native ? nativeSwitchProps : { switch: undefined })}
+        className={`dm-ink-switch ${native && supportsNativeSwitch ? "dm-ink-switch--native" : ""} ${className}`.trim()}
+      />
+    );
+  },
+);
 
 export interface TouchFeedbackProviderProps extends HTMLAttributes<HTMLDivElement> {
   children: ReactNode;
@@ -287,7 +291,7 @@ export function TouchFeedbackProvider({
 }: TouchFeedbackProviderProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const sessionRef = useRef<Session | null>(null);
-  useTouchFeedback();
+  const feedback = useTouchFeedback();
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
@@ -429,7 +433,15 @@ export function TouchFeedbackProvider({
       data-domino-haptics=""
       className={`dm-touch-feedback ${className}`.trim()}
     >
-      {children}
+      <SwitchFeedbackContext.Provider
+        value={
+          feedback.enabled &&
+          !feedback.reducedMotion &&
+          feedback.capability === "native-switch"
+        }
+      >
+        {children}
+      </SwitchFeedbackContext.Provider>
     </div>
   );
 }
