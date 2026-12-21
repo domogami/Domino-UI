@@ -3,8 +3,8 @@
 </p>
 
 <p align="center">
-  <strong>Paper, ink, and a little curiosity.</strong><br />
-  A React component library, shared design system, and living notebook by Dom Lee.
+  <strong>My bullet journal in React.</strong><br />
+  The components I built for my website and my digital garden.
 </p>
 
 <p align="center">
@@ -23,7 +23,9 @@
 
 ![Domino UI: paper surfaces, fine ink, handwritten notes, and original notebook artwork](docs/images/domino-ui-cover.png)
 
-Domino UI brings the visual language of [dominicklee.net](https://dominicklee.net/) and [the Quartz garden](https://domogami.github.io/) into one reusable system: **57 documented React components**, semantic tokens, original SVG artwork, and native CSS adapters. The visual notebook puts working examples, React code, props, and usage guidance beside each component.
+Hey, I’m Dom! I wanted [my website](https://dominicklee.net/) and [my digital garden](https://domogami.github.io/) to look like my bullet journal. I really liked the way tasks get crossed off in my garden, so I turned that [checkbox](https://ui.dominicklee.net/#component/task-checkbox) into a React component I could use in other projects.
+
+[Browse the components](https://ui.dominicklee.net/#components) for live examples, props, and code. If you’re using Quartz or Obsidian, you can use the same colors, fonts, and spacing through the CSS adapters.
 
 **Hybrid comes first:** charcoal navigation around warm paper, with teal `#0e7c79` accents. Light and Dark share the same structure, typography, and interaction rules.
 
@@ -85,7 +87,7 @@ export default function App() {
               replayOnClick
               label="An idea taking root in notebook pages"
             />
-            <TaskCheckbox label="Keep a little room for curiosity" />
+            <TaskCheckbox label="Check the seedlings" />
             <Button onClick={() => setIdeas((value) => value + 1)}>
               Plant an idea
             </Button>
@@ -140,8 +142,8 @@ The helper preserves identical files and refuses to replace different existing f
     <td width="50%"><img src="docs/images/banner-fit.png" alt="Folded notebook banner expanding around its handwritten label" /></td>
   </tr>
   <tr>
-    <td><strong>A task, thoughtfully done.</strong><br />The garden's curved check and wrapped ink strike, backed by a native checkbox.</td>
-    <td><strong>A little celebration.</strong><br />Original folded ribbon geometry with a face that grows around its text.</td>
+    <td><strong>My summer bucket list.</strong><br />The check draws first, then the ink crosses out the task, even when the text wraps.</td>
+    <td><strong>Folded banners.</strong><br />Original folded ribbon geometry with a face that grows around its text.</td>
   </tr>
 </table>
 
@@ -174,9 +176,9 @@ export function NotebookPieces() {
         replayOnClick
         label="A place kept for later"
       />
-      <HandwrittenNote>a small thought in the margin</HandwrittenNote>
+      <HandwrittenNote>try crossing one off</HandwrittenNote>
       <HeroName replayKey={0} />
-      <TaskCheckbox label="Leave a little room to explore" />
+      <TaskCheckbox label="Plan the next sketch" />
       <div aria-busy="true" aria-label="Loading a journal entry">
         <Skeleton width="70%" height={20} />
       </div>
@@ -245,7 +247,7 @@ Every catalog entry documents its real API, origin, meaningful states, and compo
 
 [Open the component notebook](https://ui.dominicklee.net/) · [Paper layers](https://ui.dominicklee.net/#layers) · [Motion & page flow](https://ui.dominicklee.net/#motion)
 
-## A thought in the foreground
+## Notifications, popovers, and dialogs
 
 Popovers stay beside their trigger. Important decisions open on a clear modal surface. Notification cards collect source, message, and action on one piece of paper, with a readable queue badge, a thin accent seam, and one subtle ink edge. Dialogs arrive softly from the right as one connected note, with a shared 160ms fade during the 360ms unfolding motion. The header stays flat and moves with the paper. Closing slides the note right and coordinates its fold, tuck, and shared fade over 240ms. `motion="settle"` provides a quiet alternative; drawers and the command palette keep their 240ms/160ms settle motion. Dialogs and toasts also support short context labels and distinct actions.
 
@@ -318,4 +320,4 @@ Install browser runtimes with `npx playwright install chromium webkit` when need
 
 This is Dom Lee's personal design system, with no blanket open-source license granted for the original code and brand artwork. Third-party assets retain their included licenses. The package stays `private` to prevent accidental npm-registry publication; GitHub installation is supported.
 
-Built from a personal notebook. Made to keep the pieces together.
+Read more in [my digital garden](https://domogami.github.io/).

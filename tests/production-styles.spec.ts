@@ -107,7 +107,7 @@ test("production journal art wraps, draws and replays on a mobile viewport", asy
     /Kalam/,
   );
   const replay = art.getByRole("button", {
-    name: "Replay Paper & patience, A little curiosity, Room to grow",
+    name: "Replay Paper & patience, Open questions, Room to grow",
     exact: true,
   });
   for (const theme of ["hybrid", "light", "dark"]) {
@@ -199,7 +199,7 @@ test("production journal ink and modal folds honor reduced motion", async ({
     .getByRole("button", { name: "Open layered modal", exact: true })
     .tap();
   const dialog = page.getByRole("dialog", {
-    name: "A thought worth keeping",
+    name: "Where should I save this?",
     exact: true,
   });
   await expect(dialog).toHaveClass(/dm-dialog--fold/);
@@ -224,7 +224,7 @@ test("production paper layers retain their styles, viewport fit and nested focus
   );
   await page.goto("/#layers");
   const card = page.locator(".layers-stage .dm-notification-card");
-  await expect(card).toHaveAccessibleName("A small idea is ready to grow.");
+  await expect(card).toHaveAccessibleName("My summer bucket list");
   await expect(card.locator(".dm-notification-card__sheet")).toHaveCSS(
     "border-top-style",
     "solid",
@@ -246,7 +246,7 @@ test("production paper layers retain their styles, viewport fit and nested focus
   });
   await trigger.tap();
   const popover = page.getByRole("dialog", {
-    name: "A thought in the margin",
+    name: "Notebook shortcuts",
     exact: true,
   });
   await expect(popover).toHaveAttribute("data-state", "open");
@@ -272,7 +272,7 @@ test("production paper layers retain their styles, viewport fit and nested focus
     }),
   ).toBe(true);
   const pinnedChoice = popover.getByRole("checkbox", {
-    name: "Pin this thought for later",
+    name: "Pin these shortcuts",
     exact: true,
   });
   const scrollBody = popover.locator(".dm-popover__body");
@@ -404,7 +404,7 @@ test("production paper layers retain their styles, viewport fit and nested focus
   });
   await opener.tap();
   const dialog = page.getByRole("dialog", {
-    name: "A thought worth keeping",
+    name: "Where should I save this?",
     exact: true,
   });
   const opening = await page.evaluate(
@@ -459,7 +459,7 @@ test("production paper layers retain their styles, viewport fit and nested focus
   });
   await help.tap();
   const nested = page.getByRole("dialog", {
-    name: "A name is just a starting point",
+    name: "Choosing a notebook name",
     exact: true,
   });
   await expect(nested).toHaveAttribute("data-state", "open");
@@ -526,7 +526,7 @@ test("production reduced motion settles paper immediately and preserves dismissa
     .getByRole("button", { name: "Open paper popover", exact: true })
     .tap();
   const popover = page.getByRole("dialog", {
-    name: "A thought in the margin",
+    name: "Notebook shortcuts",
     exact: true,
   });
   await expect(popover).toHaveAttribute("data-state", "open");
@@ -534,7 +534,7 @@ test("production reduced motion settles paper immediately and preserves dismissa
   await expect(popover).toHaveCSS("transform", "none");
   await expect(
     popover.getByRole("checkbox", {
-      name: "Pin this thought for later",
+      name: "Pin these shortcuts",
       exact: true,
     }),
   ).toBeFocused();
@@ -548,7 +548,7 @@ test("production reduced motion settles paper immediately and preserves dismissa
     .getByRole("button", { name: "Open layered modal", exact: true })
     .tap();
   const dialog = page.getByRole("dialog", {
-    name: "A thought worth keeping",
+    name: "Where should I save this?",
     exact: true,
   });
   await expect(dialog).toHaveCSS("transition-duration", "0s");
@@ -1077,7 +1077,7 @@ test.describe("production top-layer touch targets", () => {
     };
     await tapDisclosureButton(page, trigger);
     const popover = page.getByRole("dialog", {
-      name: "A thought in the margin",
+      name: "Notebook shortcuts",
       exact: true,
     });
     await expect(popover).toHaveAttribute("data-state", "open");
@@ -1810,7 +1810,7 @@ test("production icon squares and drawn choices retain their native behavior", a
   }
   await page.goto("/#component/checkbox");
   const choice = page.getByRole("checkbox", {
-    name: "Try something a little different",
+    name: "Try a different layout",
     exact: true,
   });
   await choice.check();
@@ -1901,9 +1901,9 @@ test("production navigation uses a persistent moving marker and honors reduced m
   const marker = nav.locator(".dm-nav-trail");
   await expect(marker).toHaveAttribute("data-nav-ready", "true");
   const original = await marker.elementHandle();
-  await nav.getByRole("button", { name: "A little room for ideas" }).tap();
+  await nav.getByRole("button", { name: "Ideas to try" }).tap();
   await expect(
-    nav.getByRole("button", { name: "A little room for ideas" }),
+    nav.getByRole("button", { name: "Ideas to try" }),
   ).toHaveAttribute("aria-current", "page");
   await expect
     .poll(() =>

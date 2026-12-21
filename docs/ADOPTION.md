@@ -81,7 +81,7 @@ export function NotebookPreview({ navigationKey }: { navigationKey: string }) {
             <h2>A small experiment</h2>
             <Card
               title="Make room for a small idea"
-              description="Paper, ink, and a little curiosity."
+              description="Draw in the margins of a dot-grid notebook."
             >
               <NotebookSketch
                 variant="notebook"
@@ -93,7 +93,7 @@ export function NotebookPreview({ navigationKey }: { navigationKey: string }) {
                 data-haptic="selection"
                 onClick={() => setTaps((value) => value + 1)}
               >
-                Try a little tap
+                Test touch feedback
               </Button>
               <p role="status">
                 {taps

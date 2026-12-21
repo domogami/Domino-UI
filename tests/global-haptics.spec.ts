@@ -89,7 +89,7 @@ test.describe("notebook-wide touch feedback", () => {
     await page.evaluate(() => window.dispatchEvent(new Event("blur")));
     expect(await page.evaluate(() => window.globalTouchPulses)).toEqual([6, 0]);
     await page.evaluate(() => window.dispatchEvent(new Event("blur")));
-    await navigate(page, "haptics", "A little feedback.");
+    await navigate(page, "haptics", "Touch feedback.");
     expect(await page.evaluate(() => window.globalTouchPulses)).toEqual([6, 0]);
   });
 
@@ -132,7 +132,7 @@ test.describe("notebook-wide touch feedback", () => {
     const appScope = await page
       .locator("[data-domino-haptics]")
       .elementHandle();
-    await navigate(page, "haptics", "A little feedback.");
+    await navigate(page, "haptics", "Touch feedback.");
     await expect(page.locator("[data-domino-haptics]")).toHaveCount(1);
     await page.locator('[data-feedback-example="selection"]').tap();
     expect(
@@ -342,7 +342,7 @@ test.describe("notebook-wide touch feedback", () => {
       ),
     ).toBe("off");
     await expect(page.locator(".dm-native-tap-target")).toHaveCount(0);
-    await navigate(page, "haptics", "A little feedback.");
+    await navigate(page, "haptics", "Touch feedback.");
     await setting.tap();
     await expect(setting).toBeChecked();
     await navigate(page, "component/icon-button", "Icon button.");

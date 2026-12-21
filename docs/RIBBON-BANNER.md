@@ -1,4 +1,4 @@
-# A little ribbon ceremony
+# The triple ribbon
 
 `RibbonBanner` is a reusable Notebook component with three connected faces. `TripleBanner` remains a compatible name for exactly the same component and props. The [live ribbon page](https://ui.dominicklee.net/#component/triple-banner) includes replay, four semantic palettes, and individual color controls.
 
@@ -16,7 +16,7 @@ const colors: RibbonBannerProps["colors"] = {
 };
 
 <RibbonBanner
-  lines={["Paper & patience", "A little curiosity", "Room to grow"]}
+  lines={["Paper & patience", "Open questions", "Room to grow"]}
   colors={colors}
   animate
   replayOnClick

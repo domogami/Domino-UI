@@ -482,10 +482,16 @@ button {
 }
 .hero-annotation {
   display: flex;
+  width: fit-content;
+  max-width: 100%;
   align-items: center;
   gap: 10px;
   margin-top: 20px;
   color: var(--dm-accent);
+}
+.hero-annotation:is(:hover, :focus-visible) .dm-handwritten-note {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
 }
 .hero-annotation .dm-handwritten-note {
   font-size: 20px;
@@ -2177,6 +2183,16 @@ button {
     width: 220px;
     padding-inline: 13px;
   }
+  .brand {
+    gap: 5px;
+    padding-inline: 0;
+  }
+  .brand > span:not(.version) {
+    font-size: 24px;
+  }
+  .brand small {
+    letter-spacing: 1px;
+  }
   .app-content {
     margin-left: 220px;
   }
@@ -2653,12 +2669,13 @@ button {
     height: 37px;
   }
   .type-preview {
-    gap: 3px;
-    flex-wrap: wrap;
-    padding: 8px 7px 16px;
+    flex-direction: column;
+    gap: 0;
+    padding: 4px 3px 18px;
   }
   .type-preview b {
     font-size: 31px;
+    line-height: 1;
   }
   .type-preview > span {
     font-size: 15px;

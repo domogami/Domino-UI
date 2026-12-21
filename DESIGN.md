@@ -20,7 +20,7 @@ The references are the [personal website](https://dominicklee.net/) and [digital
 
 The repository root at `obsidian-site/quartz` contains an older Quartz 4 design with Schibsted Grotesk, Source Sans Pro, and older dark overrides. Use `work/garden-v5` for the current notebook identity. Do not combine the old palette with the current garden by accident. Likewise, the portfolio's archive and legacy routes are independent designs.
 
-The extraction concerns reusable styling, SVG artwork, and interaction patterns. Personal note contents, photographs, pairing information, and credentials are not part of the component library. Use neutral demonstration copy and public or locally authored sample artwork.
+The extraction concerns reusable styling, SVG artwork, and interaction patterns. Keep private notes, photographs, pairing information, and credentials out of the component library. Use neutral defaults in reusable components. The notebook can illustrate them with examples adapted from the public garden.
 
 ## Design principles
 
@@ -164,7 +164,7 @@ The canonical journal key contains **exactly five marks**, from the portfolio gu
 | ---- | ------------------ | -------------------------- |
 | `•`  | on my list         | Actionable task            |
 | `×`  | made & loved       | Completed task             |
-| `○`  | a little happening | Dated event                |
+| `○`  | on the calendar    | Dated event                |
 | `–`  | worth a scribble   | Note, observation, or idea |
 | `>`  | carried forward    | Migrated task              |
 
@@ -181,6 +181,15 @@ Other reusable motifs include a drawn potted plant, shared faceted crane, dotted
 `HairlineSketch` complements those curves with the actual Hairline 0.5.1 isometric figures: paper cards, branching ideas, and a loupe. Its 0.85px line weight and semantic paper/ink/accent palette fit the notebook while preserving the upstream geometry and attribution. Plate fills must match the backing paper so foreground shapes conceal the lines behind them. Hybrid uses teal details on light paper; Light and Dark inherit their own semantic roles.
 
 Quiet mode and the operating system's reduced-motion setting leave both drawing types entirely still, including pointer response. Autoplay is an explicit Hairline option rather than the default; controls for replay or a guided tour live outside the illustration. Do not add keyboard stops to decorative artwork, and keep essential instructions in the normal reading flow. [Sketch usage and provenance](docs/SKETCHES.md) distinguish original art, the licensed Hairline runtime, and future native Quartz/Obsidian integration.
+
+## Writing for the notebook
+
+I write about the problem I ran into, what I tried, and what I ended up using. In [my first blog post](https://domogami.github.io/blog-posts/first-blog-post) that meant explaining how I built the very blog you were reading. When you introduce a component, start with the reason it exists. The task checkbox came from wanting to cross things off on a screen the way I do on paper.
+
+- **Use real examples.** My [summer bucket list](https://domogami.github.io/my-experiences/summer-2026-bucket-list) gives the task demo something to check off. A parenthetical like “(and make a wish)” belongs with the meteor shower. Skip the aside if it doesn’t add anything.
+- **Give the reader something to try.** Link to the example or the original garden entry. Use first person for my design decisions and second person for instructions. Only draw from public notes, and check the source before attributing a story to me.
+- **Keep actions literal.** Use “Save note” on the button, “Note saved” for the result, and “Add a title before saving” if the title is missing. Leave the jokes and emphasis for the notebook.
+- **Read the whole page.** Check the sidebar, repeated example captions, and footers together. Cut stock phrases that could sit under any component.
 
 ## Motion choreography
 

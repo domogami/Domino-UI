@@ -5,11 +5,11 @@ test("a paper dialog keeps native modality through its exit and restores the ope
 }) => {
   await page.goto("/#component/dialog");
   const opener = page.locator(".playground-canvas").getByRole("button", {
-    name: "Open a little conversation",
+    name: "Open dialog",
   });
   await opener.click();
   const dialog = page.getByRole("dialog", {
-    name: "Keep this thought?",
+    name: "Save this note?",
     exact: true,
   });
   await expect(dialog).toHaveAttribute("data-state", "open");
@@ -52,11 +52,11 @@ test("reduced motion closes without a visual exit and backdrop presses dismiss o
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/#component/dialog");
   const opener = page.locator(".playground-canvas").getByRole("button", {
-    name: "Open a little conversation",
+    name: "Open dialog",
   });
   await opener.click();
   const dialog = page.getByRole("dialog", {
-    name: "Keep this thought?",
+    name: "Save this note?",
     exact: true,
   });
   await expect(dialog).toHaveAttribute("data-state", "open");
@@ -91,11 +91,11 @@ test("a controlled reopen reverses the exit without losing native modality", asy
 }) => {
   await page.goto("/#component/dialog");
   const opener = page.locator(".playground-canvas").getByRole("button", {
-    name: "Open a little conversation",
+    name: "Open dialog",
   });
   await opener.click();
   const dialog = page.getByRole("dialog", {
-    name: "Keep this thought?",
+    name: "Save this note?",
     exact: true,
   });
   await expect(dialog).toHaveAttribute("data-state", "open");
@@ -112,7 +112,7 @@ test("a controlled reopen reverses the exit without losing native modality", asy
               ".playground-canvas button",
             ),
           ].find((candidate) =>
-            candidate.textContent?.includes("Open a little conversation"),
+            candidate.textContent?.includes("Open dialog"),
           )!;
           button.click();
           resolve();
@@ -146,11 +146,11 @@ test("a selection that begins on the paper cannot dismiss it by ending outside",
   await page
     .locator(".playground-canvas")
     .getByRole("button", {
-      name: "Open a little conversation",
+      name: "Open dialog",
     })
     .click();
   const dialog = page.getByRole("dialog", {
-    name: "Keep this thought?",
+    name: "Save this note?",
     exact: true,
   });
   await expect(dialog).toHaveAttribute("data-state", "open");
@@ -178,11 +178,11 @@ test("paper remains usable in a short narrow viewport and only its body scrolls"
   await page
     .locator(".playground-canvas")
     .getByRole("button", {
-      name: "Open a little conversation",
+      name: "Open dialog",
     })
     .click();
   const dialog = page.getByRole("dialog", {
-    name: "Keep this thought?",
+    name: "Save this note?",
     exact: true,
   });
   await expect(dialog).toHaveAttribute("data-state", "open");
@@ -234,10 +234,10 @@ test("paper remains usable in a short narrow viewport and only its body scrolls"
     dialog.getByRole("button", { name: "Save note", exact: true }),
   ).toBeInViewport();
   await expect(
-    dialog.getByRole("heading", { name: "Keep this thought?", exact: true }),
+    dialog.getByRole("heading", { name: "Save this note?", exact: true }),
   ).toBeInViewport();
   await expect(
-    dialog.getByText("A small place for something worth remembering.", {
+    dialog.getByText("Choose a title so you can find this note later.", {
       exact: true,
     }),
   ).toBeInViewport();
@@ -251,11 +251,11 @@ test("a long header remains readable by scrolling while its close and actions st
   await page
     .locator(".playground-canvas")
     .getByRole("button", {
-      name: "Open a little conversation",
+      name: "Open dialog",
     })
     .click();
   const dialog = page.getByRole("dialog", {
-    name: "Keep this thought?",
+    name: "Save this note?",
     exact: true,
   });
   await expect(dialog).toHaveAttribute("data-state", "open");
@@ -301,7 +301,7 @@ test("Escape dismisses the nested margin before its modal and restores each open
   const opener = page.getByRole("button", { name: "Open layered modal" });
   await opener.click();
   const dialog = page.getByRole("dialog", {
-    name: "A thought worth keeping",
+    name: "Where should I save this?",
     exact: true,
   });
   await expect(dialog).toHaveAttribute("data-state", "open");
@@ -310,7 +310,7 @@ test("Escape dismisses the nested margin before its modal and restores each open
   });
   await marginOpener.click();
   const margin = page.getByRole("dialog", {
-    name: "A name is just a starting point",
+    name: "Choosing a notebook name",
     exact: true,
   });
   await expect(margin).toBeVisible();
@@ -469,10 +469,10 @@ test("a whole paper note slides and fades through connected folds on persistent 
   });
   const opener = page
     .locator(".playground-canvas")
-    .getByRole("button", { name: "Open a little conversation" });
+    .getByRole("button", { name: "Open dialog" });
   await opener.click();
   const dialog = page.getByRole("dialog", {
-    name: "Keep this thought?",
+    name: "Save this note?",
     exact: true,
   });
   await expect(dialog).toHaveClass(/dm-dialog--fold/);
@@ -596,10 +596,10 @@ test("native modality waits for a longer owned fold phase before restoring focus
   });
   const opener = page
     .locator(".playground-canvas")
-    .getByRole("button", { name: "Open a little conversation" });
+    .getByRole("button", { name: "Open dialog" });
   await opener.click();
   const dialog = page.getByRole("dialog", {
-    name: "Keep this thought?",
+    name: "Save this note?",
     exact: true,
   });
   await expect(dialog).toHaveCSS("transform", "none");

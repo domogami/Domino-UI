@@ -1,9 +1,9 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
 const titles = [
-  "A small idea is ready to grow.",
-  "A few good things, kept together.",
-  "Follow a little curiosity.",
+  "My summer bucket list",
+  "Mom’s buttermilk pancakes",
+  "Try drawing without lifting your pen.",
 ];
 const transitionFor = (page: Page) =>
   page.locator(".layers-stage .dm-notification-transition");

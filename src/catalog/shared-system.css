@@ -205,12 +205,24 @@
   font-weight: 400;
 }
 .shared-shell {
-  height: 300px;
   overflow: hidden;
   border: 1px solid var(--dm-border);
   border-radius: 5px;
   background: var(--dm-paper);
   box-shadow: var(--dm-shadow);
+}
+@media (min-width: 1151px) {
+  .shared-preview-grid figure,
+  .shared-shell {
+    display: grid;
+  }
+  .shared-preview-grid figure {
+    grid-template-rows: 1fr auto;
+  }
+  .shared-shell {
+    grid-template-rows: auto 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 .shared-shell-chrome {
   color: var(--dm-sidebar-ink);

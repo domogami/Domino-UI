@@ -19,10 +19,10 @@ await mkdir(destination, { recursive: true });
 const xml = (text) =>
   text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 const labels = {
-  notebook: "An open bullet journal with little checkboxes and a pen",
+  notebook: "An open bullet journal with checkboxes and a pen",
   flight: "A folded paper plane with a loose looping flight trail",
   garden: "A small leafy idea growing out of a stack of notebook pages",
-  camera: "A little camera beside two keepsake photographs",
+  camera: "A camera beside two instant photos",
   keyboard: "A mechanical keyboard with a curly cable and a few teal keys",
   compass: "An open compass resting on a folded map with a wandering trail",
 };

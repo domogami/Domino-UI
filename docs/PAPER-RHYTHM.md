@@ -12,7 +12,7 @@ import "@domlee/ui/fonts.css";
 export function NotebookPage() {
   return (
     <Paper pattern="lined" ruleAlign="between" padding="md">
-      <h2>A little room for curiosity</h2>
+      <h2>Notes from the trail</h2>
       <p>
         One useful thought, then another. Let the words find their own space.
       </p>

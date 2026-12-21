@@ -30,7 +30,7 @@ test("three ribbon faces keep real wrapped labels inside their painted paper", a
       fixture.style.width = `${width}px`;
       for (const copy of [
         "Paper & patience",
-        "A notebook full of small thoughts and a little room to grow",
+        "A notebook full of field sketches from a week on the coast",
         "AnUnusuallyLongUnbrokenNotebookHeadingThatStillNeedsToFit",
       ]) {
         const clone = source.cloneNode(true) as HTMLElement;

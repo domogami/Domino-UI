@@ -15,7 +15,7 @@ test("popover resize constraints settle without a ResizeObserver feedback loop",
   });
   await trigger.click();
   const popover = page.getByRole("dialog", {
-    name: "A thought in the margin",
+    name: "Notebook shortcuts",
     exact: true,
   });
   await expect(popover).toHaveAttribute("data-state", "open");
@@ -51,7 +51,7 @@ test("popover resize constraints settle without a ResizeObserver feedback loop",
   }
 
   const pin = popover.getByRole("checkbox", {
-    name: "Pin this thought for later",
+    name: "Pin these shortcuts",
     exact: true,
   });
   await pin.check();

@@ -14,14 +14,14 @@ import { Icon } from "../Icons";
 function TaskCheckboxDemo({ compact = false }: { compact?: boolean }) {
   const [completed, setCompleted] = useState([false, true, false]);
   const tasks = [
-    "Leave a little room for curiosity",
-    "Keep the pieces that feel like you",
-    "Write down the small idea that keeps returning, then give it a little room to grow.",
+    "Watch a meteor shower",
+    "Go to the movies",
+    "Figure out which constellation I’m looking at (without pulling out my phone)",
   ];
   return (
     <div className="task-checkbox-demo demo-stack">
       <fieldset>
-        <legend>Today, a few good things</legend>
+        <legend>My summer bucket list</legend>
         {tasks.slice(0, compact ? 2 : 3).map((label, index) => (
           <UI.TaskCheckbox
             key={label}
@@ -36,7 +36,7 @@ function TaskCheckboxDemo({ compact = false }: { compact?: boolean }) {
             }
             description={
               !compact && index === 0
-                ? "A small thing worth keeping."
+                ? "(and make a wish)"
                 : undefined
             }
           />
@@ -50,14 +50,18 @@ function TaskCheckboxDemo({ compact = false }: { compact?: boolean }) {
               size="sm"
               onClick={() => setCompleted([false, false, false])}
             >
-              A fresh list
+              Clear checks
             </UI.Button>
             <span className="hand-small" role="status">
-              {completed.filter(Boolean).length} of 3, thoughtfully done.
+              {completed.filter(Boolean).length} of 3 done.
             </span>
           </div>
           <small className="task-checkbox-demo__source">
-            From the Quartz garden · 220ms drawn check · 280ms ink strike
+            From my{" "}
+            <a className="text-link" href="https://domogami.github.io/my-experiences/summer-2026-bucket-list">
+              summer bucket list
+            </a>{" "}
+            · 220ms check · 280ms strike
           </small>
         </>
       )}
@@ -78,7 +82,7 @@ function PaperDemo({ compact }: { compact: boolean }) {
         <h3>A place to begin</h3>
         <p>One thought, then another.</p>
         {!compact && (
-          <p>A steady rhythm gives the words a little room to breathe.</p>
+          <p>The ruled lines stay clear of the letters, even when the text wraps.</p>
         )}
       </UI.Paper>
       {!compact && (
@@ -180,7 +184,7 @@ function NavTrailDemo({ quiet }: { quiet: boolean }) {
       {(
         [
           ["notes", "Notes worth keeping", "book"],
-          ["ideas", "A little room for ideas", "pen"],
+          ["ideas", "Ideas to try", "pen"],
           ["kept", "Made & loved", "heart"],
         ] as const
       ).map(([id, label, icon]) => (
@@ -228,7 +232,7 @@ function RibbonBannerDemo({
     <div className="ribbon-banner-demo demo-stack">
       <div className="journal-art-demo journal-art-demo--ribbon">
         <UI.RibbonBanner
-          lines={["Paper & patience", "A little curiosity", "Room to grow"]}
+          lines={["Paper & patience", "Open questions", "Room to grow"]}
           tone={tone}
           colors={custom ? colors : undefined}
           animate={!quiet}
@@ -310,7 +314,7 @@ const timelineMilestones: readonly UI.TimelineItem[] = [
   {
     id: "grow",
     meta: "02 / GROW",
-    title: "A little momentum",
+    title: "The first draft",
     description: "Keep the pieces that feel useful.",
   },
   {
@@ -319,7 +323,7 @@ const timelineMilestones: readonly UI.TimelineItem[] = [
     title: "Something worth sharing",
     description: (
       <>
-        Let your idea find a little place in the world.{" "}
+        Put the draft to work.{" "}
         <a className="timeline-demo__link" href="#getting-started">
           Try it in a project.
         </a>
@@ -396,7 +400,7 @@ function PolaroidStackDemo({
       id: "snap75-top",
       src: `${import.meta.env.BASE_URL}images/snap75-top.jpg`,
       alt: "SNAP-75 split keyboard from above, with colorful keycaps and two screens",
-      caption: "every little detail.",
+      caption: "the view from above.",
     },
     {
       id: "snap75-desk",
@@ -426,7 +430,7 @@ function PolaroidStackDemo({
       {!compact && (
         <>
           <p className="polaroid-demo__hint">
-            Flick through a few good things. The page still scrolls.
+            Swipe sideways to see the next photo. Swipe up to keep scrolling.
           </p>
           <div className="polaroid-demo__actions">
             <UI.Button
@@ -569,7 +573,7 @@ export function Demo({
                 label: "Copy a thought",
                 onSelect: () => {
                   void navigator.clipboard?.writeText(
-                    "Leave a little room for curiosity.",
+                    "Watch a meteor shower.",
                   );
                   setSaved(true);
                 },
@@ -582,7 +586,7 @@ export function Demo({
               },
             ]}
           />
-          {saved && <small role="status">A thought, kept.</small>}
+          {saved && <small role="status">Done.</small>}
         </div>
       );
     case "input":
@@ -590,20 +594,20 @@ export function Demo({
         <div className="demo-stack">
           <UI.Input
             label="Notebook title"
-            placeholder="A thought worth keeping"
-            hint={compact ? undefined : "Give it a small, specific name."}
+            placeholder="My summer bucket list"
+            hint={compact ? undefined : "Use a name you’ll remember when you search."}
           />
           {!compact && (
             <>
               <UI.Input
-                label="A thought that needs a name"
-                error="Add a title before keeping this note."
+                label="Note title"
+                error="Add a title before saving."
                 placeholder="Your title"
               />
               <UI.Input
                 label="A quiet field"
                 disabled
-                value="Taking a little break"
+                value="On pause"
                 readOnly
               />
             </>
@@ -631,7 +635,7 @@ export function Demo({
       return (
         <div className="demo-stack">
           <UI.Checkbox label="Leave room for curiosity" defaultChecked />
-          <UI.Checkbox label="Try something a little different" />
+          <UI.Checkbox label="Try a different layout" />
           {!compact && (
             <>
               <UI.Checkbox label="A thought for another day" disabled />
@@ -647,7 +651,7 @@ export function Demo({
     case "radio-group":
       return (
         <UI.RadioGroup
-          label="A little reading time"
+          label="Reading pace"
           quiet={quiet}
           defaultValue="slow"
           options={[
@@ -707,17 +711,16 @@ export function Demo({
       return (
         <UI.Card
           eyebrow="FROM THE NOTEBOOK"
-          title="A small beginning"
-          description="Every garden starts somewhere."
+          title="Mom’s buttermilk pancakes"
+          description="My recipe notes"
         >
           {!compact && (
             <>
               <p>
-                One thought, carefully kept. A little room for it to become
-                something.
+                Use a bit less buttermilk if you want them fluffier. And whatever you do, don’t overmix the batter!
               </p>
               <UI.Button size="sm" variant="secondary" onClick={notice}>
-                {saved ? "A thought, saved ✓" : "Keep this thought"}
+                {saved ? "Saved ✓" : "Save note"}
               </UI.Button>
             </>
           )}
@@ -786,8 +789,8 @@ export function Demo({
           </UI.Callout>
           {!compact && (
             <>
-              <UI.Callout title="A little context" tone="info">
-                Paper is the canvas. Ink does the talking.
+              <UI.Callout title="Paper and ink" tone="info">
+                The ink color follows your theme.
               </UI.Callout>
               <UI.Callout title="A gentle reminder" tone="warning">
                 Give your work a title before you leave.
@@ -806,7 +809,7 @@ export function Demo({
           {!compact && (
             <>
               <UI.Progress label="Just beginning" value={8} />
-              <UI.Progress label="A thought, finished" value={100} />
+              <UI.Progress label="Reading progress" value={100} />
             </>
           )}
         </div>
@@ -869,11 +872,11 @@ export function Demo({
         <UI.EmptyState
           icon={<Icon name="pen" size={28} />}
           title="A fresh page"
-          description="A little room for your next idea."
+          description="No notes yet. Write your first entry here."
           action={
             !compact && (
               <UI.Button onClick={notice}>
-                {saved ? "Your first thought ✓" : "Write a note"}
+                {saved ? "Note created ✓" : "Write a note"}
               </UI.Button>
             )
           }
@@ -883,7 +886,7 @@ export function Demo({
       return (
         <UI.NotificationCard
           source="The garden"
-          title="A small idea is ready to grow."
+          title="My summer bucket list"
           time={compact ? undefined : "JUST NOW"}
           count={3}
           surface="ink"
@@ -891,31 +894,31 @@ export function Demo({
           actions={
             !compact && (
               <UI.Button size="sm" onClick={notice}>
-                {saved ? "A thought, kept ✓" : "Keep this thought"}
+                {saved ? "Saved ✓" : "Save note"}
               </UI.Button>
             )
           }
         >
-          <p>Your note is saved. Leave a little room for what comes next.</p>
+          <p>Watch a meteor shower (and make a wish). Figure out which constellation I’m looking at without using an app.</p>
         </UI.NotificationCard>
       );
     case "popover":
       return (
         <UI.Popover
-          title="A thought in the margin"
-          description="A little context, close at hand."
+          title="Notebook shortcuts"
+          description="Keep these shortcuts in your notes."
           trigger={
             <UI.Button variant="secondary">
               A closer look <Icon name="plus" size={15} />
             </UI.Button>
           }
           footer={
-            <span className="hand-small">small enough to keep nearby.</span>
+            <span className="hand-small">Esc closes this popover.</span>
           }
         >
-          <p>Keep related context beside the thing it explains.</p>
+          <p>Press ⌘ K on a Mac or Ctrl K on Windows to search the notebook.</p>
           <UI.Checkbox
-            label="Keep this thought nearby"
+            label="Pin these shortcuts"
             checked={saved}
             onChange={(event) => setSaved(event.target.checked)}
           />
@@ -925,8 +928,8 @@ export function Demo({
       return toast ? (
         <UI.Toast
           eyebrow="Your notebook"
-          title="A thought, saved."
-          description={compact ? undefined : "Ready when you come back."}
+          title="Note saved."
+          description={compact ? undefined : "You’ll find it in Field notes."}
           onDismiss={() => setToast(false)}
         />
       ) : (
@@ -942,18 +945,18 @@ export function Demo({
             variant="secondary"
             onClick={() => setOpen(true)}
           >
-            Open a little conversation
+            Open dialog
             <Icon name="external" size={15} />
           </UI.Button>
           <UI.Dialog
             open={open}
             returnFocusRef={dialogTriggerRef}
             onClose={() => setOpen(false)}
-            title="Keep this thought?"
-            eyebrow="YOUR NOTEBOOK / A SMALL DECISION"
+            title="Save this note?"
+            eyebrow="YOUR NOTEBOOK / SAVE NOTE"
             icon={<Icon name="book" />}
             surface="ink"
-            description="A small place for something worth remembering."
+            description="Choose a title so you can find this note later."
             footer={
               <>
                 <UI.Button variant="ghost" onClick={() => setOpen(false)}>
@@ -972,11 +975,11 @@ export function Demo({
           >
             <UI.Input
               label="Note title"
-              defaultValue="A little room for curiosity"
+              defaultValue="My summer bucket list"
             />
           </UI.Dialog>
           {saved && (
-            <small role="status">Your thought is saved in this example.</small>
+            <small role="status">Note saved for this demo.</small>
           )}
         </>
       );
@@ -996,21 +999,21 @@ export function Demo({
             returnFocusRef={dialogTriggerRef}
             onClose={() => setDrawer(false)}
             title="In the margins"
-            description="A few details, close at hand."
+            description="Notes and reminders for this page."
           >
             <UI.JournalList
               items={[
-                { id: "a", type: "note", content: "Let small things grow." },
+                { id: "a", type: "note", content: "The meteor shower is this weekend." },
                 {
                   id: "b",
                   type: "task",
-                  content: "Make a little room for an idea.",
+                  content: "Find a spot away from the city lights.",
                 },
               ]}
             />
             <UI.Textarea
-              label="A passing thought"
-              placeholder="Something to come back to…"
+              label="Notes"
+              placeholder="Where should we watch from?"
             />
           </UI.Drawer>
         </>
@@ -1059,23 +1062,19 @@ export function Demo({
               id: "notes",
               label: "Notes",
               content: (
-                <p>A thought worth keeping. A sentence to come back to.</p>
+                <p>I keep switching between my editor and my notes.</p>
               ),
             },
             {
               id: "ideas",
               label: "Ideas",
-              content: (
-                <p>
-                  Loose beginnings. Little possibilities. Things taking root.
-                </p>
-              ),
+              content: <p>What if I gave Obsidian its own keyboard shortcut?</p>,
             },
             {
               id: "saved",
               label: "For later",
               content: (
-                <p>Good ideas can wait here until the time feels right.</p>
+                <p>Add the shortcut to my dotfiles so I have it on my next Mac.</p>
               ),
             },
           ]}
@@ -1089,13 +1088,13 @@ export function Demo({
               id: "start",
               title: "Where do I start?",
               content:
-                "Start with the smallest useful thing. A button, a label, a little room to write.",
+                "Start with one task. For a notebook entry, pair a text field with a Save button.",
             },
             {
               id: "grow",
               title: "What if it grows?",
               content:
-                "Give it a little space. Keep the same tokens and compose the pieces you already have.",
+                "Reuse the same colors and spacing as you add fields, actions, or a second page.",
             },
           ]}
         />
@@ -1145,27 +1144,27 @@ export function Demo({
       return (
         <UI.StickyNote tone="sage">
           <span className="hand-text">
-            Remember to leave
-            <br />a little room
+            Pack a pen
+            <br />and a spare
             <br />
-            for curiosity.
+            cartridge.
           </span>
         </UI.StickyNote>
       );
     case "journal-list":
       return (
         <UI.JournalList
-          label="A little journal key"
+          label="Today’s notebook"
           items={[
             { id: "task", type: "task", content: "Plant a small idea" },
-            { id: "done", type: "completed", content: "Make a little space" },
+            { id: "done", type: "completed", content: "Clear the desk" },
             { id: "note", type: "note", content: "Leave room to grow" },
             ...(!compact
               ? [
                   {
                     id: "event",
                     type: "event" as const,
-                    content: "A little happening",
+                    content: "Lunch at noon",
                   },
                   {
                     id: "migrated",
@@ -1233,8 +1232,8 @@ export function Demo({
                     [
                       "An open bullet journal and pen",
                       "A folded paper plane with a looping trail",
-                      "A little idea growing from notebook pages",
-                      "A little camera beside two keepsake photographs",
+                      "A seedling growing from notebook pages",
+                      "A camera beside two instant photos",
                       "A mechanical keyboard with a curly cable and a few teal keys",
                       "An open compass resting on a folded map with a wandering trail",
                     ][index]
@@ -1245,9 +1244,9 @@ export function Demo({
                     {
                       [
                         "a page for today",
-                        "a little room to wander",
+                        "take the scenic route",
                         "small thoughts grow here",
-                        "keep the little things",
+                        "keep this one",
                         "one thought at a time",
                         "leave room for a detour",
                       ][index]
@@ -1276,7 +1275,7 @@ export function Demo({
                       [
                         "notes to shuffle",
                         "follow a thread",
-                        "look a little closer",
+                        "look closer",
                       ][index]
                     }
                   </figcaption>
@@ -1288,7 +1287,7 @@ export function Demo({
     case "handwritten-note":
       return (
         <HandwrittenNote>
-          a little room for curiosity <SketchArrow direction="down-right" />
+          start in the margin <SketchArrow direction="down-right" />
         </HandwrittenNote>
       );
     case "crane":
@@ -1362,6 +1361,6 @@ export function Demo({
         </label>
       );
     default:
-      return <UI.EmptyState title="A little room for an idea" />;
+      return <UI.EmptyState title="No preview available" />;
   }
 }

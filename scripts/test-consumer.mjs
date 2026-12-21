@@ -158,11 +158,11 @@ function App() {
   ];
   const milestones: readonly TimelineItem[] = [
     {id: "idea", title: <span>A useful beginning</span>, meta: <time dateTime="2026-01-01">January</time>, description: <p>A short note with <a href="/notes/idea">its own destination</a>.</p>},
-    {id: "kept", title: "A thought worth keeping", description: <p>A little room to grow.</p>},
+    {id: "kept", title: "A thought worth keeping", description: <p>The next draft.</p>},
   ];
   const drawing: DrawingProps = { animate: true, quiet: false, speed: 1, replayKey: 0 };
   const pageTransition = useMemo(() => createPageTransition(), []);
-  return <ThemeProvider><TouchFeedbackProvider><ThemeToggle /><Card title={heading} className="dm-page-transition"><Button ref={returnFocusRef} trailingIcon={<Chevron />} onClick={() => setOpen(true)}>Keep going</Button><Button variant="secondary" onClick={() => { void pageTransition.run(() => flushSync(() => setHeading("A new notebook page"))); }}>Turn page</Button><TaskCheckbox label="A little progress" /><NotebookSketch variant="flight" replayOnClick /><HairlineSketch variant="branches" /><Skeleton width="70%" /><Waveform playing samples={[0, .8, .2, .6, 0]} decorative={false} label="Package amplitude envelope" />
+  return <ThemeProvider><TouchFeedbackProvider><ThemeToggle /><Card title={heading} className="dm-page-transition"><Button ref={returnFocusRef} trailingIcon={<Chevron />} onClick={() => setOpen(true)}>Keep going</Button><Button variant="secondary" onClick={() => { void pageTransition.run(() => flushSync(() => setHeading("A new notebook page"))); }}>Turn page</Button><TaskCheckbox label="Finish the first draft" /><NotebookSketch variant="flight" replayOnClick /><HairlineSketch variant="branches" /><Skeleton width="70%" /><Waveform playing samples={[0, .8, .2, .6, 0]} decorative={false} label="Package amplitude envelope" />
     <PolaroidStack photos={photos} label="Package photo stack" quiet aspectRatio={16 / 9} onIndexChange={(index, photo) => void [index, photo.id]} />
     <Timeline items={milestones} label="Package milestones" animate quiet={false} replayKey={heading} start={2} data-consumer="timeline" />
     <Paper pattern="lined" ruleAlign="between" padding="sm" data-consumer="ruled-paper"><h2>Room for the words</h2><p>Guides stay clear when the paragraph wraps.</p></Paper>
@@ -309,7 +309,7 @@ await navigation;
 pageTransition.skip();
 pageTransition.cancel();
 const html = renderToString(h(ThemeProvider, {}, h(Card, {title: "A shared notebook"},
-  h(TaskCheckbox, {label:"A little progress"}), h(NotebookSketch, {variant:"notebook", quiet:true}), h(HairlineSketch, {variant:"riffle", quiet:true}), h(Skeleton, {width:"70%"}), h(Chevron),
+  h(TaskCheckbox, {label:"Finish the first draft"}), h(NotebookSketch, {variant:"notebook", quiet:true}), h(HairlineSketch, {variant:"riffle", quiet:true}), h(Skeleton, {width:"70%"}), h(Chevron),
   h(PolaroidStack, {label:"Package photo stack", quiet:true, photos:[{id:"first", src:"/photos/first.jpg", alt:"Package first photo"}, {id:"second", src:"/photos/second.jpg", alt:"Package second photo"}, {id:"third", src:"/photos/third.jpg", alt:"Package third photo"}]}),
   h(RibbonBanner, {lines:["Paper", "A longest middle label", "Ink"], colors:{face:"#fbf9f1", reverse:"#bfd0c4", ink:"#0e7c79", outline:"#272d30"}, animate:true}),
   h(NavTrail, {containerRef:{current:null}, activeKey:"notes", quiet:true}),

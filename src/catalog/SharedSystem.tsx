@@ -69,7 +69,7 @@ function PortfolioShell() {
         </span>
       </div>
       <div className="shared-shell-document shared-portfolio-document">
-        <span className="shared-shell-eyebrow">A LITTLE ABOUT ME</span>
+        <span className="shared-shell-eyebrow">ABOUT ME</span>
         <HeroName quiet className="shared-hero-name" />
         <p>Making things. Following curiosity.</p>
         <div className="shared-small-banner">
@@ -85,7 +85,7 @@ function PortfolioShell() {
             <span>From the garden</span>
           </div>
         </div>
-        <span className="shared-hand-note">a little room to explore</span>
+        <span className="shared-hand-note">see what I’m working on</span>
       </div>
     </div>
   );
@@ -161,7 +161,7 @@ function ObsidianShell() {
               <span className="shared-journal-box">
                 <Icon name="check" size={12} />
               </span>{" "}
-              Make a little progress
+              Finish the first draft
             </li>
             <li>
               <SketchArrow direction="right" /> Carry an idea forward

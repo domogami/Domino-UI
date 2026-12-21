@@ -250,9 +250,9 @@ test("real dialog close controls retain a centered 44px target on desktop and mo
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/#component/dialog");
     await page
-      .getByRole("button", { name: "Open a little conversation" })
+      .getByRole("button", { name: "Open dialog" })
       .click();
-    const dialog = page.getByRole("dialog", { name: "Keep this thought?" });
+    const dialog = page.getByRole("dialog", { name: "Save this note?" });
     await expect(dialog).toBeVisible();
     await expect
       .poll(() =>

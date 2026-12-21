@@ -17,7 +17,7 @@ const meanings: Record<Feedback, { title: string; use: string }> = {
     use: "A button, keypad action, or ordinary control.",
   },
   selection: {
-    title: "A little change",
+    title: "Selection change",
     use: "A tab, a forecast sample, a repeated result, or photo selection.",
   },
   draw: {
@@ -145,7 +145,7 @@ function HapticPlayground() {
             Keep a real native control for browser-managed feedback.
           </p>
           <label className="haptics-switch-label">
-            <span>Keep a little space</span>
+            <span>Native switch example</span>
             <InkSwitch
               aria-label="Native switch example"
               checked={native}
@@ -221,8 +221,8 @@ export function HapticsPage({ copy }: { copy: (text: string) => void }) {
     <>
       <PageIntro
         eyebrow="INTERACTION / TOUCH FEEDBACK"
-        title="A little feedback"
-        description="The personal notebook has a sense of touch, too. Keep its five patterns, explicit drawing cues, and Safari’s native tap path together with the rest of the system."
+        title="Touch feedback"
+        description="Try the five feedback patterns from my site, then test the native switch on an iPhone."
       />
       <div className="entry-badges">
         <Badge tone="sage">From the personal site</Badge>

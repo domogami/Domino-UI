@@ -165,7 +165,7 @@ function Notebook() {
         <Ink d="m267 162 10 4m-8-5 19-52m-28 71 2-7m20-55 10 4" step={8} />
         <Ink d="m286 105 2-6q1-4 4-3l3 1q3 1 2 5l-2 6" step={8} tone="accent" />
         <Caption x={84} y={218} rotate={-3}>
-          a little room to think.
+          room to think.
         </Caption>
         <Ink d="M80 204q-9-5-15-5m3-5-4 5 5 4" step={8} tone="accent" />
       </g>
@@ -206,7 +206,7 @@ function Flight() {
       </g>
       <g className="dm-notebook-sketch-layer">
         <Caption x={51} y={205} rotate={-4} step={6}>
-          follow a little curiosity.
+          see where it goes.
         </Caption>
         <Ink d="M151 209q33 1 70-5" step={7} tone="accent" />
         <Ink d="M233 183q12-7 12-21m-5 4 5-5 4 5" step={7} tone="accent" />
@@ -351,7 +351,7 @@ function Camera() {
       </g>
       <g className="dm-notebook-sketch-layer dm-notebook-sketch-layer--front">
         <Caption x={71} y={217} rotate={-3}>
-          keep the little things.
+          keep this one.
         </Caption>
         <Ink d="M243 199q14-8 15-24m-6 5 6-6 3 8" step={8} tone="accent" />
         <Ink

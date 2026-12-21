@@ -291,7 +291,7 @@ test("search is the top modal and consumes its own Escape before navigation clos
   const searchButton = page.locator(".sidebar-search");
   await searchButton.click();
   const search = page.getByRole("dialog", {
-    name: "Find a little something",
+    name: "Search the notebook",
     exact: true,
   });
   await expect(search).toBeVisible();

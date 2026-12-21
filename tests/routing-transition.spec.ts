@@ -230,7 +230,7 @@ test("search and mobile navigation keep their own close motion and focus restora
   const searchButton = page.locator(".sidebar-search");
   await searchButton.click();
   const search = page.getByRole("dialog", {
-    name: "Find a little something",
+    name: "Search the notebook",
     exact: true,
   });
   await search

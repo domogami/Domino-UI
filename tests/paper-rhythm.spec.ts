@@ -55,7 +55,7 @@ async function mountPaper(
         e(
           "p",
           null,
-          "One thought, then another. A steady rhythm gives the words a little room to breathe. Descenders—gypqj—must always stay clear of a rule.",
+          "One thought, then another. The ruled lines stay clear of the letters, even when the text wraps. Descenders—gypqj—must always stay clear of a rule.",
         ),
         e(
           "p",
@@ -107,7 +107,7 @@ async function mountPaper(
                 viewBox: "0 0 100 35",
                 width: "100%",
                 height: 90,
-                "aria-label": "A little ink sketch",
+                "aria-label": "An ink sketch",
               },
               e("path", {
                 d: "M2 30 Q25 2 50 20 T98 5",

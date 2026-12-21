@@ -69,7 +69,7 @@ export default function NotebookLayers() {
         <NotificationCard
           source="Journal"
           time="Just now"
-          title="A little room for a new idea"
+          title="Field notes from Saturday"
           count={3}
           surface="ink"
           actions={

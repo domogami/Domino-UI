@@ -245,7 +245,7 @@ export default function App() {
       notify(
         text.startsWith("#")
           ? `${text.toUpperCase()} copied.`
-          : "A little snippet, copied.",
+          : "Copied to clipboard.",
       );
     } catch {
       notify("Copy is unavailable here. Select the text and copy it manually.");
@@ -340,7 +340,7 @@ export default function App() {
             }}
           >
             <Icon name="search" size={16} />
-            <span>Find a little something…</span>
+            <span>Search the notebook…</span>
             <kbd>⌘ K</kbd>
           </button>
           <nav ref={sidebarNav} className="dm-nav-trail-host">
@@ -391,9 +391,9 @@ export default function App() {
           <div className="sidebar-footer">
             <SiteTouchFeedback />
             <span className="sidebar-note">
-              a few good pieces,
+              a few good pieces
               <br />
-              endless little possibilities.
+              from my notebook
               <SketchArrow direction="up-right" />
             </span>
             <div>
@@ -405,7 +405,9 @@ export default function App() {
                 By Dom Lee <Icon name="external" size={12} />
               </a>
               <span className="tiny-dot" />
-              Built with curiosity
+              <a href="https://domogami.github.io/" target="_blank" rel="noreferrer">
+                My digital garden <Icon name="external" size={12} />
+              </a>
             </div>
           </div>
         </aside>
@@ -497,7 +499,7 @@ export default function App() {
               )}
             <footer className="page-footer">
               <span>
-                <i /> PAPER, INK & A LITTLE CURIOSITY
+                <i /> PAPER, INK & CURIOSITY
               </span>
               <a
                 href="https://dominicklee.net/"
@@ -514,7 +516,7 @@ export default function App() {
       <Dialog
         open={searchOpen}
         onClose={() => setSearchOpen(false)}
-        title="Find a little something"
+        title="Search the notebook"
         description="Components, foundations, and notes from the guide."
         className="command-dialog"
         motion="settle"
@@ -582,27 +584,32 @@ function Overview({ copy }: { copy: (text: string) => void }) {
     <>
       <div className="overview-folio">
         <span>
-          <span className="tiny-dot" /> THE LIVING FIELD GUIDE
+          <span className="tiny-dot" /> DOMINO UI / REACT + TYPESCRIPT
         </span>
-        <span>VOL. 01 / ALWAYS GROWING</span>
+        <span>VOL. 01 / 2026</span>
       </div>
       <section className="overview-hero">
         <div className="overview-intro">
           <div className="eyebrow">A DESIGN SYSTEM BY DOM LEE</div>
           <h1>
-            A little structure.
-            <br />A lot of{" "}
+            My bullet journal
+            <br />in{" "}
             <span>
-              character
-              <svg viewBox="0 0 300 12" aria-hidden="true">
+              React
+              <svg
+                viewBox="0 0 300 12"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
                 <path d="M3 8C75 0 200 0 296 6M22 11c64-5 181-5 254-2" />
               </svg>
             </span>
             <span className="title-period">.</span>
           </h1>
           <p>
-            A collection of thoughtful pieces for the things we make. Rooted in
-            bullet journals, folded paper, and a little everyday curiosity.
+            Hey, I’m Dom! I wanted my website and my digital garden to look
+            like my bullet journal. I ended up going down a rabbit hole
+            figuring out how to cross off a task that wraps onto a second line.
           </p>
           <div className="hero-actions">
             <a className="button-link" href="#components">
@@ -614,29 +621,29 @@ function Overview({ copy }: { copy: (text: string) => void }) {
               <Icon name="external" size={14} />
             </a>
           </div>
-          <div className="hero-annotation">
-            <HandwrittenNote>familiar pieces. your own story.</HandwrittenNote>
+          <a className="hero-annotation" href="#component/task-checkbox">
+            <HandwrittenNote>try crossing one off</HandwrittenNote>
             <SketchArrow direction="up-right" />
-          </div>
+          </a>
         </div>
         <div className="hero-specimen">
           <div className="specimen-paper">
             <span className="specimen-ribbon">
-              PAPER, PATIENCE & POSSIBILITY
+              SEATTLE · SOFTWARE ENGINEER
             </span>
             <div className="signature-preview">
               <HeroName />
             </div>
-            <HandwrittenNote>a little corner of the internet.</HandwrittenNote>
+            <HandwrittenNote>hey, welcome to my site!</HandwrittenNote>
             <div className="specimen-rule" />
             <div className="specimen-bottom">
-              <span>MADE TO FEEL HUMAN</span>
+              <span>DOMINICKLEE.NET</span>
               <Crane />
             </div>
             <span className="specimen-fold" />
           </div>
           <span className="specimen-caption">
-            the original signature, brought along.
+            the same animation I use on my site
             <SketchArrow direction="up" />
           </span>
         </div>
@@ -644,15 +651,15 @@ function Overview({ copy }: { copy: (text: string) => void }) {
       <div className="overview-stats">
         <div>
           <b>{entries.length}</b>
-          <span>CONSIDERED COMPONENTS</span>
+          <span>REACT COMPONENTS</span>
         </div>
         <div>
           <b>3</b>
-          <span>WAYS TO SEE THE PAGE</span>
+          <span>THEMES</span>
         </div>
         <div>
           <b>5</b>
-          <span>FONTS WITH A PURPOSE</span>
+          <span>TYPEFACES</span>
         </div>
         <a href="#getting-started">
           <Icon name="code" size={17} />
@@ -663,8 +670,8 @@ function Overview({ copy }: { copy: (text: string) => void }) {
       <section className="overview-foundations">
         <div className="section-heading">
           <div>
-            <span className="eyebrow">FIRST, A FEW FOUNDATIONS</span>
-            <h2>The little things that hold it together.</h2>
+            <span className="eyebrow">FOUNDATIONS</span>
+            <h2>Color, type, and spacing.</h2>
           </div>
           <a href="#colors" className="text-link">
             Open the guide
@@ -687,19 +694,19 @@ function Overview({ copy }: { copy: (text: string) => void }) {
             </div>
             <div>
               <h3>Color & themes</h3>
-              <p>Warm paper. Clear ink. A little green.</p>
+              <p>Warm paper, dark ink, and teal accents.</p>
               <Icon name="arrow" size={16} />
             </div>
           </a>
           <a href="#typography" className="foundation-card">
             <div className="type-preview">
               <b>Aa</b>
-              <span>a little hello.</span>
+              <span>hello there.</span>
               <code>01 / TYPE</code>
             </div>
             <div>
               <h3>Typography</h3>
-              <p>Five voices, each with a place.</p>
+              <p>When I use handwriting and when I type.</p>
               <Icon name="arrow" size={16} />
             </div>
           </a>
@@ -713,7 +720,7 @@ function Overview({ copy }: { copy: (text: string) => void }) {
             </div>
             <div>
               <h3>Space & surfaces</h3>
-              <p>A steady rhythm. Room to breathe.</p>
+              <p>How I line up text on ruled paper.</p>
               <Icon name="arrow" size={16} />
             </div>
           </a>
@@ -722,8 +729,8 @@ function Overview({ copy }: { copy: (text: string) => void }) {
       <section className="overview-components">
         <div className="section-heading">
           <div>
-            <span className="eyebrow">THE COMPONENT SHELF</span>
-            <h2>Good pieces. Plenty of possibilities.</h2>
+            <span className="eyebrow">COMPONENTS</span>
+            <h2>What’s in the notebook?</h2>
           </div>
           <a href="#components" className="text-link">
             All {entries.length} components
@@ -745,29 +752,33 @@ function Overview({ copy }: { copy: (text: string) => void }) {
       </section>
       <section className="overview-note">
         <div>
-          <span className="eyebrow">A SMALL NOTE ON THE FEELING</span>
-          <h2>Intentional, never too precious.</h2>
+          <span className="eyebrow">FROM MY DIGITAL GARDEN</span>
+          <h2>Why animate a checkbox?</h2>
           <p>
-            The grid keeps things steady. The handwriting makes them personal. A
-            few folds and a little ink make room for a system that feels like
-            you.
+            One of my favorite parts of keeping a bullet journal is getting
+            to cross something off. When I wrote out my summer bucket list in
+            Obsidian, I wanted checking a box on my site to feel just as
+            satisfying (even if all I did was get a snow cone).
           </p>
-          <a className="text-link" href="#style-guide">
-            The principles behind the pieces <Icon name="arrow" size={16} />
+          <a
+            className="text-link"
+            href="https://domogami.github.io/my-experiences/summer-2026-bucket-list"
+          >
+            My summer bucket list <Icon name="arrow" size={16} />
           </a>
         </div>
         <HandwrittenNote>
-          let the details
+          yes, that’s
           <br />
-          do a little talking.
+          on the list
           <SketchArrow direction="left" />
         </HandwrittenNote>
       </section>
       <div className="quick-start">
         <div>
           <Icon name="code" />
-          <h3>A fresh page, in React.</h3>
-          <p>Typed components. Semantic tokens. Yours to compose.</p>
+          <h3>Using Domino UI in React</h3>
+          <p>Install the package, then import the components you need.</p>
         </div>
         <button
           className="quick-copy"
@@ -816,12 +827,12 @@ function ComponentGallery({ category }: { category?: string }) {
   return (
     <>
       <PageIntro
-        eyebrow={`THE COMPONENT SHELF / ${category?.toUpperCase() || "ALL PIECES"}`}
-        title={category || "A collection of good pieces"}
+        eyebrow={`COMPONENTS / ${category?.toUpperCase() || "ALL"}`}
+        title={category || "All components"}
         description={
           category
-            ? "Familiar patterns, with a little notebook character. Open a piece to explore its examples, code, and guidance."
-            : "From a small button to a folded note. Each piece includes a live example, typed React API, and a few notes on using it well."
+            ? "Choose a component to try it, copy the React code, or read the usage notes."
+            : "Open a component to try it and copy the React code. The task checkbox is the one from my digital garden."
         }
       />
       <div className="gallery-toolbar">
@@ -835,12 +846,12 @@ function ComponentGallery({ category }: { category?: string }) {
           />
         </div>
         <span>
-          {items.length} {items.length === 1 ? "piece" : "pieces"} on the shelf
+          {items.length} {items.length === 1 ? "component" : "components"}
         </span>
       </div>
       <div className="category-filters">
         <a href="#components" className={!category ? "is-active" : ""}>
-          All pieces
+          All components
         </a>
         {groups.map((group) => (
           <a
@@ -860,7 +871,7 @@ function ComponentGallery({ category }: { category?: string }) {
         </div>
       ) : (
         <div className="search-empty">
-          No pieces match that name. Try a shorter word.
+          No matching components. Try a shorter search.
         </div>
       )}
     </>
@@ -988,7 +999,7 @@ function ComponentDetail({
                 <Demo id={entry.id} key={replay} quiet={quiet} speed={speed} />
               </div>
               <div className="playground-caption">
-                <span>Try it. These pieces are made to be used.</span>
+                <span>Reset restores the original example.</span>
                 <span>
                   {isMotion
                     ? !isDrawingMotion
@@ -1037,7 +1048,7 @@ function ComponentDetail({
               </div>
             )}
             <div className="detail-summary">
-              <h2>A small note on using it</h2>
+              <h2>When to use it</h2>
               <p>{entry.guidance}</p>
               {entry.id === "crane" && (
                 <a className="text-link" href="#wallpapers">
@@ -1051,7 +1062,7 @@ function ComponentDetail({
         )}
         {tab === "react" && (
           <>
-            <h2>Make it your own</h2>
+            <h2>Using it in React</h2>
             <p className="guide-copy">
               {entry.usage ||
                 "Import the component from the library. Event handlers and state belong in your application."}
@@ -1067,7 +1078,7 @@ function ComponentDetail({
           <>
             <h2>The component API</h2>
             <p className="guide-copy">
-              Primary props for this piece. The exported TypeScript interfaces
+              Main props for this component. The exported TypeScript interfaces
               provide the complete native and component-specific API.
             </p>
             <div className="props-table-wrap">
@@ -1128,14 +1139,14 @@ function ComponentDetail({
         )}
         {tab === "guidelines" && (
           <>
-            <h2>Use it with a little care</h2>
+            <h2>Usage guidelines</h2>
             <div className="guideline-note">
-              <HandwrittenNote>the small decisions matter.</HandwrittenNote>
+              <HandwrittenNote>my notes on {entry.name.replace(/\.$/, "")}</HandwrittenNote>
               <p>{entry.guidance}</p>
             </div>
             <div className="two-columns">
               <div>
-                <h3>Keep the system together</h3>
+                <h3>Themes and spacing</h3>
                 <p className="guide-copy">
                   Use semantic tokens, the established fonts, and familiar
                   spacing. Check the component in Light, Dark, and Hybrid,
@@ -1147,7 +1158,7 @@ function ComponentDetail({
                 </a>
               </div>
               <div>
-                <h3>Make it work for everyone</h3>
+                <h3>Keyboard and screen size</h3>
                 <p className="guide-copy">
                   Give controls clear names and visible focus. Check keyboard
                   behavior, long labels, and narrow screens in the final page.
@@ -1193,16 +1204,16 @@ function MotionPage({ copy }: { copy: (text: string) => void }) {
       <PageIntro
         eyebrow="MOTION / THE ORIGINAL SIGNATURE"
         title="Outline, then ink"
-        description="The exact Dom Lee. letterforms from the personal site. A shared sketch, a sweep of ink, and one small green period."
+        description="I wanted to reuse the animation from my website. If you slow it down, you can see when the outline fills in and the period shows up."
       />
       <div className="motion-stage is-dotted">
         <div className="motion-stage-banner">SEATTLE · SOFTWARE ENGINEER</div>
         <div className="motion-name" key={`${replay}-${quiet}-${speed}`}>
           <HeroName quiet={quiet} speed={speed} />
         </div>
-        <HandwrittenNote>a little corner of the internet.</HandwrittenNote>
+        <HandwrittenNote>hey, welcome to my site!</HandwrittenNote>
         <span className="motion-stage-label">
-          THE SHARED SKETCH · ORIGINAL CHOREOGRAPHY
+          DOMINICKLEE.NET / NAME ANIMATION
         </span>
       </div>
       <div className="motion-controls">
@@ -1228,8 +1239,8 @@ function MotionPage({ copy }: { copy: (text: string) => void }) {
       </div>
       <section className="guide-section">
         <div className="section-heading">
-          <h2>A little choreography</h2>
-          <span className="hand-small">one thought at a time.</span>
+          <h2>How the signature draws</h2>
+          <span className="hand-small">watch the period at the end</span>
         </div>
         <div className="motion-timeline">
           {[
@@ -1268,7 +1279,7 @@ function MotionPage({ copy }: { copy: (text: string) => void }) {
         </p>
       </section>
       <section className="guide-section">
-        <h2>Motion is a little extra</h2>
+        <h2>Playback and reduced motion</h2>
         <div className="two-columns">
           <p className="guide-copy">
             Finished artwork is the static default. Animations run only when

@@ -44,7 +44,7 @@ export const entries: Entry[] = [
     name: "Button",
     group: "Actions",
     summary:
-      "Small invitations to do something. Clear hierarchy, crisp ink, a little paper underneath.",
+      "Use a filled button for the main action and a lighter outline for secondary actions.",
     code: '<Button variant="primary">Plant an idea</Button>\n<Button variant="secondary">Keep exploring</Button>\n<Button variant="ghost">Maybe later</Button>',
     props: [
       ["variant", "primary | secondary | ghost | danger", "primary"],
@@ -112,7 +112,7 @@ export const entries: Entry[] = [
     group: "Inputs",
     summary:
       "A clear place to put a thought. Labels stay visible after the placeholder disappears.",
-    code: '<Input label="Notebook title"\n  placeholder="A thought worth keeping"\n  hint="Give it a small, specific name." />',
+    code: '<Input label="Notebook title"\n  placeholder="My summer bucket list"\n  hint="Use a name you’ll remember when you search." />',
     props: [
       ["label", "ReactNode", "—; provide label or aria-label"],
       ["hint / error", "ReactNode", "—; error replaces hint"],
@@ -205,9 +205,9 @@ export const entries: Entry[] = [
     name: "Task checkbox",
     group: "Inputs",
     summary:
-      "The Quartz garden’s drawn check and satisfying ink strike, kept together as a reusable task control.",
-    code: `<TaskCheckbox label="Leave room for curiosity" />
-<TaskCheckbox label="Keep the pieces that feel like you" defaultChecked />`,
+      "I liked crossing things off in my digital garden, so I made the same checkbox for React. Try it on my summer bucket list.",
+    code: `<TaskCheckbox label="Watch a meteor shower" description="(and make a wish)" />
+<TaskCheckbox label="Go to the movies" defaultChecked />`,
     props: [
       ["label", "ReactNode; inline task copy", "required"],
       ["description", "ReactNode; stays outside the strike", "—"],
@@ -289,7 +289,7 @@ export const entries: Entry[] = [
     group: "Inputs",
     summary:
       "Adjust a continuous value when feeling out a range matters more than exact typing.",
-    code: '<Slider label="A little room to breathe"\n  min={0} max={100} defaultValue={48} />',
+    code: '<Slider label="Room to breathe"\n  min={0} max={100} defaultValue={48} />',
     props: [
       ["label", "ReactNode", "required"],
       ["min / max / step", "number | string", "0 / 100 / 1 (native)"],
@@ -311,8 +311,8 @@ export const entries: Entry[] = [
     name: "Badge & tag",
     group: "Display",
     summary:
-      "Little labels for status, category, and context. A restrained set of paper colors.",
-    code: '<Badge tone="sage">Growing</Badge>\n<Badge tone="peach">In the works</Badge>\n<Badge tone="lavender">A little idea</Badge>',
+      "Short labels for a status or category, set against the notebook’s paper colors.",
+    code: '<Badge tone="sage">Growing</Badge>\n<Badge tone="peach">In the works</Badge>\n<Badge tone="lavender">Draft</Badge>',
     props: [
       ["tone", "sage | peach | lavender | blue | neutral", "neutral"],
       ["dot", "boolean; decorative status dot", "false"],
@@ -367,7 +367,7 @@ export const entries: Entry[] = [
     group: "Display",
     summary:
       "A bounded thought, with enough structure to scan and enough space to read.",
-    code: '<Card title="A small beginning"\n  description="Every garden starts somewhere.">\n  One thought, carefully kept.\n</Card>',
+    code: '<Card title="Mom’s buttermilk pancakes"\n  description="My recipe notes">\n  Use a bit less buttermilk if you want them fluffier. And whatever you do, don’t overmix the batter!\n</Card>',
     props: [
       ["title / description / eyebrow / footer", "ReactNode", "—"],
       ["children", "ReactNode", "—"],
@@ -466,7 +466,7 @@ export const entries: Entry[] = [
     name: "Callout",
     group: "Feedback",
     summary:
-      "A thought pulled into the margin: helpful context, a gentle warning, or a little encouragement.",
+      "A margin note for tips, warnings, and other details readers need before moving on.",
     code: '<Callout title="Room to grow" tone="info">\n  Start small. Keep what feels useful.\n</Callout>',
     props: [
       ["title", "ReactNode", "—"],
@@ -600,7 +600,7 @@ export const entries: Entry[] = [
     name: "Empty state",
     group: "Feedback",
     summary: "An invitation at the beginning, with a clear and kind next step.",
-    code: '<EmptyState title="A fresh page"\n  description="A little room for your next idea."\n  action={<Button>Write a note</Button>} />',
+    code: '<EmptyState title="A fresh page"\n  description="No notes yet. Write your first entry here."\n  action={<Button>Write a note</Button>} />',
     props: [
       ["title", "ReactNode; renders h3", "required"],
       ["description / action", "ReactNode", "—"],
@@ -617,8 +617,8 @@ export const entries: Entry[] = [
     name: "Notification card",
     group: "Feedback",
     summary:
-      "A glanceable thought on one clean sheet, with a fine accent seam and a readable queue count.",
-    code: '<NotificationCard source="The garden" title="A small idea is ready to grow."\n  time="JUST NOW" count={3} surface="ink"\n  actions={<a href="/notes">Open your notes</a>}>\n  <p>Your thought is saved. Leave a little room for what comes next.</p>\n</NotificationCard>',
+      "Show who sent a notification, what happened, and how many more are waiting.",
+    code: '<NotificationCard source="The garden" title="My summer bucket list"\n  time="JUST NOW" count={3} surface="ink"\n  actions={<a href="/notes">Open your notes</a>}>\n  <p>Watch a meteor shower (and make a wish). Figure out which constellation I’m looking at without using an app.</p>\n</NotificationCard>',
     props: [
       ["source / title", "string / ReactNode", "required"],
       ["children", "ReactNode; message body", "required"],
@@ -641,8 +641,8 @@ export const entries: Entry[] = [
     name: "Popover",
     group: "Feedback",
     summary:
-      "An anchored paper layer for a little context or a small choice, with the surrounding page still in sight.",
-    code: '<Popover title="A thought in the margin"\n  description="A little context, close at hand."\n  trigger={<Button variant="secondary">A closer look</Button>}\n  footer={<small>You can always change your mind.</small>}>\n  <p>Keep related context beside the thing it explains.</p>\n  <Checkbox label="Keep this thought nearby" />\n</Popover>',
+      "A panel anchored to its trigger for related information or a quick choice.",
+    code: '<Popover title="Notebook shortcuts"\n  description="Keep these shortcuts in your notes."\n  trigger={<Button variant="secondary">A closer look</Button>}\n  footer={<small>Esc closes this popover.</small>}>\n  <p>Press ⌘ K on a Mac or Ctrl K on Windows to search the notebook.</p>\n  <Checkbox label="Pin these shortcuts" />\n</Popover>',
     props: [
       [
         "trigger",
@@ -680,7 +680,7 @@ export const entries: Entry[] = [
     group: "Feedback",
     summary:
       "A small confirmation that stays out of the way and can be dismissed.",
-    code: 'import { useState } from \'react\';\n\nfunction Example() {\n  const [visible, setVisible] = useState(true);\n  return visible ? <Toast title="A thought, saved."\n    description="Ready when you come back." tone="success"\n    onDismiss={() => setVisible(false)} /> : null;\n}',
+    code: 'import { useState } from \'react\';\n\nfunction Example() {\n  const [visible, setVisible] = useState(true);\n  return visible ? <Toast title="Note saved."\n    description="You’ll find it in Field notes." tone="success"\n    onDismiss={() => setVisible(false)} /> : null;\n}',
     props: [
       ["title", "ReactNode", "required"],
       ["description / action", "ReactNode", "—"],
@@ -700,7 +700,7 @@ export const entries: Entry[] = [
     group: "Feedback",
     summary:
       "A focused conversation, with a named purpose and a clear way back.",
-    code: 'import { useState } from \'react\';\n\nfunction Example() {\n  const [open, setOpen] = useState(false);\n  return <>\n    <Button onClick={() => setOpen(true)}>Open note</Button>\n    <Dialog open={open} onClose={() => setOpen(false)}\n      title="A thought worth keeping"\n      description="A small space for a focused thought."\n      footer={<Button onClick={() => setOpen(false)}>Done</Button>}>\n      <p>You can always revisit it.</p>\n    </Dialog>\n  </>;\n}',
+    code: 'import { useState } from \'react\';\n\nfunction Example() {\n  const [open, setOpen] = useState(false);\n  return <>\n    <Button onClick={() => setOpen(true)}>Open note</Button>\n    <Dialog open={open} onClose={() => setOpen(false)}\n      title="My summer bucket list"\n      description="One thing I want to do this summer."\n      footer={<Button onClick={() => setOpen(false)}>Done</Button>}>\n      <p>Watch a meteor shower (and make a wish).</p>\n    </Dialog>\n  </>;\n}',
     props: [
       ["open", "boolean; controlled", "required"],
       ["onClose", "() => void; update open state", "required"],
@@ -729,7 +729,7 @@ export const entries: Entry[] = [
     name: "Drawer",
     group: "Feedback",
     summary:
-      "A little extra space at the edge for details, filters, or a focused task.",
+      "A side panel for details, filters, or a single task.",
     code: 'import { useState } from \'react\';\n\nfunction Example() {\n  const [open, setOpen] = useState(false);\n  return <>\n    <Button onClick={() => setOpen(true)}>Open the margins</Button>\n    <Drawer open={open} onClose={() => setOpen(false)}\n      title="In the margins" side="right">\n      <p>A few more details, close at hand.</p>\n    </Drawer>\n  </>;\n}',
     props: [
       ["side", "left | right", "right"],
@@ -837,7 +837,7 @@ function NotebookNav() {
     group: "Navigation",
     summary:
       "Related views in one place, with a steady underline to show where you are.",
-    code: "<Tabs label=\"Notebook views\" defaultValue=\"notes\" items={[\n  { id: 'notes', label: 'Notes', content: <p>A thought worth keeping.</p> },\n  { id: 'ideas', label: 'Ideas', content: <p>A little room to grow.</p> }\n]} />",
+    code: "<Tabs label=\"Notebook views\" defaultValue=\"notes\" items={[\n  { id: 'notes', label: 'Notes', content: <p>I keep switching between my editor and my notes.</p> },\n  { id: 'ideas', label: 'Ideas', content: <p>What if I gave Obsidian its own keyboard shortcut?</p> }\n]} />",
     props: [
       ["label", "string; accessible tablist name", "required"],
       ["items", "TabItem[]", "required"],
@@ -864,7 +864,7 @@ function NotebookNav() {
     id: "accordion",
     name: "Accordion",
     group: "Navigation",
-    summary: "A set of thoughts that can open a little at a time.",
+    summary: "Expandable sections that let readers choose which details to see.",
     code: "<Accordion items={[\n  {id:'begin', title:'Where do I start?',\n   content:'Start with the smallest useful thing.'}\n]} />",
     props: [
       ["items", "AccordionItem[]", "required"],
@@ -925,7 +925,7 @@ function NotebookNav() {
     group: "Navigation",
     summary:
       "Three ways to open the same notebook. Hybrid is the default before a saved preference exists.",
-    code: '<ThemeProvider defaultTheme="hybrid" storageKey="domino-theme">\n  <ThemeToggle />\n  <Paper>A little room for curiosity.</Paper>\n</ThemeProvider>',
+    code: '<ThemeProvider defaultTheme="hybrid" storageKey="domino-theme">\n  <ThemeToggle />\n  <Paper>Notes from the trail.</Paper>\n</ThemeProvider>',
     props: [
       ["ThemeToggle.compact", "boolean; icon-only presentation", "false"],
       ["ThemeToggle.className", "string", "empty string"],
@@ -972,7 +972,7 @@ function NotebookNav() {
     group: "Notebook",
     summary:
       "Warm paper with a steady writing rhythm. Rules leave every letter room to breathe.",
-    code: '<Paper pattern="lined" padding="md" ruleAlign="between">\n  <h3>A place to begin</h3>\n  <p>One thought, then another.</p>\n  <p>A steady rhythm gives the words a little room to breathe.</p>\n</Paper>',
+    code: '<Paper pattern="lined" padding="md" ruleAlign="between">\n  <h3>A place to begin</h3>\n  <p>One thought, then another.</p>\n  <p>The ruled lines stay clear of the letters, even when the text wraps.</p>\n</Paper>',
     props: [
       ["children", "ReactNode", "—"],
       ["pattern", "dotted | lined | plain", "dotted"],
@@ -991,7 +991,7 @@ function NotebookNav() {
     group: "Notebook",
     summary:
       "A folded corner and a single personal aside, held in soft green paper.",
-    code: "<StickyNote>\n  Remember to leave a little\n  room for curiosity.\n</StickyNote>",
+    code: "<StickyNote>\n  Pack a pen and a spare cartridge.\n</StickyNote>",
     props: [
       ["children", "ReactNode", "—"],
       ["tone", "sage | peach | lavender | paper", "sage"],
@@ -1008,7 +1008,7 @@ function NotebookNav() {
     name: "Journal list",
     group: "Notebook",
     summary: "Five meaningful marks, kept true to the personal notebook key.",
-    code: "<JournalList label=\"Today’s notebook\" items={[\n  { id: 'plant', type: 'task', content: 'Plant a small idea' },\n  { id: 'space', type: 'completed', content: 'Make a little space' },\n  { id: 'thought', type: 'note', content: 'Leave room to grow',\n    meta: 'In the margins' }\n]} />",
+    code: "<JournalList label=\"Today’s notebook\" items={[\n  { id: 'plant', type: 'task', content: 'Plant a small idea' },\n  { id: 'space', type: 'completed', content: 'Clear the desk' },\n  { id: 'thought', type: 'note', content: 'Leave room to grow',\n    meta: 'In the margins' }\n]} />",
     props: [
       ["items", "JournalEntry[]", "required"],
       ["item.id", "string; stable, unique identity", "required per item"],
@@ -1033,7 +1033,7 @@ function NotebookNav() {
     group: "Notebook",
     summary:
       "Three connected paper faces draw, fill, and reveal their handwritten thoughts. One width follows the longest section.",
-    code: '<RibbonBanner lines={["Paper & patience", "A little curiosity", "Room to grow"]}\n  tone="accent" animate replayOnClick\n  colors={{ face: "#fbf9f1", reverse: "#bfd0c4", ink: "#0e7c79", outline: "#272d30" }} />',
+    code: '<RibbonBanner lines={["Paper & patience", "Open questions", "Room to grow"]}\n  tone="accent" animate replayOnClick\n  colors={{ face: "#fbf9f1", reverse: "#bfd0c4", ink: "#0e7c79", outline: "#272d30" }} />',
     props: [
       [
         "lines",
@@ -1076,8 +1076,8 @@ function NotebookNav() {
     name: "Bookmark drawing",
     group: "Brand",
     summary:
-      "A fine ink bookmark hanging from a little rail, with a V-cut or pointed tip and a quiet teal seam.",
-    code: '<BookmarkDrawing variant="notched" replayOnClick\n  label="A little bookmark for a thought worth keeping" />\n<BookmarkDrawing variant="pointed" quiet />',
+      "A bookmark drawn in ink with a teal seam and a choice of notched or pointed tips.",
+    code: '<BookmarkDrawing variant="notched" replayOnClick\n  label="A bookmark with a V-shaped notch" />\n<BookmarkDrawing variant="pointed" quiet />',
     props: [
       ["variant", "notched | pointed", "notched"],
       ["label", "string; omit for decorative artwork", "—"],
@@ -1102,8 +1102,8 @@ function NotebookNav() {
     name: "Notebook sketch",
     group: "Brand",
     summary:
-      "Six original little drawings in fine ink, from an open journal to a camera, keyboard, and compass.",
-    code: '<NotebookSketch variant="notebook" replayOnClick\n  label="An open journal, ready for a few good things" />\n<NotebookSketch variant="camera" replayOnClick />\n<NotebookSketch variant="keyboard" replayOnClick />\n<NotebookSketch variant="compass" quiet />',
+      "Six original ink drawings, including a journal, a camera, a keyboard, and a compass.",
+    code: '<NotebookSketch variant="notebook" replayOnClick\n  label="An open journal with a pen and a checklist" />\n<NotebookSketch variant="camera" replayOnClick />\n<NotebookSketch variant="keyboard" replayOnClick />\n<NotebookSketch variant="compass" quiet />',
     props: [
       [
         "variant",
@@ -1200,7 +1200,7 @@ function NotebookNav() {
     group: "Brand",
     summary:
       "An informal voice in the margin. A Caveat annotation with a quiet, human rhythm.",
-    code: '<HandwrittenNote tone="accent" animate>\n  a little room for curiosity\n</HandwrittenNote>',
+    code: '<HandwrittenNote tone="accent" animate>\n  start in the margin\n</HandwrittenNote>',
     props: [
       [
         "children",
@@ -1225,7 +1225,7 @@ function NotebookNav() {
     name: "Origami crane",
     group: "Brand",
     summary:
-      "The original six paper facets, kept together as one recognizable little signature.",
+      "Six folded paper shapes form Dom’s origami crane.",
     code: "<Crane label=\"Origami crane\" animate\n  style={{ width: '240px', color: '#0e7c79' }} />",
     props: [
       ["animate", "boolean; draw on mount", "false"],
@@ -1252,7 +1252,7 @@ function NotebookNav() {
     group: "Brand",
     summary:
       "Sage leaves, ink stems, and a terracotta pot. A small link back to the digital garden.",
-    code: '<GardenPlant label="A little garden plant" animate />',
+    code: '<GardenPlant label="A leafy plant in a terracotta pot" animate />',
     props: [
       ["animate", "boolean; draw on mount", "false"],
       ["quiet", "boolean; completed, still artwork", "false"],
@@ -1304,7 +1304,7 @@ function NotebookNav() {
     group: "Brand",
     summary:
       "The original SVG ribbon: a notched strip or folded tails, drawn in outline before its paper fills with ink.",
-    code: "<BrandBanner animate folded>\n  A little room to grow\n</BrandBanner>",
+    code: "<BrandBanner animate folded>\n  Notes from the garden\n</BrandBanner>",
     props: [
       ["children", "ReactNode", "required"],
       ["folded", "boolean; layered folded geometry", "false; notched strip"],
@@ -1328,7 +1328,7 @@ entries.push(
     name: "Annotation",
     group: "Notebook",
     summary:
-      "A note pulled into the margin, with a curved ink arrow and room for a little more context.",
+      "A handwritten note with a curved arrow that points to the detail it explains.",
     code: '<Annotation title="a thought in the margin" arrow="right"\n  collapsible defaultOpen>\n  <p>Keep the things that make you curious.</p>\n</Annotation>',
     props: [
       ["title", "ReactNode", "required"],
@@ -1360,7 +1360,7 @@ export function Milestones() {
       items={[
         {id:'begin', meta:'01 / BEGIN', title:'A small idea',
          description:'Write down the thing you keep thinking about.'},
-        {id:'grow', meta:'02 / GROW', title:'A little momentum',
+        {id:'grow', meta:'02 / GROW', title:'The first draft',
          description:'Keep the pieces that feel useful.'}
       ]} />
     <Button onClick={() => setReplay(value => value + 1)}>Replay timeline</Button>
@@ -1391,7 +1391,7 @@ export function Milestones() {
     group: "Notebook",
     summary:
       "Real keepsakes in a reusable stack. Flick, tap, or use the arrows to slide one print beneath the next.",
-    code: "const photos = [\n  {id: 'keyboard-top', src: '/images/snap75-top.jpg',\n   alt: 'SNAP-75 split keyboard from above', caption: 'every little detail.'},\n  {id: 'keyboard-desk', src: '/images/snap75-desk.jpg',\n   alt: 'Hand-soldered keyboard on a desk', caption: 'the first one I soldered.'},\n  // Add more entries with stable IDs, image paths, alt text, and captions.\n];\n\n<PolaroidStack label=\"Keyboard build photos\" photos={photos}\n  aspectRatio={16 / 9} />",
+    code: "const photos = [\n  {id: 'keyboard-top', src: '/images/snap75-top.jpg',\n   alt: 'SNAP-75 split keyboard from above', caption: 'the view from above.'},\n  {id: 'keyboard-desk', src: '/images/snap75-desk.jpg',\n   alt: 'Hand-soldered keyboard on a desk', caption: 'the first one I soldered.'},\n  // Add more entries with stable IDs, image paths, alt text, and captions.\n];\n\n<PolaroidStack label=\"Keyboard build photos\" photos={photos}\n  aspectRatio={16 / 9} />",
     props: [
       ["photos", "readonly PolaroidPhoto[]; any length", "required"],
       [
@@ -1426,7 +1426,7 @@ export function Milestones() {
     name: "Flower progress",
     group: "Notebook",
     summary:
-      "A little progress, one petal at a time. The garden’s original flower, with a count you can read.",
+      "Each petal marks one step. A numeric count gives the exact progress.",
     code: "import { useState } from 'react';\n\nfunction Example() {\n  const [petals, setPetals] = useState(3);\n  return <>\n    <FlowerProgress value={petals} label=\"Ideas taking root\" />\n    <Button onClick={() => setPetals(v => (v + 1) % 6)}>\n      Find another petal\n    </Button>\n  </>;\n}",
     props: [
       ["value", "number; rounded and clamped", "required"],

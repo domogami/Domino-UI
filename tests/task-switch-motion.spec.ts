@@ -64,7 +64,7 @@ test("garden tasks draw and erase their strike through native click and Space", 
   expect(drawing.at(-1)).toBe(100);
   await expect(description).toHaveCSS("background-image", "none");
   await expect(description).toHaveCSS("text-decoration-line", "none");
-  await expect(input).toHaveAccessibleDescription("A small thing worth keeping.");
+  await expect(input).toHaveAccessibleDescription("(and make a wish)");
 
   await armStrikeSamples(text);
   await input.focus();

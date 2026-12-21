@@ -18,8 +18,8 @@ const milestones: readonly TimelineItem[] = [
   {
     id: "grow",
     meta: "02 / GROW",
-    title: "A little momentum",
-    description: <p>Give the useful pieces a little room to grow.</p>,
+    title: "The first draft",
+    description: <p>Sketch the layout and mark the parts you want to keep.</p>,
   },
 ];
 

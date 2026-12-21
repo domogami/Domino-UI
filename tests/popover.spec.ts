@@ -39,7 +39,7 @@ async function mountPopover(
         React.createElement(
           Popover,
           {
-            title: "A little more detail",
+            title: "More detail",
             "data-testid": "harness-popover",
             description: "A nonmodal layer with room for a thought.",
             open: options.controlled ? open : undefined,

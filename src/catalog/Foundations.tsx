@@ -55,14 +55,14 @@ export function PageIntro({
   );
 }
 const colors = [
-  ["Paper", "#efe7d7", "The page, with a little warmth.", "--dm-paper"],
+  ["Paper", "#efe7d7", "The warm base of the page.", "--dm-paper"],
   ["Ink", "#252b2e", "Words, outlines, and structure.", "--dm-ink"],
   ["Teal", "#0e7c79", "An invitation to do something.", "--dm-accent"],
   ["Charcoal", "#2b3034", "A frame for the notebook.", "--dm-sidebar"],
   ["Sage", "#d5e3cd", "A quiet thought taking root.", "--dm-sage"],
   ["Terracotta", "#a34e36", "A small, earthy emphasis.", "--dm-danger"],
   ["Mint", "#43d0c1", "A spark in the margins.", "reference only"],
-  ["Blue paper", "#c6d9de", "A little context, pulled aside.", "--dm-blue"],
+  ["Blue paper", "#c6d9de", "Background for notes and asides.", "--dm-blue"],
   ["Peach", "#eed5bf", "A gentle note of warmth.", "--dm-peach"],
   ["Lavender", "#ded9e8", "Space for a possibility.", "--dm-lavender"],
 ];
@@ -113,7 +113,7 @@ export function ColorPage({
       <PageIntro
         eyebrow="01 / FOUNDATIONS"
         title="Color & themes"
-        description="Paper, ink, and colors borrowed from things that grow. A small palette with clear jobs."
+        description="I like a dark sidebar next to a light page. That’s why Hybrid is the default. Switch themes to see how the same colors change roles."
       />
       <div className="section-heading">
         <h2>The source palette</h2>
@@ -232,7 +232,7 @@ export function ColorPage({
   );
 }
 export function TypographyPage() {
-  const [text, setText] = useState("A little room for curiosity.");
+  const [text, setText] = useState("The fox jumps over the grid.");
   return (
     <>
       <PageIntro
@@ -268,7 +268,7 @@ export function TypographyPage() {
           {
             name: "IBM Plex Mono",
             role: "The small details",
-            desc: "Navigation, folios, labels, and a little bit of code.",
+            desc: "Navigation, page numbers, labels, and code.",
             cls: "mono",
             meta: "400 / METADATA & CODE",
           },
@@ -295,7 +295,7 @@ export function TypographyPage() {
               <code>{font.meta}</code>
             </div>
             <div className={`font-sample font-sample--${font.cls}`}>
-              {text || "A little room for curiosity."}
+              {text || "The fox jumps over the grid."}
               <small>Aa Bb Cc · 0123456789</small>
             </div>
           </article>
@@ -374,7 +374,7 @@ export function TypographyPage() {
                   : "A writing guide"}
               </h3>
               <Paper pattern="lined" padding="md" ruleAlign={ruleAlign}>
-                <h4>{text || "A little room for thought"}</h4>
+                <h4>{text || "Notes from the trail"}</h4>
                 <p>A page of good questions, quiet plans, and playful ideas.</p>
                 <p className="paper-rhythm-hand">
                   {text || "Good things need room to grow."}
@@ -475,7 +475,7 @@ export function SpacingPage() {
           </article>
           <article>
             <b>03</b>
-            <h3>A little more space</h3>
+            <h3>Desktop layout</h3>
             <p>
               The desktop index stays near the page. Reading lines stay below 75
               characters.
@@ -491,47 +491,46 @@ export function StylePage() {
     <>
       <PageIntro
         eyebrow="THE STYLE GUIDE"
-        title="Paper, patience & a little curiosity"
-        description="The feeling comes from a few deliberate choices, used with care. These are the rules behind the notebook."
+        title="Paper, ink & handwriting"
+        description="When I write on lined paper I use the line as a guide. On a screen, the same line can end up going right through the text. Here’s how I handle that in Domino UI."
       />
       <div className="principle-grid">
         <article>
-          <b>01 / ORDER</b>
-          <h3>Structure makes room.</h3>
+          <b>01 / PAPER</b>
+          <h3>Line up the text.</h3>
           <p>
-            A steady grid, clear hierarchy, and useful labels help people find
-            their way. Let the personality live inside that structure.
+            Center each line of text between two rules or put the rule just
+            below the letters. Check again when the text wraps on a phone.
           </p>
         </article>
         <article>
-          <b>02 / HUMANITY</b>
-          <h3>A hand, lightly visible.</h3>
+          <b>02 / TYPE</b>
+          <h3>Write in the margins.</h3>
           <p>
-            One handwritten aside means more than a page full of them. Keep the
-            little irregularities where they feel intentional.
+            Use handwriting for a caption or a note in the margin. Keep
+            instructions and controls in a typeface people can scan.
           </p>
         </article>
         <article>
-          <b>03 / CURIOSITY</b>
-          <h3>Leave room to grow.</h3>
+          <b>03 / MOTION</b>
+          <h3>Cross off a task.</h3>
           <p>
-            Components are useful beginnings. Compose a few familiar pieces
-            before inventing a whole new pattern.
+            Use the ink strike when someone finishes a task. For a setting
+            like touch feedback, the check alone is enough.
           </p>
         </article>
       </div>
       <section className="guide-section">
         <h2>The notebook key</h2>
         <p className="guide-copy">
-          These are the five marks used on the personal site, with their
-          original meanings. The migrated marker is not a generic “in progress”
-          symbol.
+          I use these five marks on my website. The arrow means I moved the
+          task to another day.
         </p>
         <div className="journal-key">
           {[
             ["•", "On my list", "An actionable task"],
             ["×", "Made & loved", "A completed task"],
-            ["○", "A little happening", "A dated event"],
+            ["○", "On the calendar", "A dated event"],
             ["–", "Worth a scribble", "A note or observation"],
             [">", "Carried forward", "A migrated task"],
           ].map(([mark, label, meaning]) => (
@@ -544,31 +543,37 @@ export function StylePage() {
         </div>
       </section>
       <section className="guide-section">
-        <h2>A voice that sounds like a person</h2>
+        <h2>How I write for the notebook</h2>
         <div className="two-columns writing-examples">
           <article className="writing-good">
-            <span className="eyebrow">WRITE IT THIS WAY</span>
-            <h3>“A thought, saved.”</h3>
+            <span className="eyebrow">IN MY DIGITAL GARDEN</span>
+            <h3>Why did I build this?</h3>
             <p>
-              Plain, specific, kind. Small bits of personality where there is
-              room.
+              I usually start with something I wanted to do. In my{" "}
+              <a className="text-link" href="https://domogami.github.io/blog-posts/first-blog-post">
+                first blog post
+              </a>{" "}
+              I wrote about building the blog you were reading (and
+              everything that went wrong along the way).
             </p>
-            <ul>
-              <li>“Add a title before saving this note.”</li>
-              <li>“Keep exploring”</li>
-              <li>“A fresh page for your next idea.”</li>
-            </ul>
+            <p>
+              For the task checkbox I used my{" "}
+              <a className="text-link" href="https://domogami.github.io/my-experiences/summer-2026-bucket-list">
+                summer bucket list
+              </a>. I kept the bit about making a wish.
+            </p>
           </article>
           <article>
-            <span className="eyebrow">KEEP IT USEFUL</span>
-            <h3>Clarity comes first.</h3>
+            <span className="eyebrow">IN THE INTERFACE</span>
+            <h3>What does this button do?</h3>
             <p>
-              Critical actions, errors, and form labels need familiar words.
+              If I’m trying to save a note, I want to know what to click and
+              whether it worked. Here’s what I’d put in the dialog.
             </p>
             <ul>
-              <li>Say what happened and what to do next.</li>
-              <li>Avoid false urgency and clever error messages.</li>
-              <li>Use sentence case and active verbs.</li>
+              <li>Button — Save note</li>
+              <li>Missing title — Add a title before saving.</li>
+              <li>Confirmation — Note saved.</li>
             </ul>
           </article>
         </div>
@@ -578,13 +583,12 @@ export function StylePage() {
         <div className="two-columns">
           <div>
             <HandwrittenNote>
-              a little note goes a long way{" "}
+              write in the margins{" "}
               <SketchArrow direction="down-right" />
             </HandwrittenNote>
             <p className="guide-copy">
-              Caveat belongs in the margins: a short annotation, a caption, a
-              little personal aside. Kalam gives a few banners a hand-lettered
-              voice. Body copy stays in Lexend.
+              Use Caveat for annotations, captions, and personal asides.
+              Set hand-lettered banners in Kalam and body copy in Lexend.
             </p>
           </div>
           <div className="guide-list">

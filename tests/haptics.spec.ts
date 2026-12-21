@@ -47,7 +47,7 @@ async function resetPulses(page: Page) {
 async function guide(page: Page) {
   await page.goto("/#haptics");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "A little feedback.",
+    "Touch feedback.",
   );
   await expect(page.locator(".haptics-device h2")).not.toHaveText(
     "Checking available APIs…",
@@ -638,7 +638,7 @@ test.describe("native switch targets in folding modals", () => {
     });
     await nativeTap(page, opener);
     const dialog = page.getByRole("dialog", {
-      name: "A thought worth keeping",
+      name: "Where should I save this?",
       exact: true,
     });
     await expect(dialog.locator(".dm-dialog__leaf")).toHaveCSS(

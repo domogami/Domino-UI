@@ -22,7 +22,7 @@ test("folded ribbon grows with its label and keeps wrapped text inside the paint
       fixture.style.width = `${width}px`;
       for (const text of [
         "Paper, patience & curiosity",
-        "A little room to grow, a few good thoughts to keep, and a notebook full of possibilities",
+        "Notes from a rainy weekend in Seattle, a walk around the lake, and a ferry ride back home",
         "AnUnusuallyLongUnbrokenNotebookHeadingThatStillNeedsToFit",
       ]) {
         const banner = source.cloneNode(true) as HTMLElement;
@@ -141,7 +141,7 @@ test("generic folded and notched banners contain long labels in narrow parents",
         )!;
         for (const text of [
           "Paper, patience & curiosity",
-          "A little room to grow, a few good thoughts to keep, and a notebook full of possibilities",
+          "Notes from a rainy weekend in Seattle, a walk around the lake, and a ferry ride back home",
           "AnUnusuallyLongUnbrokenNotebookHeadingThatStillNeedsToFit",
         ]) {
           const banner = source.cloneNode(true) as HTMLElement;

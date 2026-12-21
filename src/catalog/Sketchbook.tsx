@@ -18,37 +18,37 @@ const originals: {
   {
     variant: "notebook",
     title: "A page for today",
-    caption: "a few good things, written down",
-    label: "An open bullet journal with little checkboxes and a pen",
+    caption: "what’s on my list today?",
+    label: "An open bullet journal with checkboxes and a pen",
   },
   {
     variant: "flight",
-    title: "Follow the little idea",
-    caption: "leave a little room to wander",
+    title: "Paper plane",
+    caption: "take the scenic route",
     label: "A folded paper plane with a loose looping flight trail",
   },
   {
     variant: "garden",
-    title: "Something taking root",
-    caption: "small thoughts grow here",
+    title: "My digital garden",
+    caption: "somehow this one’s still alive",
     label: "A small leafy idea growing out of a stack of notebook pages",
   },
   {
     variant: "camera",
-    title: "Keep the little things",
-    caption: "a few moments worth saving",
-    label: "A little camera beside two keepsake photographs",
+    title: "Instant camera",
+    caption: "wait for it to develop",
+    label: "A camera beside two instant photos",
   },
   {
     variant: "keyboard",
-    title: "Made, one key at a time",
-    caption: "a good place to start something",
+    title: "Mechanical keyboard",
+    caption: "yes, I have opinions about switches",
     label: "A mechanical keyboard with a curly cable and a few teal keys",
   },
   {
     variant: "compass",
-    title: "A little room for a detour",
-    caption: "curiosity makes a good compass",
+    title: "Off the map",
+    caption: "I probably should’ve brought a map",
     label: "An open compass resting on a folded map with a wandering trail",
   },
 ];
@@ -62,7 +62,7 @@ const hairline: {
   {
     variant: "riffle",
     title: "Notes to shuffle",
-    caption: "one thought at a time",
+    caption: "shuffle the stack",
     description: "A tray of cards that gently lift toward your pointer",
   },
   {
@@ -74,7 +74,7 @@ const hairline: {
   },
   {
     variant: "loupe",
-    title: "Look a little closer",
+    title: "Look closer",
     caption: "there’s always another detail",
     description:
       "A magnifying glass that follows your pointer across a ruled page",
@@ -86,17 +86,17 @@ import '@domlee/ui/styles.css';
 
 // Original notebook artwork. Change replayKey to draw again.
 <NotebookSketch variant="notebook" replayOnClick replayKey={0}
-  label="An open journal, ready for a few good things" />
+  label="An open journal with a pen and a checklist" />
 
 // Actual Hairline artwork, with Domino's theme and motion rules.
 <HairlineSketch variant="riffle" intensity={0.35} replayOnClick
   label="A tray of notes" />
 
 // Real text grows each ribbon face. Colored folds join all three.
-<TripleBanner lines={['Paper & patience', 'A little curiosity', 'Room to grow']}
+<TripleBanner lines={['Paper & patience', 'Open questions', 'Room to grow']}
   animate replayOnClick />
 <BookmarkDrawing variant="notched" replayOnClick
-  label="A bookmark for a thought worth keeping" />
+  label="A bookmark with a notched end" />
 
 // Both honor prefers-reduced-motion. quiet also stops pointer motion.
 <NotebookSketch variant="garden" quiet />
@@ -110,12 +110,12 @@ export function SketchbookPage({ copy }: { copy: (text: string) => void }) {
   return (
     <div className="sketchbook-page">
       <PageIntro
-        eyebrow="03 / A LITTLE CHARACTER"
+        eyebrow="03 / DRAWN BY HAND"
         title="The sketchbook"
-        description="Small drawings from the same notebook. Fine ink, warm paper, and a little curiosity in the margins."
+        description="I wanted to see if I could get an SVG to look like something I’d doodle in my notebook. You can tap any of these to watch it draw itself."
       >
         <HandwrittenNote className="sketchbook-intro-note" animate={false}>
-          light on ink, full of character <SketchArrow direction="down-right" />
+          try the paper airplane <SketchArrow direction="down-right" />
         </HandwrittenNote>
       </PageIntro>
 
@@ -146,8 +146,8 @@ export function SketchbookPage({ copy }: { copy: (text: string) => void }) {
       <section aria-labelledby="original-sketches-heading">
         <div className="section-heading sketchbook-section-heading">
           <div>
-            <span className="sketchbook-kicker">01 / FROM OUR NOTEBOOK</span>
-            <h2 id="original-sketches-heading">A few familiar things</h2>
+            <span className="sketchbook-kicker">01 / FROM MY NOTEBOOK</span>
+            <h2 id="original-sketches-heading">What I’ve been drawing</h2>
           </div>
           <a
             className="sketchbook-component-link"
@@ -180,16 +180,15 @@ export function SketchbookPage({ copy }: { copy: (text: string) => void }) {
                   href={`${import.meta.env.BASE_URL}sketches/${drawing.variant}-${theme}.svg`}
                   download
                 >
-                  Keep this SVG <Icon name="arrow" size={12} />
+                  Download SVG <Icon name="arrow" size={12} />
                 </a>
               </figcaption>
             </figure>
           ))}
         </div>
         <p className="sketchbook-section-note">
-          Original drawings for this system: slightly uneven curves, a few pen
-          hatches, and just enough color. Click one to draw it again; the ink
-          finishes and rests each time.
+          If you’re using one of these in Obsidian, pick a theme before you
+          download the SVG. The file keeps the colors you see here.
         </p>
       </section>
 
@@ -200,7 +199,7 @@ export function SketchbookPage({ copy }: { copy: (text: string) => void }) {
         <div className="section-heading sketchbook-section-heading">
           <div>
             <span className="sketchbook-kicker">02 / FOLDED INTO THE PAGE</span>
-            <h2 id="journal-art-heading">Paper folds & little markers</h2>
+            <h2 id="journal-art-heading">Ribbons & bookmarks</h2>
           </div>
           <a
             className="sketchbook-component-link"
@@ -219,7 +218,7 @@ export function SketchbookPage({ copy }: { copy: (text: string) => void }) {
               <TripleBanner
                 lines={[
                   "Paper & patience",
-                  "A little curiosity",
+                  "Open questions",
                   "Room to grow",
                 ]}
                 animate
@@ -229,9 +228,9 @@ export function SketchbookPage({ copy }: { copy: (text: string) => void }) {
               />
             </div>
             <figcaption>
-              <h3>A little ribbon ceremony</h3>
+              <h3>The triple ribbon</h3>
               <span className="sketchbook-hand">
-                three thoughts, one winding ribbon
+                paper, ink, then lettering
               </span>
             </figcaption>
           </figure>
@@ -239,7 +238,7 @@ export function SketchbookPage({ copy }: { copy: (text: string) => void }) {
             <figure className="sketchbook-card" key={variant}>
               <div className="sketchbook-card-top">
                 <span>
-                  {variant === "notched" ? "A LITTLE V-CUT" : "ONE FINE POINT"}
+                  {variant === "notched" ? "V-CUT" : "ONE FINE POINT"}
                 </span>
                 <span>ORIGINAL INK</span>
               </div>
@@ -263,7 +262,7 @@ export function SketchbookPage({ copy }: { copy: (text: string) => void }) {
                     : "A thought to return to"}
                 </h3>
                 <span className="sketchbook-hand">
-                  a fine line, a little teal
+                  a fine teal seam
                 </span>
                 <a
                   className="sketchbook-download"
@@ -276,14 +275,14 @@ export function SketchbookPage({ copy }: { copy: (text: string) => void }) {
           ))}
         </div>
         <p className="sketchbook-section-note">
-          Original journal-inspired line work: pale ribbon faces, colored
-          reverse folds, and bookmarks drawn with a light hand. Each face grows
-          with its words. Tap a drawing to watch the ink find its way again.
+          I kept running into the edge of the ribbon with longer titles.
+          Now the longest line sets the width of all three folds. On a phone,
+          the text wraps and the ribbon gets taller.
         </p>
       </section>
 
       <aside className="sketchbook-margin" aria-label="Drawing style notes">
-        <span className="sketchbook-hand">the little rules</span>
+        <span className="sketchbook-hand">drawing notes</span>
         <div>
           <span className="sketchbook-line-sample" aria-hidden="true" /> Fine,
           rounded strokes
@@ -296,7 +295,7 @@ export function SketchbookPage({ copy }: { copy: (text: string) => void }) {
           <span className="sketchbook-hatch-sample" aria-hidden="true">
             ///
           </span>{" "}
-          A human hand, a quiet page
+          Hatching for shadows
         </div>
       </aside>
 
@@ -315,8 +314,8 @@ export function SketchbookPage({ copy }: { copy: (text: string) => void }) {
         </div>
         <div className="sketchbook-hairline-tools">
           <p>
-            Precise little objects, softened by our palette and handwritten
-            notes.
+            Move your pointer over the drawings to shuffle the cards, lift
+            a branch, or guide the magnifying glass.
           </p>
           <Switch
             label="Let Hairline wander"
@@ -385,10 +384,10 @@ export function SketchbookPage({ copy }: { copy: (text: string) => void }) {
           </p>
         </div>
         <div className="sketchbook-style-swatch">
-          <span className="sketchbook-hand">a small mark is enough</span>
+          <span className="sketchbook-hand">one accent color per sketch</span>
           <SketchArrow direction="down-right" />
           <div className="sketchbook-style-rule" />
-          <span>INK · PAPER · A LITTLE TEAL</span>
+          <span>INK · PAPER · TEAL</span>
         </div>
       </section>
       <CodeBlock code={exampleCode} copy={copy} />

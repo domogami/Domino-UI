@@ -12,8 +12,8 @@ const photos: readonly PolaroidPhoto[] = [
   {
     id: 'keyboard-top',
     src: '/images/snap75-top.jpg',
-    alt: 'A split keyboard from above, with two little displays',
-    caption: 'every little detail.',
+    alt: 'A split keyboard from above, with two displays',
+    caption: 'the view from above.',
   },
   {
     id: 'keyboard-desk',

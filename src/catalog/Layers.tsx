@@ -15,24 +15,24 @@ const initialNotes = [
   {
     id: "garden",
     source: "The garden",
-    title: "A small idea is ready to grow.",
-    body: "Your note is saved. Leave a little room for the thought that comes next.",
+    title: "My summer bucket list",
+    body: "Watch a meteor shower (and make a wish). Figure out which constellation I’m looking at without using an app.",
     icon: "leaf",
     time: "JUST NOW",
   },
   {
     id: "notebook",
     source: "Your notebook",
-    title: "A few good things, kept together.",
-    body: "Three little observations found a home on today's page. A collection starts with one.",
+    title: "Mom’s buttermilk pancakes",
+    body: "Use a bit less buttermilk if you want them fluffier. And whatever you do, don’t overmix the batter!",
     icon: "book",
     time: "2 MIN AGO",
   },
   {
     id: "sketch",
     source: "The sketchbook",
-    title: "Follow a little curiosity.",
-    body: "A line becomes a drawing. A small detour becomes something worth keeping.",
+    title: "Try drawing without lifting your pen.",
+    body: "Pick something on your desk and trace its outline in one continuous line.",
     icon: "pen",
     time: "5 MIN AGO",
   },
@@ -47,23 +47,23 @@ export function NotebookLayers() {
   const [open, setOpen] = useState(false);
   const opener = useRef<HTMLButtonElement>(null);
   return <>
-    <Popover title="A thought in the margin"
+    <Popover title="Notebook shortcuts"
       trigger={<Button variant="secondary">A closer look</Button>}>
-      <p>Keep related context beside the thing it explains.</p>
+      <p>Press ⌘ K on a Mac or Ctrl K on Windows to search the notebook.</p>
     </Popover>
 
     {/* Your app owns the queue and live announcements. */}
-    <NotificationCard source="The garden" title="An idea, safely kept."
+    <NotificationCard source="The garden" title="My summer bucket list"
       time="JUST NOW" count={3} surface="ink"
       actions={<Button ref={opener} onClick={() => setOpen(true)}>Open note</Button>}>
-      <p>A little progress, with room for the next thought.</p>
+      <p>Watch a meteor shower (and make a wish).</p>
     </NotificationCard>
 
     {/* Keep mounted so its exit can finish. */}
     <Dialog open={open} onClose={() => setOpen(false)} returnFocusRef={opener}
-      eyebrow="A SMALL DECISION" surface="ink" title="Keep this note?"
+      eyebrow="SAVE NOTE" surface="ink" title="Keep this note?"
       footer={<Button onClick={() => setOpen(false)}>Keep it</Button>}>
-      <p>One clear task, on its own sheet of paper.</p>
+      <p>Watch a meteor shower (and make a wish).</p>
     </Dialog>
   </>;
 }`;
@@ -77,7 +77,7 @@ export function LayersPage({ copy }: { copy: (text: string) => void }) {
   const [ink, setInk] = useState(true);
   const [editorOpen, setEditorOpen] = useState(false);
   const [pinned, setPinned] = useState(false);
-  const [name, setName] = useState("A few good pieces");
+  const [name, setName] = useState("Field notes");
   const [saved, setSaved] = useState("");
   const returnFocusRef = useRef<HTMLElement | null>(null);
   const openEditor = (event: MouseEvent<HTMLButtonElement>) => {
@@ -95,10 +95,10 @@ export function LayersPage({ copy }: { copy: (text: string) => void }) {
       <PageIntro
         eyebrow="03 / DEPTH & ATTENTION"
         title="Layers of paper"
-        description="Notifications, context, and small decisions. Clear ink, a little depth, and room to see the page underneath."
+        description="Try a notification, a popover, and a folded dialog to see how much of the page each one leaves in view."
       >
         <HandwrittenNote animate={false} className="layers-intro-note">
-          one thought at a time <SketchArrow direction="down-right" />
+          try dismissing one <SketchArrow direction="down-right" />
         </HandwrittenNote>
       </PageIntro>
 
@@ -107,14 +107,12 @@ export function LayersPage({ copy }: { copy: (text: string) => void }) {
         aria-labelledby="notification-study-title"
       >
         <div className="layers-hero-copy">
-          <span className="eyebrow">01 / A THOUGHT ARRIVES</span>
-          <h2 id="notification-study-title">
-            A little presence.
-            <br />A clear next step.
-          </h2>
+          <span className="eyebrow">01 / NOTIFICATIONS</span>
+          <h2 id="notification-study-title">What did I miss?</h2>
           <p>
-            A source, a strong title, a useful first line. One clean sheet, a
-            fine teal seam, and a clear count of what is waiting.
+            I really like how much I can tell from a quick glance at a Pebble
+            notification. Here I can read the note, see where it came from
+            and decide whether I want to open it.
           </p>
           <Switch
             label="Ink header"
@@ -122,7 +120,7 @@ export function LayersPage({ copy }: { copy: (text: string) => void }) {
             onChange={(event) => setInk(event.target.checked)}
           />
           <span className="layers-hand-note">
-            a little ink, plenty of room <SketchArrow direction="right" />
+            try the arrows <SketchArrow direction="right" />
           </span>
         </div>
         <div className="layers-stage">
@@ -161,7 +159,7 @@ export function LayersPage({ copy }: { copy: (text: string) => void }) {
                 <Icon name="leaf" size={32} />
                 <h3>All caught up.</h3>
                 <HandwrittenNote animate={false}>
-                  room for what comes next
+                  that was it!
                 </HandwrittenNote>
                 <Button
                   size="sm"
@@ -220,17 +218,17 @@ export function LayersPage({ copy }: { copy: (text: string) => void }) {
           className="layers-example"
           aria-labelledby="popover-study-title"
         >
-          <span className="eyebrow">02 / BESIDE THE THOUGHT</span>
-          <h2 id="popover-study-title">Keep the page in sight.</h2>
+          <span className="eyebrow">02 / POPOVERS</span>
+          <h2 id="popover-study-title">Where’s that shortcut?</h2>
           <p>
-            A popover holds a short explanation or a small choice near the thing
-            it belongs to.
+            I use a popover for things I’m likely to forget halfway through
+            a task, like a keyboard shortcut.
           </p>
           <div className="layers-example-actions">
             <Popover
-              title="A thought in the margin"
+              title="Notebook shortcuts"
               eyebrow="A CLOSER LOOK"
-              description="A little context, without losing your place."
+              description="Search from any page in the notebook."
               trigger={
                 <Button variant="secondary">
                   Open paper popover <Icon name="plus" size={15} />
@@ -238,22 +236,22 @@ export function LayersPage({ copy }: { copy: (text: string) => void }) {
               }
               footer={
                 <span className="layers-popover-aside">
-                  small enough to keep nearby.
+                  Esc closes this popover.
                 </span>
               }
             >
               <p>
-                These layers keep a crisp outline and an opaque paper surface.
-                The context around them remains available.
+                Press ⌘ K on a Mac or Ctrl K on Windows to search for a
+                component by name.
               </p>
               <Checkbox
-                label="Pin this thought for later"
+                label="Pin these shortcuts"
                 checked={pinned}
                 onChange={(event) => setPinned(event.target.checked)}
               />
             </Popover>
             <span className="layers-inline-status">
-              {pinned ? "A thought, pinned." : "Try a small choice inside."}
+              {pinned ? "Shortcuts pinned." : "Try pinning the shortcuts."}
             </span>
           </div>
         </section>
@@ -261,12 +259,12 @@ export function LayersPage({ copy }: { copy: (text: string) => void }) {
           className="layers-example"
           aria-labelledby="dialog-study-title"
         >
-          <span className="eyebrow">03 / A MOMENT OF FOCUS</span>
-          <h2 id="dialog-study-title">One thing, on its own page.</h2>
+          <span className="eyebrow">03 / DIALOGS</span>
+          <h2 id="dialog-study-title">How does the note fold?</h2>
           <p>
-            A modal opens like a folded note. The heading stays clear while the
-            paper unfolds beneath it, then tucks away in one small gesture. Open
-            it again to replay the movement.
+            It took a few tries to get the top of this modal to stop hanging
+            around after I closed it. Watch the heading as the bottom of
+            the note folds back up.
           </p>
           <div className="layers-example-actions">
             <Button onClick={openEditor}>
@@ -283,11 +281,11 @@ export function LayersPage({ copy }: { copy: (text: string) => void }) {
         open={editorOpen}
         returnFocusRef={returnFocusRef}
         onClose={() => setEditorOpen(false)}
-        title="A thought worth keeping"
-        eyebrow="YOUR NOTEBOOK / A SMALL DECISION"
+        title="Where should I save this?"
+        eyebrow="YOUR NOTEBOOK / SAVE NOTE"
         icon={<Icon name="book" size={23} />}
         surface={ink ? "ink" : "paper"}
-        description="Give the idea a home. The rest of the notebook will be right where you left it."
+        description="Choose a notebook for this note."
         footer={
           <>
             <Button variant="ghost" onClick={() => setEditorOpen(false)}>
@@ -306,12 +304,9 @@ export function LayersPage({ copy }: { copy: (text: string) => void }) {
       >
         <div className="layers-dialog-copy">
           <HandwrittenNote animate={false}>
-            a few good pieces, kept together.
+            {note?.title ?? "My summer bucket list"}
           </HandwrittenNote>
-          <p>
-            A small idea doesn't need a complicated ceremony. Choose its
-            notebook and keep going.
-          </p>
+          <p>{note?.body ?? "Watch a meteor shower (and make a wish)."}</p>
         </div>
         <Input
           label="Notebook name"
@@ -320,7 +315,7 @@ export function LayersPage({ copy }: { copy: (text: string) => void }) {
         />
         <div className="layers-nested-help">
           <Popover
-            title="A name is just a starting point"
+            title="Choosing a notebook name"
             eyebrow="A NOTE ABOUT NAMES"
             trigger={
               <Button size="sm" variant="ghost">
@@ -329,8 +324,8 @@ export function LayersPage({ copy }: { copy: (text: string) => void }) {
             }
           >
             <p>
-              Use something you'll recognize later. You can change a notebook
-              name whenever the idea takes a new shape.
+              I use the name I’m likely to search for later, like “Recipes”
+              or “Side projects”.
             </p>
           </Popover>
         </div>
@@ -341,8 +336,8 @@ export function LayersPage({ copy }: { copy: (text: string) => void }) {
         aria-labelledby="layers-principles-title"
       >
         <div>
-          <span className="eyebrow">BORROW THE PRINCIPLE, KEEP THE HAND</span>
-          <h2 id="layers-principles-title">What Pebble teaches us</h2>
+          <span className="eyebrow">DESIGN NOTES</span>
+          <h2 id="layers-principles-title">What I borrowed from Pebble</h2>
           <p>
             Pebble's notification and card guidance favors information you can
             read at a glance, clear actions, and depth that explains where you
@@ -358,8 +353,8 @@ export function LayersPage({ copy }: { copy: (text: string) => void }) {
             ],
             [
               "02",
-              "Make depth mean something",
-              "A small count explains the queue. A contextual sheet stays near its trigger. A single unfolding page holds a decision.",
+              "Choose the right layer",
+              "Use a count for unread notes, a popover to look something up, and a dialog to finish a task.",
             ],
             [
               "03",
@@ -369,7 +364,7 @@ export function LayersPage({ copy }: { copy: (text: string) => void }) {
             [
               "04",
               "Move once, then rest",
-              "A quick settle welcomes context; a deliberate fold opens a decision. Closing stays reversible, and reduced motion shows the finished page immediately.",
+              "Let people close the dialog while it’s still opening. Skip the fold when reduced motion is on.",
             ],
           ].map(([number, title, description]) => (
             <article key={number}>

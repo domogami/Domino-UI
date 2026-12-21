@@ -28,6 +28,21 @@ async function routeTo(page: Page, route: string) {
   );
 }
 
+test("the overview leads to a working example and its original garden entry", async ({ page }) => {
+  await page.goto("/#overview");
+  await page.getByRole("link", { name: "try crossing one off" }).click();
+  await expect(page).toHaveURL(/#component\/task-checkbox$/);
+  const example = page.locator(".playground-canvas");
+  const task = example.getByRole("checkbox", { name: "Watch a meteor shower" });
+  await expect(task).toHaveAccessibleDescription("(and make a wish)");
+  await task.check();
+  await expect(task).toBeChecked();
+  await expect(example.getByRole("link", { name: "summer bucket list" })).toHaveAttribute(
+    "href",
+    "https://domogami.github.io/my-experiences/summer-2026-bucket-list",
+  );
+});
+
 test("hybrid is the first-visit default even with a dark operating system", async ({
   page,
 }) => {
@@ -143,7 +158,7 @@ for (const theme of ["hybrid", "light", "dark"] as const) {
         `${entry.id} must have a dedicated preview`,
       ).toBeGreaterThan(0);
       await expect(
-        example.getByText("A little room for an idea", { exact: true }),
+        example.getByText("No preview available", { exact: true }),
       ).toHaveCount(0);
       expect(errors, `runtime errors after ${entry.id}`).toEqual([]);
     }
@@ -157,7 +172,7 @@ test("both command shortcuts find linked results and expose a useful empty state
   for (const shortcut of ["Control+k", "Meta+k"]) {
     await page.keyboard.press(shortcut);
     const search = page.getByRole("dialog", {
-      name: "Find a little something",
+      name: "Search the notebook",
       exact: true,
     });
     await expect(search).toBeVisible();
@@ -176,7 +191,7 @@ test("both command shortcuts find linked results and expose a useful empty state
   }
   await page.keyboard.press("Control+k");
   const search = page.getByRole("dialog", {
-    name: "Find a little something",
+    name: "Search the notebook",
     exact: true,
   });
   await search.getByRole("textbox").fill("no-such-notebook-piece-9381");
@@ -206,7 +221,7 @@ test("the gallery filters components and recovers from no matches", async ({
   await filter.fill("unfindable-9381");
   await expect(page.locator(".component-tile")).toHaveCount(0);
   await expect(
-    page.getByText("No pieces match that name. Try a shorter word."),
+    page.getByText("No matching components. Try a shorter search."),
   ).toBeVisible();
   await filter.clear();
   await expect(page.locator(".component-tile")).toHaveCount(entries.length);
@@ -242,10 +257,10 @@ test("the actual dialog supports Escape and restores focus to its opener", async
   await page.goto("/#component/dialog");
   const opener = page
     .locator(".playground-canvas")
-    .getByRole("button", { name: "Open a little conversation" });
+    .getByRole("button", { name: "Open dialog" });
   await opener.click();
   const dialog = page.getByRole("dialog", {
-    name: "Keep this thought?",
+    name: "Save this note?",
     exact: true,
   });
   await expect(dialog).toBeVisible();
@@ -310,7 +325,7 @@ test("component tabs select panels with arrow keys and Home", async ({
   await expect(ideas).toHaveAttribute("aria-selected", "true");
   await expect(
     canvas.getByRole("tabpanel", { name: "Ideas", exact: true }),
-  ).toContainText("Loose beginnings.");
+  ).toContainText("What if I gave Obsidian its own keyboard shortcut?");
   await expect(canvas.locator('[role="tabpanel"]').nth(0)).toBeHidden();
   await page.keyboard.press("Home");
   await expect(notes).toBeFocused();

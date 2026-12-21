@@ -7,7 +7,7 @@ test("the notification tray navigates, dismisses the real queue, and can start a
   const card = page.locator(
     '.layers-stage [data-slot="current"] .dm-notification-card',
   );
-  await expect(card).toHaveAccessibleName("A small idea is ready to grow.");
+  await expect(card).toHaveAccessibleName("My summer bucket list");
   await expect(card.getByText("3 in queue")).toBeVisible();
   expect(
     await card.evaluate(
@@ -22,15 +22,15 @@ test("the notification tray navigates, dismisses the real queue, and can start a
   await page
     .getByRole("button", { name: "Next notification", exact: true })
     .click();
-  await expect(card).toHaveAccessibleName("A few good things, kept together.");
+  await expect(card).toHaveAccessibleName("Mom’s buttermilk pancakes");
   await page
     .getByRole("button", { name: "Previous notification", exact: true })
     .click();
-  await expect(card).toHaveAccessibleName("A small idea is ready to grow.");
+  await expect(card).toHaveAccessibleName("My summer bucket list");
   await page.getByRole("button", { name: "Dismiss note", exact: true }).click();
   await expect(card.getByText("2 in queue")).toBeVisible();
   await page.getByRole("button", { name: "Dismiss note", exact: true }).click();
-  await expect(card).toHaveAccessibleName("Follow a little curiosity.");
+  await expect(card).toHaveAccessibleName("Try drawing without lifting your pen.");
   await expect(card).not.toHaveClass(/dm-notification-card--queued/);
   await expect(card.locator(".dm-notification-card__count")).toHaveCount(0);
   await expect(card.locator(".dm-notification-card__sheet")).toHaveCount(1);
@@ -111,7 +111,7 @@ test("the layered modal saves its local note and restores the initiating control
   });
   await opener.click();
   const dialog = page.getByRole("dialog", {
-    name: "A thought worth keeping",
+    name: "Where should I save this?",
     exact: true,
   });
   await dialog
