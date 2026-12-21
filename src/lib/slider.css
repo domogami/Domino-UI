@@ -181,10 +181,6 @@
   stroke: var(--dm-ink);
   stroke-width: 1.5;
 }
-.dm-slider__marks {
-  stroke: var(--dm-accent);
-  opacity: 0;
-}
 @media (prefers-reduced-motion: no-preference) {
   .dm-slider__tick {
     transition:
@@ -206,17 +202,11 @@
     transition: transform var(--dm-switch-duration, 360ms)
       var(--dm-switch-easing, ease-out);
   }
-  .dm-slider__marks {
-    transition: opacity var(--dm-duration-fast, 160ms);
-  }
   .dm-slider__control:is([data-pressed], :has(input:enabled:active))
     .dm-slider__thumb {
-    transform: rotate(-7deg) scale(1.18);
+    transform: scale(1.09);
     transition-duration: var(--dm-control-press-duration, 100ms);
-  }
-  .dm-slider__control:is([data-pressed], :has(input:enabled:active))
-    .dm-slider__marks {
-    opacity: 1;
+    transition-timing-function: ease-out;
   }
 }
 @media (forced-colors: active) {

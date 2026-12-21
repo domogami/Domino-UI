@@ -209,7 +209,7 @@ export const Slider = forwardRef<HTMLInputElement, SliderProps>(function Slider(
                   key={i}
                   className="dm-slider__tick"
                   data-filled={passed || undefined}
-                  d={`M${x} 31v${major ? 7 : 3.5}`}
+                  d={`M${x} 38v${major ? 6 : 3}`}
                 />
               );
             })}
@@ -217,27 +217,8 @@ export const Slider = forwardRef<HTMLInputElement, SliderProps>(function Slider(
             <path className="dm-slider__fill" d={rail} />
           </svg>
           <span className="dm-slider__thumb">
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              strokeWidth="1.75"
-              strokeLinecap="round"
-            >
-              <path
-                d={ink}
-                fill="var(--dm-ink)"
-                opacity=".18"
-                transform="translate(1 2.5)"
-              />
+            <svg viewBox="0 0 24 24">
               <path className="dm-slider__disc" d={ink} />
-              <path
-                fill="var(--dm-accent-ink)"
-                d="M5.1 11.2C5.2 8.5 7.8 5.1 11.2 5C12 5 12.3 6.1 11.5 6.5Q7.7 8.2 6.6 11.5C6.4 12.4 5 12.2 5.1 11.2Z"
-              />
-              <path
-                className="dm-slider__marks"
-                d="M3 1l-2.7-3M11.5-2l.3-4.5M20 1l3-3.5"
-              />
             </svg>
           </span>
         </span>

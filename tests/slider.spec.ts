@@ -52,15 +52,17 @@ test("the slider controls the pen preview and reaches both ends of the ruler", a
   await checkValue(11);
 });
 
-test("press marks follow the thumb during a drag and stay still with reduced motion", async ({
+test("the slider keeps one flat ink shape during drag and stays still with reduced motion", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 320, height: 800 });
   await page.goto("/#component/slider");
   const slider = page.getByRole("slider", { name: "Pen size" });
-  const marks = page.locator(".dm-slider__marks");
   const thumb = page.locator(".dm-slider__thumb");
+  const artwork = thumb.locator("svg > *");
   await expect(slider).toBeVisible();
+  await expect(artwork).toHaveCount(1);
+  await expect(artwork).toHaveClass("dm-slider__disc");
   await page.evaluate(() => document.fonts.ready);
   await slider.scrollIntoViewIfNeeded();
   const ruler = page.locator(".dm-slider__ruler");
@@ -72,17 +74,24 @@ test("press marks follow the thumb during a drag and stay still with reduced mot
     await page.mouse.move(x + width * 0.8, y + height / 2, { steps: 4 });
     await expect(slider).toHaveCSS("opacity", "0");
     await expect(thumb).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
-    await expect(thumb.locator(".dm-slider__disc")).toHaveCSS("filter", "none");
+    await expect(artwork).toHaveCount(1);
+    await expect(artwork).toHaveCSS("filter", "none");
+    await expect(artwork).toHaveCSS(
+      "fill",
+      await ruler
+        .locator(".dm-slider__fill")
+        .evaluate((line) => getComputedStyle(line).stroke),
+    );
     await expect(slider).toHaveValue("9");
     if (reducedMotion === "reduce") {
-      await expect(marks).toHaveCSS("opacity", "0");
       await expect(thumb).toHaveCSS("transform", "none");
     } else {
-      await expect(marks).toHaveCSS("opacity", "1");
-      await expect(thumb).not.toHaveCSS("transform", "none");
+      await expect(thumb).toHaveCSS(
+        "transform",
+        "matrix(1.09, 0, 0, 1.09, 0, 0)",
+      );
     }
     await page.mouse.up();
-    await expect(marks).toHaveCSS("opacity", "0");
     await expect(thumb).toHaveCSS("transform", "none");
   }
   expect(
