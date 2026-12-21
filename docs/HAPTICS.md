@@ -64,6 +64,14 @@ The provider stays mounted across routes. Eligible small buttons, theme controls
 
 Safari uses one direct native switch tick. It cannot play the Android duration patterns or a delayed drawing-completion pulse. Links and large swipe/scroll surfaces retain their native gestures; artwork replay surfaces opt out of a switch overlay while their separate replay buttons can still receive it. Native checkbox/radio behavior is preserved. Touch feedback defaults on, honors the saved preference, and stays quiet under reduced motion.
 
+## Slider feedback
+
+Open the [pen size example](https://ui.dominicklee.net/#component/slider). With Touch feedback enabled and reduced motion off, drag the ink drop slowly and try the two ends. Then tap − and +.
+
+- Inside `TouchFeedbackProvider`, value changes during a real touch or pen gesture request a 4 ms selection tick through the [Vibration API](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/vibrate). Reaching the minimum or maximum requests a 6 ms tap. The shared 65 ms cooldown limits rapid pulses. Holding still, using a mouse or keyboard, and updating from code stay quiet.
+- [Safari on iPhone lacks the Vibration API](https://caniuse.com/vibration). The ruler stays directly draggable. Set `stepButtons` on a discrete slider to offer taps that use the same [native switch feedback](https://webkit.org/blog/15865/webkit-features-in-safari-18-0/#html) as eligible notebook buttons. Only those buttons receive Safari targets. A step moves the range once and never requests a second pulse from the range.
+- Use `data-haptic="none"` on the slider to silence the range and its step buttons. The site preference and reduced motion also silence both. Browser tests check requests, target geometry, and the resulting values. Check the felt feedback on the phone itself.
+
 ## Safari implementation: a real control and a real tap
 
 The smallest standalone example is a genuine on/off setting, with a label and the native appearance retained:

@@ -301,6 +301,15 @@ export function HapticsPage({ copy }: { copy: (text: string) => void }) {
         </p>
         <ol className="haptics-steps">
           <li>
+            <b>
+              Try the{" "}
+              <a className="text-link" href="#component/slider">pen size slider</a>.
+            </b>{" "}
+            Drag to find a width, then tap − or + to adjust it by half a pixel.
+            Safari can give those buttons a tick. Drag feedback requires the
+            Vibration API.
+          </li>
+          <li>
             <b>Start on the actual iPhone.</b> Open the public comparison linked
             below, or a phone-accessible preview. The desktop’s localhost URL
             cannot open this preview on your phone. If no tick is felt, check

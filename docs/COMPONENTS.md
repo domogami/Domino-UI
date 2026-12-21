@@ -63,7 +63,7 @@ For generic controls, examples need resting, hover/focus, pressed/selected, disa
 
 Use `Switch` for a labeled setting and `InkSwitch` inside your own label. Both use one native input and the same track. Pressing compresses the thumb over 80 ms. Releasing lets it spring across over 360 ms, even if you reverse it mid-slide. Disabled inputs stay still. Reduced motion changes the state immediately. `TouchFeedbackSetting` uses this same control. See [Safari and touch feedback](HAPTICS.md) for the native input behavior.
 
-`Slider` keeps a native range over a drawn ruler. Use `formatValue={size => size + " px"}` to add units to both the handwritten value and the accessible value. The [pen size example](https://ui.dominicklee.net/#component/slider) shows why the units matter. Dragging the thumb changes the thickness of the scribble above it.
+`Slider` keeps a native range over a drawn ruler. Drag the ink drop in the [pen size example](https://ui.dominicklee.net/#component/slider) to change the stroke. Use `formatValue={size => size + " px"}` for units. Pass `stepButtons={{ decrease: "Decrease pen size", increase: "Increase pen size" }}` to give a discrete range two labeled controls. Omit them for a compact layout. A continuous range with `step="any"` always omits them. Arrow keys adjust the value and Home and End jump to the limits. The input remains visible in forced colors. See [slider feedback](HAPTICS.md#slider-feedback) for touch behavior.
 
 `<Crane label="origami crane" replayOnClick />` draws the six folds on mount and again on tap, click, Enter or Space. Within a link or button, use `<Crane animate />` and change `replayKey` to redraw it. A plain `<Crane />` is static. Quiet mode and reduced motion always show the finished shape.
 

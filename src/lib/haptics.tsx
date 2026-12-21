@@ -28,6 +28,7 @@ const subscribers = new Set<() => void>();
 type Session = {
   root: HTMLElement;
   touchAt: number;
+  slider?: { control: HTMLInputElement; pointerId: number; value: string };
   cues: Map<string, { feedback: Feedback; expires: number }>;
 };
 const sessions = new Set<Session>();
@@ -78,7 +79,10 @@ function cancelVibration() {
 }
 
 function cancelFeedback() {
-  for (const session of sessions) session.cues.clear();
+  for (const session of sessions) {
+    session.slider = undefined;
+    session.cues.clear();
+  }
   cancelVibration();
 }
 
@@ -308,23 +312,69 @@ export function TouchFeedbackProvider({
       target.closest("[data-domino-haptics]") === root;
     const quiet = () => {
       session.touchAt = -Infinity;
+      session.slider = undefined;
       session.cues.clear();
       cancelVibration();
     };
     const pointer = (event: PointerEvent) => {
       if (!owns(event.target)) return;
       session.cues.clear();
-      session.touchAt =
+      const touch =
         event.isTrusted &&
-        (event.pointerType === "touch" || event.pointerType === "pen")
-          ? performance.now()
-          : -Infinity;
+        (event.pointerType === "touch" || event.pointerType === "pen");
+      session.touchAt = touch ? performance.now() : -Infinity;
+      const control = event.target;
+      session.slider =
+        touch &&
+        control instanceof HTMLInputElement &&
+        control.matches('input[type="range"][data-dm-slider]') &&
+        available(session)
+          ? { control, pointerId: event.pointerId, value: control.value }
+          : undefined;
+    };
+    // A range can keep changing long after the tap window expires. Only its
+    // own live touch or pen can trigger a tick, even if the keyboard takes over.
+    const endSlider = (event: PointerEvent) => {
+      if (event.pointerId === session.slider?.pointerId)
+        session.slider = undefined;
+    };
+    const keyboard = (event: KeyboardEvent) => {
+      if (!event.isTrusted || !owns(event.target)) return;
+      // A key can activate a button immediately after a tap, while the
+      // previous touch is still inside the controller's 1.2 s window.
+      session.touchAt = -Infinity;
+      session.slider = undefined;
+    };
+    const sliderInput = (event: Event) => {
+      const gesture = session.slider;
+      if (
+        !gesture ||
+        !event.isTrusted ||
+        gesture.control !== event.target ||
+        !owns(event.target)
+      )
+        return;
+      const { control } = gesture;
+      if (gesture.value === control.value) return;
+      gesture.value = control.value;
+      if (
+        control.matches(
+          ':disabled, [aria-disabled="true"], [data-haptic="none"], [data-haptic="manual"]',
+        )
+      )
+        return;
+      const value = control.valueAsNumber;
+      const endpoint =
+        value === Number(control.min || 0) ||
+        value === Number(control.max || 100);
+      pulse(session, endpoint ? "tap" : "selection");
     };
     // A new interaction anywhere cancels an earlier replay cue. This listener
     // only clears this scope; it never adds feedback to unrelated host controls.
     const outsidePointer = (event: PointerEvent) => {
       if (owns(event.target)) return;
       session.touchAt = -Infinity;
+      session.slider = undefined;
       session.cues.clear();
     };
     const click = (event: MouseEvent) => {
@@ -384,6 +434,10 @@ export function TouchFeedbackProvider({
       passive: true,
     });
     root.addEventListener("click", click, true);
+    root.addEventListener("input", sliderInput, true);
+    root.addEventListener("keydown", keyboard, true);
+    document.addEventListener("pointerup", endSlider, true);
+    document.addEventListener("pointercancel", endSlider, true);
     root.addEventListener("pointermove", drag, {
       capture: true,
       passive: true,
@@ -408,6 +462,10 @@ export function TouchFeedbackProvider({
       notify();
       root.removeEventListener("pointerdown", pointer, true);
       root.removeEventListener("click", click, true);
+      root.removeEventListener("input", sliderInput, true);
+      root.removeEventListener("keydown", keyboard, true);
+      document.removeEventListener("pointerup", endSlider, true);
+      document.removeEventListener("pointercancel", endSlider, true);
       root.removeEventListener("pointermove", drag, true);
       root.removeEventListener("animationend", finish);
       root.removeEventListener("animationcancel", animationCancelled);
@@ -423,6 +481,7 @@ export function TouchFeedbackProvider({
     const session = sessionRef.current;
     if (!session) return;
     session.touchAt = -Infinity;
+    session.slider = undefined;
     session.cues.clear();
     cancelVibration();
   }, [navigationKey, routeKey]);

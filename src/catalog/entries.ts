@@ -288,30 +288,33 @@ export const entries: Entry[] = [
     name: "Slider",
     group: "Inputs",
     summary:
-      "I usually scribble on the corner of a page to see how thick a pen is. Drag the slider to try a different tip.",
-    code: `const [size, setSize] = useState(5);
+      "I usually scribble in the corner of a page to test a pen. Drag the ink drop to try a few widths. Tap − or + to adjust by half a pixel.",
+    code: `import { Slider, TouchFeedbackProvider } from "@domlee/ui";
 
-<Slider label="Pen size"
-  min={1} max={11} step={0.5}
-  value={size}
-  formatValue={(value) => value + " px"}
-  onChange={(event) => setSize(event.currentTarget.valueAsNumber)}
-/>`,
+<TouchFeedbackProvider>
+  <Slider label="Pen size"
+    min={1} max={11} step={0.5} defaultValue={5}
+    stepButtons={{ decrease: "Decrease pen size", increase: "Increase pen size" }}
+    formatValue={(value) => value + " px"}
+  />
+</TouchFeedbackProvider>`,
     props: [
       ["label", "ReactNode", "required"],
       ["min / max / step", "number | string", "0 / 100 / 1 (native)"],
       ["value / defaultValue", "native input value", "— / 50"],
       ["showValue", "boolean", "true"],
       ["formatValue", "(value: number) => string", "—; displays the number"],
+      ["stepButtons", "{ decrease: string, increase: string } for the button labels", "off"],
+      ["data-haptic", "Use none to silence the slider and both buttons", "automatic in provider"],
       ["onChange", "ChangeEventHandler<HTMLInputElement>", "—"],
       ["id", "string", "generated with useId"],
       ["disabled", "boolean", "false (native)"],
     ],
     guidance:
-      "Use a slider when you can preview the change as you drag. The ink follows the native range. Try the arrow keys for one step at a time or Home and End for the limits. Use a number field when people need to type an exact value.",
+      "Try tapping − or + on an iPhone to feel Safari’s tick. Dragging stays smooth and quiet in Safari. On phones with the Vibration API, each change can give a short tick, with a stronger one at the ends. Turn off Touch feedback to silence both.",
     origin: "Extended",
     usage:
-      "Import Slider from @domlee/ui and useState from React. Pass units with formatValue for the handwritten number and accessible value. You can override aria-valuetext or hide the number with showValue={false}. The forwarded ref points to the native input.",
+      "Use one TouchFeedbackProvider around the page. For a live preview, pass value and read event.currentTarget.valueAsNumber in onChange. The arrow keys move by one step. Home and End jump to the limits. Set stepButtons to add labeled controls for a discrete range. The forwarded ref points to the input.",
   },
   {
     id: "badge",

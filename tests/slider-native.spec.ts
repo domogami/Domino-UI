@@ -27,6 +27,7 @@ test("uncontrolled RTL ranges use native step rounding, form values and reset", 
           max: 10,
           step: 0.5,
           defaultValue: 3.14,
+          stepButtons: { decrease: "Lower", increase: "Raise" },
           formatValue: (n: number) => n + " dB",
         }),
         e(Slider, { label: "Muted", disabled: true, showValue: false }),
@@ -38,6 +39,9 @@ test("uncontrolled RTL ranges use native step rounding, form values and reset", 
   const gain = form.getByRole("slider", { name: "Gain" });
   await expect(form.getByRole("slider", { name: "Muted" })).toBeDisabled();
   await expect(form.locator("output")).toHaveText("3 dB");
+  await form.getByRole("button", { name: "Raise" }).click();
+  await expect(gain).toHaveValue("3.5");
+  await expect(form.locator("output")).toHaveText("3.5 dB");
   await gain.press("End");
   await expect(gain).toHaveAttribute("aria-valuetext", "10 dB");
   expect(

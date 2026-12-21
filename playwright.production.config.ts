@@ -24,6 +24,7 @@ export default defineConfig({
   testMatch: [
     "crane.spec.ts",
     "slider.spec.ts",
+    "slider-feedback.spec.ts",
     "switch-visuals.spec.ts",
     "production-styles.spec.ts",
     "notification-transition.spec.ts",

@@ -19,6 +19,11 @@ function PenSizeDemo({ compact }: { compact: boolean }) {
       min={1}
       max={11}
       step={0.5}
+      stepButtons={
+        compact
+          ? undefined
+          : { decrease: "Decrease pen size", increase: "Increase pen size" }
+      }
       value={size}
       formatValue={(value) => `${value} px`}
       onChange={(event) => setSize(event.currentTarget.valueAsNumber)}

@@ -5,20 +5,63 @@
 }
 .dm-slider__label {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 4px 10px;
   min-height: 30px;
   overflow-wrap: anywhere;
 }
+.dm-slider__reading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-inline-start: auto;
+  min-width: 0;
+  max-width: 100%;
+}
+.dm-slider__step {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  background: transparent;
+  color: var(--dm-ink);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.dm-slider__step svg {
+  display: block;
+  width: 32px;
+  height: 32px;
+  pointer-events: none;
+}
+.dm-slider__step:enabled:is(:hover, :active, [data-native-tap-pressed]) {
+  color: var(--dm-accent);
+}
+.dm-slider__step:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.dm-slider__step:focus-visible {
+  outline: 2px solid var(--dm-focus);
+  outline-offset: -3px;
+}
 .dm-slider output {
   position: relative;
-  flex: none;
-  max-width: 50%;
+  min-width: 0;
+  text-align: center;
   padding-inline: 3px;
   color: var(--dm-accent);
   font: 600 23px/1.1 var(--dm-font-hand);
   transform: rotate(-3deg);
+}
+.dm-slider__step + output {
+  min-width: 2.85em;
 }
 .dm-slider output::after {
   content: "";
@@ -30,7 +73,8 @@
   opacity: 0.7;
 }
 .dm-slider__control {
-  --dm-slider-thumb: 24px;
+  --dm-slider-thumb: 26px;
+  margin-top: 9px;
   position: relative;
   height: 44px;
 }
@@ -56,8 +100,8 @@
   opacity: 0.5;
 }
 
-/* The native range owns every gesture. Match its thumb width so both
-   layers reach the same position, including at the two extremes. */
+/* Keep native range hit testing and keyboard behavior. Suppress the entire
+   native paint layer, including the platform's pressed thumb and shadow. */
 .dm-slider__ruler {
   display: none;
 }
@@ -65,28 +109,29 @@
   .dm-slider input {
     -webkit-appearance: none;
     appearance: none;
-    background: transparent;
+    opacity: 0;
+    -webkit-tap-highlight-color: transparent;
   }
   .dm-slider input::-webkit-slider-thumb {
     -webkit-appearance: none;
     width: var(--dm-slider-thumb);
     height: var(--dm-slider-thumb);
-    background: transparent;
   }
   .dm-slider input::-moz-range-thumb {
     width: var(--dm-slider-thumb);
     height: var(--dm-slider-thumb);
     border: 0;
-    background: transparent;
-  }
-  .dm-slider input::-moz-range-track {
-    background: transparent;
   }
   .dm-slider__ruler {
     display: block;
     position: absolute;
     inset: 0 calc(var(--dm-slider-thumb) / 2);
     pointer-events: none;
+  }
+  .dm-slider input:focus-visible + .dm-slider__ruler .dm-slider__thumb {
+    outline: 2px solid var(--dm-focus);
+    outline-offset: 3px;
+    border-radius: 50%;
   }
 }
 .dm-slider__ruler > svg {
@@ -98,10 +143,14 @@
 .dm-slider__ruler > svg path {
   vector-effect: non-scaling-stroke;
 }
-.dm-slider__ticks {
+.dm-slider__tick {
   stroke: var(--dm-muted);
   stroke-width: 1.25;
   opacity: 0.65;
+}
+.dm-slider__tick[data-filled] {
+  stroke: var(--dm-accent);
+  opacity: 0.95;
 }
 .dm-slider__rail {
   stroke: var(--dm-muted);
@@ -130,24 +179,48 @@
 .dm-slider__disc {
   fill: var(--dm-accent);
   stroke: var(--dm-ink);
-  filter: drop-shadow(1px 2px 0 color-mix(in srgb, var(--dm-ink) 16%, transparent));
+  stroke-width: 1.5;
 }
 .dm-slider__marks {
   stroke: var(--dm-accent);
   opacity: 0;
 }
 @media (prefers-reduced-motion: no-preference) {
+  .dm-slider__tick {
+    transition:
+      transform 240ms var(--dm-switch-easing, ease-out),
+      stroke 100ms;
+  }
+  .dm-slider__tick[data-filled] {
+    transform: translateY(1.5px);
+  }
+  .dm-slider__step svg {
+    transition: transform var(--dm-switch-duration, 360ms)
+      var(--dm-switch-easing, ease-out);
+  }
+  .dm-slider__step:enabled:is(:active, [data-native-tap-pressed]) svg {
+    transform: rotate(-5deg) scale(0.85);
+    transition-duration: 80ms;
+  }
   .dm-slider__thumb {
-    transition: transform var(--dm-switch-duration, 360ms) var(--dm-switch-easing, ease-out);
+    transition: transform var(--dm-switch-duration, 360ms)
+      var(--dm-switch-easing, ease-out);
   }
   .dm-slider__marks {
     transition: opacity var(--dm-duration-fast, 160ms);
   }
-  .dm-slider input:enabled:active + .dm-slider__ruler .dm-slider__thumb {
-    transform: rotate(-9deg) scale(1.16);
+  .dm-slider__control:is([data-pressed], :has(input:enabled:active))
+    .dm-slider__thumb {
+    transform: rotate(-7deg) scale(1.18);
     transition-duration: var(--dm-control-press-duration, 100ms);
   }
-  .dm-slider input:enabled:active + .dm-slider__ruler .dm-slider__marks {
+  .dm-slider__control:is([data-pressed], :has(input:enabled:active))
+    .dm-slider__marks {
     opacity: 1;
+  }
+}
+@media (forced-colors: active) {
+  .dm-slider__step svg {
+    stroke: ButtonText;
   }
 }

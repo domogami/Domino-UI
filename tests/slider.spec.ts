@@ -22,6 +22,8 @@ test("the slider controls the pen preview and reaches both ends of the ruler", a
     expect(fraction).toBeCloseTo((value - 1) / 10);
   };
   await checkValue(5);
+  await expect(demo.locator(".dm-slider__tick")).toHaveCount(21);
+  await expect(demo.locator(".dm-slider__tick[data-filled]")).toHaveCount(9);
   await slider.scrollIntoViewIfNeeded();
   const bounds = (await slider.boundingBox())!;
   expect(bounds.height).toBeGreaterThanOrEqual(44);
@@ -33,9 +35,21 @@ test("the slider controls the pen preview and reaches both ends of the ruler", a
   await checkValue(6.5);
   await slider.press("Home");
   await checkValue(1);
+  await expect(
+    demo.getByRole("button", { name: "Decrease pen size" }),
+  ).toBeDisabled();
+  await expect(thumb).toHaveCSS("outline-style", "solid");
   await slider.press("End");
   await checkValue(11);
+  await expect(
+    demo.getByRole("button", { name: "Increase pen size" }),
+  ).toBeDisabled();
+  await expect(demo.locator(".dm-slider__tick[data-filled]")).toHaveCount(21);
   await expect(slider).toBeFocused();
+  await demo.getByRole("button", { name: "Decrease pen size" }).press("Enter");
+  await checkValue(10.5);
+  await demo.getByRole("button", { name: "Increase pen size" }).press("Space");
+  await checkValue(11);
 });
 
 test("press marks follow the thumb during a drag and stay still with reduced motion", async ({
@@ -56,6 +70,9 @@ test("press marks follow the thumb during a drag and stay still with reduced mot
     await page.mouse.move(x + width * 0.35, y + height / 2);
     await page.mouse.down();
     await page.mouse.move(x + width * 0.8, y + height / 2, { steps: 4 });
+    await expect(slider).toHaveCSS("opacity", "0");
+    await expect(thumb).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+    await expect(thumb.locator(".dm-slider__disc")).toHaveCSS("filter", "none");
     await expect(slider).toHaveValue("9");
     if (reducedMotion === "reduce") {
       await expect(marks).toHaveCSS("opacity", "0");
@@ -73,4 +90,21 @@ test("press marks follow the thumb during a drag and stay still with reduced mot
       () => document.documentElement.scrollWidth <= innerWidth,
     ),
   ).toBe(true);
+});
+
+test("forced colors keep the native slider visible and operable", async ({
+  page,
+  browserName,
+}) => {
+  test.skip(
+    browserName !== "chromium",
+    "Forced colors emulation requires Chromium.",
+  );
+  await page.emulateMedia({ forcedColors: "active" });
+  await page.goto("/#component/slider");
+  const slider = page.getByRole("slider", { name: "Pen size" });
+  await expect(slider).toHaveCSS("opacity", "1");
+  await expect(page.locator(".dm-slider__ruler")).toBeHidden();
+  await slider.press("ArrowLeft");
+  await expect(slider).toHaveValue("4.5");
 });
