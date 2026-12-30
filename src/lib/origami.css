@@ -1,0 +1,61 @@
+.dm-origami {
+  display: block;
+  max-width: 100%;
+  aspect-ratio: 1;
+  height: auto;
+  flex-shrink: 1;
+  pointer-events: none;
+  filter: drop-shadow(1px 3px 2px rgb(37 43 46 / 16%));
+}
+.dm-origami[role="slider"] {
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.dm-origami[role="slider"]:active {
+  cursor: grabbing;
+}
+.dm-origami[role="slider"]:focus-visible {
+  outline: 2px dashed var(--dm-focus);
+  outline-offset: 2px;
+}
+.dm-origami-sprig {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  aspect-ratio: 112 / 142;
+  color: color-mix(in srgb, var(--dm-accent) 65%, var(--dm-ink));
+  pointer-events: none;
+  vertical-align: middle;
+}
+.dm-origami-sprig > * {
+  position: absolute;
+  inset: 0 auto auto 0;
+}
+.dm-origami-sprig > svg {
+  width: 100%;
+}
+.dm-origami-sprig .dm-origami {
+  filter: drop-shadow(0.5px 1px 0.8px rgb(37 43 46 / 20%));
+}
+.dm-origami-sprig__left {
+  top: 37%;
+  left: 1%;
+  transform: rotate(58deg);
+}
+.dm-origami-sprig__right {
+  top: 53%;
+  left: 56%;
+  transform: rotate(5deg);
+}
+.dm-origami-sprig__flower {
+  transform: rotate(-14deg);
+}
+.dm-origami-sprig__bud {
+  top: 27%;
+  left: 55%;
+  transform: rotate(21deg);
+}

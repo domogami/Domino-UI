@@ -145,8 +145,12 @@ import { BookmarkDrawing, Button, Card, Chevron, Dialog, HairlineSketch, Noteboo
 import "@domlee/ui/styles.css";
 import "@domlee/ui/fonts.css";
 import { isNativeTapTargetEligible } from "@domlee/ui/native-tap-policy";
+import { Origami, OrigamiSprig, useOrigamiFold, useOrigamiScroll, drawOrigami } from "@domlee/ui";
 void isNativeTapTargetEligible;
 function App() {
+  const fold = useOrigamiFold({ duration: 3200 });
+  const scroll = useOrigamiScroll(useRef<HTMLDivElement>(null), { enabled: false });
+  void drawOrigami;
   const [open, setOpen] = useState(false);
   const [heading, setHeading] = useState("A shared notebook");
   const returnFocusRef = useRef<HTMLButtonElement>(null);
@@ -163,6 +167,8 @@ function App() {
   const drawing: DrawingProps = { animate: true, quiet: false, speed: 1, replayKey: 0 };
   const pageTransition = useMemo(() => createPageTransition(), []);
   return <ThemeProvider><TouchFeedbackProvider><ThemeToggle /><Card title={heading} className="dm-page-transition"><Button ref={returnFocusRef} trailingIcon={<Chevron />} onClick={() => setOpen(true)}>Keep going</Button><Button variant="secondary" onClick={() => { void pageTransition.run(() => flushSync(() => setHeading("A new notebook page"))); }}>Turn page</Button><TaskCheckbox label="Finish the first draft" /><NotebookSketch variant="flight" replayOnClick /><HairlineSketch variant="branches" /><Skeleton width="70%" /><Waveform playing samples={[0, .8, .2, .6, 0]} decorative={false} label="Package amplitude envelope" />
+    <Origami model="rose" interactive progress={fold.progress} onTurn={degrees => void degrees} />
+    <Origami model="leaf" progress={scroll} size={32} /><OrigamiSprig size={72} />
     <PolaroidStack photos={photos} label="Package photo stack" quiet aspectRatio={16 / 9} onIndexChange={(index, photo) => void [index, photo.id]} />
     <Timeline items={milestones} label="Package milestones" animate quiet={false} replayKey={heading} start={2} data-consumer="timeline" />
     <Paper pattern="lined" ruleAlign="between" padding="sm" data-consumer="ruled-paper"><h2>Room for the words</h2><p>Guides stay clear when the paragraph wraps.</p></Paper>
@@ -236,6 +242,8 @@ createRoot(document.getElementById("root")!).render(<App />);
     ".dm-triple-banner",
     ".dm-triple-banner__band",
     ".dm-bookmark-drawing",
+    ".dm-origami",
+    ".dm-origami-sprig",
     ".dm-journal-art-line",
     ".dm-dialog--fold",
     ".dm-dialog__leaf",
@@ -299,6 +307,7 @@ createRoot(document.getElementById("root")!).render(<App />);
     `import assert from "node:assert/strict";
 import { createElement as h } from "react";
 import { renderToString } from "react-dom/server";
+import { Origami, OrigamiSprig } from "@domlee/ui";
 import { BookmarkDrawing, Button, Card, Chevron, Dialog, HairlineSketch, NotebookSketch, NotificationCard, NavTrail, Paper, PolaroidStack, Popover, Skeleton, RadioGroup, Checkbox, RibbonBanner, TaskCheckbox, ThemeProvider, Timeline, TripleBanner, createPageTransition } from "@domlee/ui";
 assert.equal(typeof document, "undefined");
 const pageTransition = createPageTransition();
@@ -319,8 +328,11 @@ const html = renderToString(h(ThemeProvider, {}, h(Card, {title: "A shared noteb
   h(Popover, {title:"A thought in the margin", trigger:h(Button, {}, "Show context")}, h("p", {}, "Supporting context stays close to its source.")),
   h(Popover, {title:"An initially open margin", defaultOpen:true, trigger:h(Button, {}, "Open by default")}, h("p", {}, "Initial open state can render without a browser.")),
   h(NotificationCard, {source:"Notebook", title:"A thought, saved", count:3, surface:"ink", time:"Just now", actions:h(Button, {}, "Open note")}, h("p", {}, "Ready when you come back.")),
+  h(Origami, {model:"crane", interactive:true}), h(OrigamiSprig),
   h(Dialog, {open:false, onClose:()=>{}, title:"A thought worth keeping", eyebrow:"Your notebook", icon:h(Chevron), surface:"ink", footer:h(Button, {}, "Done")}, h("p", {}, "One focused decision."))
 )));
+assert(html.includes('aria-label="Turn paper crane"'));
+assert(html.includes("dm-origami-sprig"));
 assert(html.includes("A shared notebook"));
 assert(html.includes("dm-notebook-sketch"));
 assert(html.includes("dm-skeleton"));

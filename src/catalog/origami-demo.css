@@ -1,0 +1,190 @@
+.playground-canvas:has(> .origami-demo) {
+  display: block;
+  padding: 0 clamp(12px, 3%, 32px) 32px;
+}
+.origami-demo {
+  container-type: inline-size;
+  margin-inline: auto;
+  max-width: 900px;
+}
+.origami-track {
+  scroll-margin-top: 82px;
+}
+.origami-track[data-scroll="true"]::after {
+  content: "";
+  display: block;
+  height: 110svh;
+}
+.origami-track[data-scroll="true"] .origami-stage {
+  position: sticky;
+  top: 82px;
+  display: grid;
+  align-content: center;
+  min-height: calc(100svh - 96px);
+}
+.origami-pair {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8%;
+  width: min(100%, 760px);
+  margin: auto;
+  padding: 4px 0 24px;
+}
+.origami-pair figure {
+  margin: 0;
+  min-width: 0;
+  text-align: center;
+}
+.origami-pair .dm-origami {
+  filter: drop-shadow(1px 3px 2px rgb(37 43 46 / 15%))
+    drop-shadow(2px 12px 9px rgb(37 43 46 / 13%));
+}
+.origami-pair figcaption {
+  margin-top: -6%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 600 clamp(19px, 4cqw, 27px) var(--dm-font-hand);
+  transform: rotate(-3deg);
+}
+.origami-pair figcaption button {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  color: var(--dm-accent);
+  border-radius: 50%;
+}
+.origami-pair figcaption button:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--dm-accent) 10%, transparent);
+}
+.origami-pair figure + figure figcaption {
+  transform: rotate(2deg);
+}
+.origami-turn {
+  position: absolute;
+  top: 17%;
+  left: 50%;
+  transform: translateX(-50%) rotate(-6deg);
+  color: var(--dm-accent);
+  font: 500 21px var(--dm-font-hand);
+  pointer-events: none;
+}
+.origami-turn svg {
+  display: block;
+  width: 86px;
+}
+.origami-controls {
+  display: grid;
+  grid-template-columns: 100px 1fr auto;
+  align-items: center;
+  gap: 24px;
+  width: min(100%, 680px);
+  margin: auto;
+  padding-top: 12px;
+  border-top: 1px dashed var(--dm-border);
+}
+.origami-controls .dm-switch {
+  font-size: 13px;
+}
+.origami-hint {
+  text-align: center;
+  font-size: 12px;
+  color: var(--dm-muted);
+  margin: 10px 0;
+}
+.origami-letter {
+  position: relative;
+  margin: 48px auto 24px;
+  width: min(90%, 480px);
+  padding-block: 28px 20px;
+  padding-inline: min(22%, 108px) min(14%, 68px);
+  border: 1px solid var(--dm-border);
+  background:
+    repeating-linear-gradient(
+      transparent 0 30px,
+      var(--dm-grid-color) 31px,
+      transparent 32px
+    ),
+    var(--dm-surface-raised);
+  transform: rotate(-2deg);
+  box-shadow: var(--dm-shadow);
+  font: 500 clamp(20px, 6cqw, 30px)/32px var(--dm-font-hand);
+}
+.origami-letter::before {
+  content: "";
+  position: absolute;
+  width: 21%;
+  height: 20px;
+  top: -11px;
+  left: 42%;
+  transform: rotate(4deg);
+  background: color-mix(in srgb, var(--dm-peach) 80%, transparent);
+  clip-path: polygon(
+    0 0,
+    99% 0,
+    97% 33%,
+    100% 62%,
+    98% 100%,
+    1% 100%,
+    3% 70%,
+    0 50%,
+    2% 21%
+  );
+}
+.origami-letter .dm-origami-sprig {
+  position: absolute;
+  left: -2%;
+  top: 50%;
+  transform: translateY(-50%) rotate(-9deg);
+}
+.origami-letter > svg {
+  position: absolute;
+  width: 22%;
+  right: 11%;
+  bottom: -6%;
+  color: var(--dm-muted);
+}
+.origami-letter > canvas {
+  position: absolute;
+  top: -10%;
+  right: -2%;
+  transform: rotate(14deg);
+}
+@container (max-width: 535px) {
+  .origami-pair {
+    gap: 2%;
+    padding-block: 16px;
+  }
+  .origami-turn {
+    display: none;
+  }
+  .origami-pair figcaption {
+    font-size: clamp(16px, 6cqw, 21px);
+  }
+  .origami-controls {
+    grid-template-columns: auto auto;
+    gap: 12px 8px;
+    justify-content: space-between;
+  }
+  .origami-controls .dm-slider {
+    grid-area: 1 / 1 / 2 / 3;
+  }
+  .origami-hint {
+    margin-top: 12px;
+  }
+  .origami-letter {
+    text-align: center;
+    padding-block: 12px;
+  }
+}
+@media (max-height: 640px) {
+  .origami-track[data-scroll="true"] .origami-pair {
+    max-width: 65svh;
+    padding-block: 0 8px;
+  }
+  .origami-track[data-scroll="true"] .origami-turn {
+    display: none;
+  }
+}

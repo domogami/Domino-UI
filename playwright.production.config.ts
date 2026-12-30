@@ -23,6 +23,7 @@ export default defineConfig({
   outputDir: "./test-results/production",
   testMatch: [
     "crane.spec.ts",
+    "origami.spec.ts",
     "slider.spec.ts",
     "slider-feedback.spec.ts",
     "switch-visuals.spec.ts",

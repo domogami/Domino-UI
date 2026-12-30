@@ -1,0 +1,293 @@
+import { readFile } from "node:fs/promises";
+import { expect, test, type Locator, type Page } from "@playwright/test";
+
+async function openOrigami(
+  page: Page,
+  reducedMotion: "reduce" | "no-preference" = "no-preference",
+) {
+  await page.emulateMedia({ reducedMotion });
+  await page.goto("/#component/origami");
+  const demo = page.locator(".origami-demo");
+  const rose = demo.getByRole("slider", { name: "Turn paper rose" });
+  const crane = demo.getByRole("slider", { name: "Turn paper crane" });
+  const progress = demo.getByRole("slider", { name: "Fold progress" });
+  await expect(rose).toHaveAttribute("data-model", "rose");
+  await expect(crane).toHaveAttribute("data-model", "crane");
+  await expect(progress).toHaveValue("100");
+  await page.evaluate(() => document.fonts.ready);
+  return { demo, rose, crane, progress };
+}
+
+const foldValue = (model: Locator) =>
+  model.evaluate((art) =>
+    Number.parseFloat(art.getAttribute("data-progress") ?? ""),
+  );
+
+// Compare small render samples within one browser, independent of pixel ratio.
+async function drawing(model: Locator) {
+  return model.evaluate((art: HTMLCanvasElement) => {
+    const sample = document.createElement("canvas");
+    sample.width = sample.height = 32;
+    const ctx = sample.getContext("2d")!;
+    ctx.drawImage(art, 0, 0, 32, 32);
+    const pixels = ctx.getImageData(0, 0, 32, 32).data;
+    if (new Set(new Uint32Array(pixels.buffer)).size < 8) return null;
+    return sample.toDataURL();
+  });
+}
+
+test("one fold control scrubs both drawings between sheet and finished model", async ({
+  page,
+}) => {
+  const { rose, crane, progress } = await openOrigami(page);
+  const models = [rose, crane];
+  for (const model of models) {
+    await expect.poll(() => foldValue(model)).toBe(1);
+    await expect.poll(() => drawing(model)).not.toBeNull();
+  }
+  // Capture the settled, full-resolution drawing on larger screens.
+  for (const model of models) {
+    await expect
+      .poll(() =>
+        model.evaluate(
+          (canvas: HTMLCanvasElement) =>
+            canvas.width ===
+            Math.min(
+              720,
+              Math.ceil(parseFloat(getComputedStyle(canvas).width) * 2),
+            ),
+        ),
+      )
+      .toBe(true);
+  }
+  const folded = await Promise.all(models.map(drawing));
+  expect(folded[0]).not.toBe(folded[1]);
+  await progress.fill("50");
+  for (const [i, model] of models.entries()) {
+    await expect.poll(() => foldValue(model)).toBe(0.5);
+    await expect
+      .poll(async () => {
+        const halfway = await drawing(model);
+        return halfway !== null && halfway !== folded[i];
+      })
+      .toBe(true);
+  }
+  await progress.press("Home");
+  await expect(progress).toHaveValue("0");
+  for (const model of models) {
+    await expect.poll(() => foldValue(model)).toBe(0);
+    await expect.poll(() => drawing(model)).not.toBeNull();
+  }
+  await progress.press("End");
+  await expect(progress).toHaveValue("100");
+  for (const [i, model] of models.entries()) {
+    await expect.poll(() => drawing(model)).toBe(folded[i]);
+  }
+});
+
+test("turning either model by keyboard and dragging does not move its neighbor", async ({
+  page,
+}) => {
+  const { rose, crane, progress } = await openOrigami(page);
+  for (const [model, other] of [
+    [rose, crane],
+    [crane, rose],
+  ]) {
+    const neighbor = await other.getAttribute("aria-valuenow");
+    const before = await model.getAttribute("aria-valuenow");
+    await model.press("ArrowRight");
+    await expect(model).not.toHaveAttribute("aria-valuenow", before!);
+    const turned = await model.getAttribute("aria-valuenow");
+    await model.evaluate((el) =>
+      el.scrollIntoView({ block: "center", behavior: "instant" }),
+    );
+    const { x, y, width, height } = (await model.boundingBox())!;
+    await page.mouse.move(x + width * 0.35, y + height / 2);
+    await page.mouse.down();
+    await page.mouse.move(x + width * 0.7, y + height / 2, { steps: 6 });
+    await page.mouse.up();
+    await expect(model).not.toHaveAttribute("aria-valuenow", turned!);
+    await expect(other).toHaveAttribute("aria-valuenow", neighbor!);
+    await expect(progress).toHaveValue("100");
+  }
+});
+
+test("playback passes through intermediate folds and stops at both ends", async ({
+  page,
+  hasTouch,
+}) => {
+  const { demo, rose, crane } = await openOrigami(page);
+  for (const [name, end] of [
+    ["Unfold", 0],
+    ["Fold", 1],
+  ] as const) {
+    const button = demo.getByRole("button", { name, exact: true });
+    if (hasTouch) {
+      // Exercise the same point through Safari's native feedback overlay.
+      await button.scrollIntoViewIfNeeded();
+      const { x, y, width, height } = (await button.boundingBox())!;
+      await page.touchscreen.tap(x + width / 2, y + height / 2);
+    } else await button.click();
+    await expect
+      .poll(async () => {
+        const value = await foldValue(rose);
+        return value > 0 && value < 1;
+      })
+      .toBe(true);
+    for (const model of [rose, crane]) {
+      await expect.poll(() => foldValue(model)).toBe(end);
+    }
+  }
+});
+
+test("reduced motion changes poses immediately and fits narrow paper in every theme", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 780 });
+  const { demo, rose, crane, progress } = await openOrigami(page, "reduce");
+  for (const theme of ["Hybrid", "Dark", "Light"]) {
+    await page
+      .locator(".topbar")
+      .getByRole("button", { name: `${theme} theme` })
+      .press("Enter");
+    await expect(page.locator("html")).toHaveAttribute(
+      "data-theme",
+      theme.toLowerCase(),
+    );
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(321);
+    for (const model of [rose, crane]) {
+      await expect(model).toBeVisible();
+      await expect.poll(() => drawing(model)).not.toBeNull();
+    }
+  }
+  await demo
+    .getByRole("button", { name: "Unfold", exact: true })
+    .press("Enter");
+  await expect(progress).toHaveValue("0", { timeout: 500 });
+  await demo.getByRole("button", { name: "Fold", exact: true }).press("Space");
+  await expect(progress).toHaveValue("100", { timeout: 500 });
+});
+
+test("scrolling pins the paper, reverses the fold, and hands progress back to the slider", async ({
+  page,
+}) => {
+  const { demo, rose, crane, progress } = await openOrigami(page);
+  const toggle = demo.getByRole("switch", { name: "Fold on scroll" });
+  const track = demo.locator(".origami-track");
+  const stage = demo.locator(".origami-stage");
+  await toggle.press("Space");
+  await expect(progress).toBeDisabled();
+  await expect(progress).toHaveValue("0");
+  const seek = (value: number) =>
+    track.evaluate((section, value) => {
+      const stage = section.firstElementChild!;
+      const bounds = section.getBoundingClientRect();
+      const distance = bounds.height - stage.getBoundingClientRect().height;
+      const top = parseFloat(getComputedStyle(stage).top);
+      window.scrollBy({
+        top: bounds.top - top + distance * value,
+        behavior: "instant",
+      });
+    }, value);
+  for (const step of [0.5, 1, 0.25]) {
+    await seek(step);
+    await expect(progress).toHaveValue(String(step * 100));
+    for (const piece of [rose, crane])
+      expect(await foldValue(piece)).toBeCloseTo(step, 2);
+    expect(Math.abs((await stage.boundingBox())!.y - 82)).toBeLessThan(2);
+    await expect(rose).toBeInViewport({ ratio: 0.95 });
+  }
+  await toggle.press("Space");
+  await expect(progress).toBeEnabled();
+  await expect(progress).toHaveValue("25");
+  await progress.press("ArrowRight");
+  await expect(progress).toHaveValue("26");
+});
+
+test("a single tap turns only its piece and each pose exports a transparent PNG", async ({
+  page,
+  hasTouch,
+}) => {
+  const { rose, crane, progress } = await openOrigami(page);
+  await progress.fill("74");
+  for (const [name, piece] of [
+    ["rose", rose],
+    ["crane", crane],
+  ] as const) {
+    const width = (await piece.boundingBox())!.width;
+    const position = { x: Math.round(width * 0.8), y: Math.round(width / 2) };
+    if (hasTouch) await piece.tap({ position });
+    else await piece.click({ position });
+    await expect(piece).toHaveAttribute("aria-valuenow", "15");
+    await expect(progress).toHaveValue("74");
+    const download = page.waitForEvent("download");
+    await page
+      .getByRole("button", { name: `Save paper ${name} as PNG` })
+      .press("Enter");
+    const file = await download;
+    expect(file.suggestedFilename()).toBe(`paper-${name}.png`);
+    const png = await readFile(await file.path());
+    expect(png.toString("ascii", 1, 4)).toBe("PNG");
+    expect(png.readUInt32BE(16)).toBe(1024);
+    expect(png.readUInt32BE(20)).toBe(1024);
+    expect(png[25]).toBe(6); // RGBA
+  }
+});
+
+test("a vertical touch over the artwork scrolls the page without turning the model", async ({
+  page,
+  browserName,
+  hasTouch,
+}) => {
+  test.skip(
+    !hasTouch || browserName !== "chromium",
+    "Requires Chrome touch input",
+  );
+  const { rose } = await openOrigami(page);
+  await rose.evaluate((el) =>
+    el.scrollIntoView({ block: "center", behavior: "instant" }),
+  );
+  const { x, y, width, height } = (await rose.boundingBox())!;
+  const client = await page.context().newCDPSession(page);
+  const before = await page.evaluate(() => window.scrollY);
+  const begin = { x: x + width / 2, y: y + height / 2 };
+  await client.send("Input.dispatchTouchEvent", {
+    type: "touchStart",
+    touchPoints: [begin],
+  });
+  for (let i = 1; i <= 6; i++)
+    await client.send("Input.dispatchTouchEvent", {
+      type: "touchMove",
+      touchPoints: [{ x: begin.x + i, y: begin.y - i * 22 }],
+    });
+  await client.send("Input.dispatchTouchEvent", {
+    type: "touchEnd",
+    touchPoints: [],
+  });
+  await expect
+    .poll(() => page.evaluate(() => window.scrollY))
+    .toBeGreaterThan(before + 30);
+  await expect(rose).toHaveAttribute("aria-valuenow", "0");
+});
+
+test("a manual fold interrupts playback and quiet motion releases a pinned sheet", async ({
+  page,
+}) => {
+  const { demo, rose, progress } = await openOrigami(page);
+  await demo
+    .getByRole("button", { name: "Unfold", exact: true })
+    .press("Enter");
+  await expect.poll(() => foldValue(rose)).toBeLessThan(0.95);
+  await progress.fill("38");
+  await expect(rose).toHaveAttribute("data-progress", "0.38");
+  const toggle = demo.getByRole("switch", { name: "Fold on scroll" });
+  await toggle.press("Space");
+  await expect(progress).toHaveValue("0");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(toggle).toBeDisabled();
+  await expect(toggle).not.toBeChecked();
+  await expect(progress).toHaveValue("38");
+  await expect(demo.locator(".origami-stage")).toHaveCSS("position", "static");
+});

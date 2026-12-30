@@ -10,6 +10,7 @@ import {
 } from "../lib/brand";
 import type { DrawingSpeed } from "../lib/brand";
 import { Icon } from "../Icons";
+import { OrigamiDemo } from "./OrigamiDemo";
 
 function PenSizeDemo({ compact }: { compact: boolean }) {
   const [size, setSize] = useState(5);
@@ -1322,6 +1323,15 @@ export function Demo({
         <HandwrittenNote>
           start in the margin <SketchArrow direction="down-right" />
         </HandwrittenNote>
+      );
+    case "origami":
+      return compact ? (
+        <div className="demo-row">
+          <UI.Origami model="rose" size={92} />
+          <UI.Origami model="crane" size={98} />
+        </div>
+      ) : (
+        <OrigamiDemo />
       );
     case "crane":
       return compact ? (

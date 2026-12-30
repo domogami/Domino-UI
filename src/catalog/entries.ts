@@ -1360,6 +1360,52 @@ entries.push(
     origin: "Adapted",
   },
   {
+    id: "origami",
+    name: "Origami",
+    group: "Notebook",
+    summary:
+      "Turn a paper rose and crane in 3D. Trace the folds with a slider or scroll from a flat sheet to the finished piece.",
+    code: `import { useRef } from "react";
+import { Origami, OrigamiSprig, useOrigamiScroll } from "@domlee/ui";
+
+export function FoldAlong() {
+  const track = useRef<HTMLDivElement>(null);
+  const progress = useOrigamiScroll(track);
+  return (
+    <div ref={track} style={{ height: "180svh" }}>
+      <div style={{ position: "sticky", top: 80, minHeight: "calc(100svh - 80px)" }}>
+        <Origami model="crane" size={300} progress={progress} interactive />
+      </div>
+    </div>
+  );
+}
+
+export function Margin() {
+  return (
+    <>
+      <Origami model="rose" size={48} />
+      <Origami model="leaf" size={32} />
+      <OrigamiSprig size={80} />
+    </>
+  );
+}`,
+    props: [
+      ["model", "rose | crane | leaf", "required"],
+      ["progress", "number · 0 sheet to 1 folded", "1"],
+      ["turn", "number · degrees", "0"],
+      ["interactive", "boolean · tap, drag or arrow keys", "false"],
+      ["onTurn", "(degrees: number) => void", "—"],
+      ["size", "CSS width", "160 · sprig 96"],
+      ["label", "string · accessible name", "decorative unless interactive"],
+      ["className", "string", "—"],
+    ],
+    guidance:
+      "Try a tiny bloom on a note, a leaf beside a date, or a crane above a chapter break. Reserve interactive folds for a larger surface. The rose pleats and crane hinges are animated illustrations, so the creases can stretch as the paper turns.",
+    usage:
+      "Supply a progress value from a slider, useOrigamiFold() or useOrigamiScroll(). The scroll hook measures a sticky first child inside a taller section and returns the folded pose for reduced motion. Pass { quiet: true } to honor an app setting. Import @domlee/ui/styles.css once.",
+    origin: "Original",
+  },
+  {
     id: "timeline",
     name: "Timeline",
     group: "Notebook",
