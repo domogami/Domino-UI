@@ -16,34 +16,16 @@ import "./origami-demo.css";
 
 type Finish = "paper" | "ink";
 
-function craneStep(progress: number) {
-  if (!progress) return "Square sheet";
-  if (progress < 0.16) return "Pre-creases";
-  if (progress < 0.36) return "Square base";
-  if (progress < 0.415) return "First petal fold";
-  if (progress < 0.47) return "Turn over";
-  if (progress < 0.58) return "Second petal fold";
-  if (progress < 0.6) return "Bird base";
-  if (progress < 0.67) return "Narrow the points";
-  if (progress < 0.73) return "Crease the legs";
-  if (progress < 0.83) return "Neck and tail";
-  if (progress < 0.89) return "Reverse the beak";
-  if (progress < 1) return "Spread the wings";
-  return "Paper crane";
-}
-
 function Piece({
   model,
   progress,
   finish,
   hidden,
-  enlarged,
 }: {
   model: "rose" | "crane";
   progress: number;
   finish: Finish;
   hidden?: boolean;
-  enlarged?: boolean;
 }) {
   const angle = useRef(0);
   const save = () => {
@@ -71,7 +53,7 @@ function Piece({
         }}
       />
       <figcaption>
-        {enlarged ? craneStep(progress) : `Paper ${model}`}
+        Paper {model}
         <button type="button" title={label} aria-label={label} onClick={save}>
           <Icon name="download" size={16} />
         </button>
@@ -88,7 +70,7 @@ export function OrigamiDemo() {
     toggle,
     seek,
     next,
-  } = useOrigamiFold({ duration: 5600 });
+  } = useOrigamiFold({ duration: 2400 });
   const [scroll, setScroll] = useState(false);
   const [finish, setFinish] = useState<Finish>("paper");
   const [enlarged, setEnlarged] = useState(
@@ -169,12 +151,7 @@ export function OrigamiDemo() {
               progress={progress}
               hidden={enlarged}
             />
-            <Piece
-              model="crane"
-              finish={finish}
-              progress={progress}
-              enlarged={enlarged}
-            />
+            <Piece model="crane" finish={finish} progress={progress} />
             <span className="origami-turn" aria-hidden="true">
               Drag to turn
               <svg

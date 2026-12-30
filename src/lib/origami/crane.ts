@@ -22,35 +22,22 @@ function hinge(p: Point, a: Point, b: Point, angle: number): Point {
 
 // The diagonal mountain folds and perpendicular valleys are the eight
 // radii from the centre to the four corners and four edge midpoints.
-function square(paper: Paper, t: number) {
-  const theta = (PI / 2) * ease(t, 0.16, 0.3);
+function square(paper: Paper, closed: number) {
+  const theta = (PI / 2) * closed;
   const phi = 2 * atan(sin(theta));
-  const crease = Math.min(3, Math.floor(t / 0.04));
-  const turn = [0, PI / 2, PI / 4, -PI / 4][crease];
-  const bend =
-    PI * 0.92 * sin(PI * ease(t, crease * 0.04, crease * 0.04 + 0.04));
-  function bendHalf(p: Point): Point {
-    if (t >= 0.16) return p;
-    const r = Math.max(0, p[0] * cos(turn) + p[2] * sin(turn));
-    return [
-      p[0] + r * cos(turn) * (cos(bend) - 1),
-      h + r * sin(bend) * (crease < 2 ? 1 : -1),
-      p[2] + r * sin(turn) * (cos(bend) - 1),
-    ];
-  }
   for (const side of sides)
     for (const face of sides) {
-      const wing = bendHalf([
+      const wing: Point = [
         0,
         h - SQRT2 * sin(theta),
         face * SQRT2 * cos(theta),
-      ]);
-      const leg = bendHalf([side * SQRT2 * cos(phi), h - SQRT2 * sin(phi), 0]);
-      const mid = bendHalf([
+      ];
+      const leg: Point = [side * SQRT2 * cos(phi), h - SQRT2 * sin(phi), 0];
+      const mid: Point = [
         side / SQRT2,
         h - sin(theta) / SQRT2,
         (face * cos(theta)) / SQRT2,
-      ]);
+      ];
       paper.face(apex, mid, wing);
       paper.face(apex, mid, leg, -0.07 * sin(theta));
       paper.line(wing, mid);
@@ -61,37 +48,22 @@ function square(paper: Paper, t: number) {
     }
 }
 
-function petal(paper: Paper, t: number, side: number, face: number) {
-  const start = face === -1 ? 0.3 : 0.47;
-  const tuck =
-    ease(t, start, start + 0.028) - ease(t, start + 0.037, start + 0.058);
-  const press = ease(t, 0.328, 0.346) - ease(t, 0.346, 0.366);
-  // Leave a little air in the raised flap while turning the packet.
-  const flex =
-    face < 0 ? 0.15 * (ease(t, 0.386, 0.415) - ease(t, 0.485, 0.585)) : 0;
-  const a = PI * ease(t, start + 0.058, start + 0.115) - flex;
+// Both sides rise together, so the viewer stays on one side of the sheet.
+function petal(paper: Paper, raised: number, side: number, face: number) {
+  const a = PI * raised;
   const shoulder: Point = [side * h, 0, 0];
-  const peak: Point = [0, h * cos(PI * press), -h * sin(PI * press)];
   const wing: Point = [0, -cos(a), face * sin(a)];
   // The edge midpoint is one unit from BOTH free corners. It travels
   // in their bisector plane on a circle of radius h around the shoulder.
   const c = cos(a / 2);
   const r = (2 * h * h * c) / (c * c + h * h);
-  const mid: Point =
-    tuck > 0
-      ? hinge(
-          [side / SQRT2, h - 1 / SQRT2, 0],
-          bottom,
-          shoulder,
-          face * side * PI * 0.997 * tuck,
-        )
-      : [(side * r * c) / h, -r * c, face * r * sin(a / 2)];
+  const mid: Point = [(side * r * c) / h, -r * c, face * r * sin(a / 2)];
   paper.face(center, shoulder, bottom, -0.13);
-  paper.face(peak, shoulder, center, -0.04);
+  paper.face(apex, shoulder, center, -0.04);
   paper.face(shoulder, mid, bottom, -0.15);
   paper.face(shoulder, mid, wing, -0.07);
   paper.face(center, shoulder, wing, 0.035);
-  paper.line(peak, shoulder);
+  paper.line(apex, shoulder);
   paper.line(shoulder, mid);
   paper.line(mid, wing);
   paper.line(mid, bottom);
@@ -111,18 +83,12 @@ const onCrease = (side: number, y: number): Point => [
   0,
 ];
 
-function narrow(paper: Paper, t: number, side: number, face: number) {
-  const start = face === 1 ? 0.585 : 0.609;
+function narrow(paper: Paper, folded: number, side: number, face: number) {
   const top: Point = [0, 1, 0];
   const b = onCrease(side, elbow),
     g = onCrease(side, shoulderY),
     d = onCrease(side, 0);
-  const k = hinge(
-    [side * h, 0, 0],
-    bottom,
-    b,
-    side * face * PI * ease(t, start, start + 0.057),
-  );
+  const k = hinge([side * h, 0, 0], bottom, b, side * face * PI * folded);
   paper.face(apex, g, bottom, -0.14);
   paper.face(apex, g, center, -0.09);
   paper.face(center, g, d, -0.13);
@@ -143,16 +109,20 @@ function narrow(paper: Paper, t: number, side: number, face: number) {
   paper.line(center, bottom);
 }
 
+// Start with the creases already set. Each hinge travels once and the
+// camera follows the collapse without flipping over to repeat a fold.
+const squareEnd = 0.28,
+  birdEnd = 0.48,
+  narrowEnd = 0.58;
+
 export function crane(t: number) {
-  const closed = ease(t, 0.16, 0.3);
-  const petaled = ease(t, 0.358, 0.415);
-  const spread = ease(t, 0.865, 1);
+  const closed = ease(t, 0, squareEnd);
+  const petaled = ease(t, squareEnd, birdEnd);
+  const folded = ease(t, birdEnd, narrowEnd);
+  const spread = ease(t, 0.7, 1);
   const paper = new Paper(
     "teal",
-    mix(0.06, 0.35, closed) -
-      PI +
-      (PI - 0.66) * ease(t, 0.411, 0.49) -
-      0.205 * spread,
+    mix(0.06, -0.515, ease(t, 0, 1)),
     mix(1.31, 0.22, closed) + 0.35 * spread,
     0.328 +
       0.095 * closed -
@@ -162,39 +132,38 @@ export function crane(t: number) {
     -h + (SQRT2 / 2) * closed - ((1 - h) / 2) * petaled - 0.17 * spread,
     1 + 0.32 * spread,
   );
-  if (t < 0.3) square(paper, t);
+  if (t < squareEnd) square(paper, closed);
   else
     for (const side of sides)
       for (const face of sides) {
-        if (t < 0.585) petal(paper, t, side, face);
-        else if (t < 0.668) narrow(paper, t, side, face);
-        else finish(paper, t, side, face);
+        if (t < birdEnd) petal(paper, petaled, side, face);
+        else if (t < narrowEnd) narrow(paper, folded, side, face);
+        else finish(paper, t, side, face, spread);
       }
   return paper;
 }
 
 // Inside reverse folds. The two faces separate along the crease, the tip
 // swings through the pocket and the layers close on the opposite side.
-function finish(paper: Paper, t: number, side: number, face: number) {
+function finish(
+  paper: Paper,
+  t: number,
+  side: number,
+  face: number,
+  spread: number,
+) {
   const neck = side < 0;
-  const start = neck ? 0.762 : 0.729;
-  const flip = ease(t, start, start + 0.07);
+  const flip = ease(t, narrowEnd, neck ? 0.8 : 0.77);
   const angle = neck ? 0.82 : 0.57;
   const alpha = (PI / 2 + angle) * flip;
-  const open = ease(t, 0.907, 1);
-  const spread = ease(t, 0.863, 0.99);
+  const open = ease(t, 0.79, 1);
   const base = -0.058 * open;
-  const thickness = face * 0.005 * ease(t, 0.668, 0.73);
+  const thickness = face * 0.005 * ease(t, narrowEnd, 0.68);
   const bevel = tan((PI / 2 - angle) / 2);
   const width = slope / (1 + slope * bevel);
-  const crease: Point = [side * width, -width * bevel, 0];
-  const precrease =
-    side * PI * 0.985 * (ease(t, 0.669, 0.699) - ease(t, 0.699, 0.729));
   const f: Point = [0, base, 0];
   // Local coordinates along the leg and across its doubled edge.
   function leg(length: number, width = 0, depth = 0): Point {
-    if (precrease)
-      return hinge([side * width, -length, 0], center, crease, precrease);
     return [
       side * (length * sin(alpha) + width * cos(alpha)),
       base - length * cos(alpha) + width * sin(alpha),
@@ -211,7 +180,7 @@ function finish(paper: Paper, t: number, side: number, face: number) {
   const seam = between(knee, tip, 0.42);
   seam[2] += face * 0.007 * flip;
   if (neck) {
-    const fold = ease(t, 0.832, 0.893);
+    const fold = ease(t, 0.8, 0.94);
     const bend = 1.56;
     const reach = 0.305;
     const run = 1 / tan(bend / 2);

@@ -7,13 +7,13 @@ const points = (t: number) =>
 const distance = (a: Point, b: Point) =>
   Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 
-test("pre-creases, square collapse, petal folds and narrowing keep panel edges rigid", () => {
+test("square collapse, petal folds and narrowing keep panel edges rigid", () => {
   // The renderer merges coincident layers between steps. Within each step
   // all three edges of every moving panel should retain their lengths.
   for (const [from, to] of [
-    [0, 299],
-    [300, 584],
-    [585, 667],
+    [0, 279],
+    [280, 479],
+    [480, 579],
   ]) {
     const edges = (tick: number) =>
       crane(tick / 1000).faces.flatMap(({ a, b, c }) => [
@@ -44,17 +44,41 @@ test("a two-unit square forms the traditional square base and long bird base", (
   expect(width).toBeCloseTo(2 * Math.SQRT2);
   expect(height).toBe(0);
   expect(depth).toBeCloseTo(width);
-  const square = bounds(0.3);
+  const square = bounds(0.28);
   expect(square[0]).toBeCloseTo(Math.SQRT2);
   expect(square[1]).toBeCloseTo(square[0]);
-  const bird = bounds(0.585);
+  const bird = bounds(0.48);
   expect(bird[0]).toBeCloseTo(2 * (Math.SQRT2 - 1));
   expect(bird[1]).toBeCloseTo(2);
   expect(bird[2]).toBeCloseTo(0);
-  expect(bounds(0.67)[0]).toBeLessThan(bird[0]);
-  expect(bounds(0.83)[0]).toBeGreaterThan(1.4);
-  expect(bounds(0.88)[2]).toBeLessThan(0.2);
+  expect(bounds(0.58)[0]).toBeLessThan(bird[0]);
+  expect(bounds(0.8)[0]).toBeGreaterThan(1.4);
+  expect(bounds(0.58)[2]).toBeCloseTo(0);
   expect(bounds(1)[2]).toBeGreaterThan(2);
+});
+
+test("the sheet closes immediately and the tips lift once without a turn-over", () => {
+  const extent = (t: number, axis: number) =>
+    Math.max(...points(t).map((p) => Math.abs(p[axis])));
+  // The four corners gather without ever flattening out again.
+  for (let n = 1; n <= 28; n++) {
+    expect(extent(n / 100, 2)).toBeLessThan(extent((n - 1) / 100, 2));
+  }
+  // A pre-fold would lift and lower the legs before the final reverse fold.
+  // Each tip travels one unit from the pivot in the centre plane.
+  for (const side of [-1, 1]) {
+    let previous = -1;
+    for (let n = 59; n <= 79; n++) {
+      const tip = points(n / 100).find(
+        ([x, y, z]) => side * x > 0 && z === 0 && Math.hypot(x, y) > 0.99,
+      );
+      expect(tip).toBeDefined();
+      expect(tip![1]).toBeGreaterThanOrEqual(previous);
+      previous = tip![1];
+    }
+  }
+  for (let n = 0; n <= 100; n++)
+    expect(Math.abs(crane(n / 100).turn)).toBeLessThan(Math.PI / 4);
 });
 
 test("every fold fits the frame through a full turn", () => {

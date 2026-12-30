@@ -338,7 +338,7 @@ test("a manual fold interrupts playback and quiet motion releases a pinned sheet
   await expect(demo.locator(".origami-stage")).toHaveCSS("position", "static");
 });
 
-test("the crane link opens a paper close-up with reversible folding stages", async ({
+test("the crane close-up scrubs directly from a sheet to the bird and back", async ({
   page,
 }) => {
   await page.goto("/?origami=crane#component/origami");
@@ -348,17 +348,12 @@ test("the crane link opens a paper close-up with reversible folding stages", asy
   await expect(demo.getByRole("button", { name: "Show both" })).toBeVisible();
   await expect(crane).toBeInViewport({ ratio: 0.95 });
   const slider = demo.getByRole("slider", { name: "Fold progress" });
-  for (const [step, label] of [
-    [100, "Paper crane"],
-    [95, "Spread the wings"],
-    [85, "Reverse the beak"],
-    [59, "Bird base"],
-    [31, "Square base"],
-    [0, "Square sheet"],
-    [59, "Bird base"],
-  ] as const) {
+  for (const step of [100, 70, 40, 15, 0, 15, 40, 70, 100]) {
     await slider.fill(String(step));
-    await expect(demo.locator("figure:visible figcaption")).toHaveText(label);
+    await expect.poll(() => foldValue(crane)).toBe(step / 100);
+    await expect(demo.locator("figure:visible figcaption")).toHaveText(
+      "Paper crane",
+    );
     await expect.poll(() => drawing(crane)).not.toBeNull();
   }
   await demo.getByRole("switch", { name: "Fold on scroll" }).press("Space");
