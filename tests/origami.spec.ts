@@ -118,6 +118,7 @@ test("crane close-up keeps the pose and exports the selected finish", async ({
 }) => {
   await page.setViewportSize({ width: 320, height: 780 });
   const { demo, rose, crane, progress } = await openOrigami(page);
+  const sketch = demo.getByRole("radio", { name: "Sketch" });
   const paper = demo.getByRole("radio", { name: "Paper" });
   const ink = demo.getByRole("radio", { name: "Ink" });
   const enlarge = demo.getByRole("button", { name: "Enlarge crane" });
@@ -129,9 +130,22 @@ test("crane close-up keeps the pose and exports the selected finish", async ({
     return readFile(await (await download).path());
   };
 
-  await expect(paper).toBeChecked();
-  await expect(crane).toHaveAttribute("data-finish", "paper");
+  await expect(demo.getByRole("group", { name: "Crane finish" })).toBeVisible();
+  await expect(sketch).toBeChecked();
+  await expect(crane).toHaveAttribute("data-finish", "sketch");
+  await expect(crane).toHaveCSS("filter", "none");
+  await expect(demo.locator(".origami-letter > canvas")).toHaveAttribute(
+    "data-finish",
+    "sketch",
+  );
   await expect(rose).toHaveAttribute("data-finish", "ink");
+  const centers = await Promise.all(
+    [sketch, paper, ink, enlarge].map(async (control) => {
+      const { y, height } = (await control.boundingBox())!;
+      return y + height / 2;
+    }),
+  );
+  expect(Math.max(...centers) - Math.min(...centers)).toBeLessThan(2);
   await progress.fill("82");
   await rose.press("ArrowRight");
   await crane.press("ArrowLeft");
@@ -143,18 +157,26 @@ test("crane close-up keeps the pose and exports the selected finish", async ({
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(321);
+  const pencil = await save();
+  await paper.check();
+  await expect(crane).toHaveAttribute("data-finish", "paper");
   const natural = await save();
+  expect(natural.equals(pencil)).toBe(false);
   await ink.check();
   await expect(crane).toHaveAttribute("data-finish", "ink");
   await expect(crane).toHaveAttribute("aria-valuenow", "350");
   await expect(progress).toHaveValue("82");
   const illustrated = await save();
   expect(illustrated.equals(natural)).toBe(false);
+  expect(illustrated.equals(pencil)).toBe(false);
+  await sketch.check();
+  await expect(crane).toHaveAttribute("data-finish", "sketch");
+  expect((await save()).equals(pencil)).toBe(true);
   await demo.getByRole("button", { name: "Show both" }).press("Enter");
   await expect(rose).toBeVisible();
   await expect(rose).toHaveAttribute("aria-valuenow", "10");
   await expect(crane).toHaveAttribute("aria-valuenow", "350");
-  await expect(ink).toBeChecked();
+  await expect(sketch).toBeChecked();
   await expect(progress).toHaveValue("82");
 });
 
@@ -344,7 +366,7 @@ test("the crane close-up scrubs directly from a sheet to the bird and back", asy
   await page.goto("/?origami=crane#component/origami");
   const demo = page.locator(".origami-demo");
   const crane = demo.getByRole("slider", { name: "Turn paper crane" });
-  await expect(crane).toHaveAttribute("data-finish", "paper");
+  await expect(crane).toHaveAttribute("data-finish", "sketch");
   await expect(demo.getByRole("button", { name: "Show both" })).toBeVisible();
   await expect(crane).toBeInViewport({ ratio: 0.95 });
   const slider = demo.getByRole("slider", { name: "Fold progress" });

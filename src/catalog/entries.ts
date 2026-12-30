@@ -1391,7 +1391,7 @@ export function Margin() {
 }`,
     props: [
       ["model", "rose | crane | leaf", "required"],
-      ["finish", "paper | ink", "paper for crane, ink for rose and leaf"],
+      ["finish", "sketch | paper | ink", "sketch for crane, ink for rose and leaf"],
       ["progress", "number · 0 sheet to 1 folded", "1"],
       ["turn", "number · degrees", "0"],
       ["interactive", "boolean · tap, drag or arrow keys", "false"],
@@ -1401,7 +1401,7 @@ export function Margin() {
       ["className", "string", "—"],
     ],
     guidance:
-      "Try a tiny bloom on a note, a leaf beside a date, or a crane above a chapter break. Reserve interactive folds for a larger surface. Enlarge the crane to see both sides of the sheet collapse together. Paper softens the teal and catches light along the creases. Ink adds drawn outlines and pencil shading. The final opening of the body is approximate.",
+      "Try a tiny bloom on a note, a leaf beside a date, or a crane above a chapter break. Reserve interactive folds for a larger surface. Enlarge the crane to see both sides of the sheet collapse together. Sketch adds loose pen lines, teal pencil and a tiny flower print. Paper softens the teal and catches light along the creases. Ink adds drawn outlines and pencil shading. The final opening of the body is approximate.",
     usage:
       "Supply a progress value from a slider, useOrigamiFold() or useOrigamiScroll(). The scroll hook measures a sticky first child inside a taller section and returns the folded pose for reduced motion. Pass { quiet: true } to honor an app setting. Import @domlee/ui/styles.css once.",
     origin: "Original",

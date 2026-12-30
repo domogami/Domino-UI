@@ -4,6 +4,7 @@ import {
   useOrigamiFold,
   Button,
   Origami,
+  type OrigamiProps,
   OrigamiSprig,
   RadioGroup,
   Slider,
@@ -14,7 +15,7 @@ import { useQuietDrawing } from "../lib/sketch-replay";
 import { Icon } from "../Icons";
 import "./origami-demo.css";
 
-type Finish = "paper" | "ink";
+type Finish = NonNullable<OrigamiProps["finish"]>;
 
 function Piece({
   model,
@@ -72,7 +73,7 @@ export function OrigamiDemo() {
     next,
   } = useOrigamiFold({ duration: 2400 });
   const [scroll, setScroll] = useState(false);
-  const [finish, setFinish] = useState<Finish>("paper");
+  const [finish, setFinish] = useState<Finish>("sketch");
   const [enlarged, setEnlarged] = useState(
     () =>
       new URLSearchParams(window.location.search).get("origami") === "crane",
@@ -107,12 +108,15 @@ export function OrigamiDemo() {
               label="Crane finish"
               orientation="horizontal"
               options={[
+                { label: "Sketch", value: "sketch" },
                 { label: "Paper", value: "paper" },
                 { label: "Ink", value: "ink" },
               ]}
               value={finish}
               onValueChange={(value) =>
-                setFinish(value === "ink" ? "ink" : "paper")
+                setFinish(
+                  value === "paper" || value === "ink" ? value : "sketch",
+                )
               }
             />
             <button
@@ -219,7 +223,7 @@ export function OrigamiDemo() {
             strokeDasharray="3 5"
           />
         </svg>
-        <Origami model="crane" finish="ink" size="14%" turn={55} />
+        <Origami model="crane" finish="sketch" size="14%" turn={55} />
       </div>
     </div>
   );

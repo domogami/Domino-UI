@@ -4,14 +4,14 @@ Open `#component/origami` in the component notebook. Each model starts folded. *
 
 ## Paper crane
 
-The [crane close-up](https://ui.dominicklee.net/?origami=crane#component/origami) opens on the finished bird. Scrub back to the square sheet or tap **Unfold**. **Paper** uses muted teal, soft shading and light along the creases. **Ink** uses the same geometry with outlined edges and pencil hatching. Switching finishes keeps the current pose and changes the PNG too.
+The [crane close-up](https://ui.dominicklee.net/?origami=crane#component/origami) opens on the finished bird. Scrub back to the square sheet or tap **Unfold**. **Sketch** pairs loose charcoal lines with teal pencil, an ochre beak and small flowers printed on the wings. **Paper** uses muted teal, soft shading and light along the creases. **Ink** uses the same geometry with outlined edges and pencil hatching. Switching finishes keeps the current pose and changes the PNG too.
 
 ```tsx
-<Origami model="crane" finish="paper" size={360} interactive />
+<Origami model="crane" finish="sketch" size={360} interactive />
 <Origami model="crane" finish="ink" size={72} />
 ```
 
-The crane defaults to paper. The rose and leaf default to ink. Both finishes work with `drawOrigami`.
+The crane defaults to sketch. The rose and leaf default to ink. All three finishes work with `drawOrigami`.
 
 The sheet collapses immediately along its existing creases. Both sides fold together, the neck and tail rise once, and the wings open as the beak turns down. Playback takes 2.4 seconds in the notebook. Dragging the slider or scrolling retraces that same motion. For the full sequence by hand, see the [traditional crane diagram](https://911memorial.org/sites/default/files/inline-files/origami-crane_0.pdf).
 

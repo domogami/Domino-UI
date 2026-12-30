@@ -6,7 +6,7 @@ import {
   type RefObject,
 } from "react";
 import { useQuietDrawing } from "./sketch-replay";
-import { clamp } from "./origami/paper";
+import { clamp, type Finish } from "./origami/paper";
 import { crane } from "./origami/crane";
 import { rose } from "./origami/rose";
 import { leaf } from "./origami/leaf";
@@ -17,8 +17,8 @@ const models = { crane, rose, leaf };
 export type OrigamiModel = keyof typeof models;
 export interface OrigamiProps {
   model: OrigamiModel;
-  /** Uninked paper or pencil outlines. Defaults to paper for the crane. */
-  finish?: "paper" | "ink";
+  /** Sketch is the default for the crane. The rose and leaf use ink. */
+  finish?: Finish;
   /** 0 is a flat sheet, 1 the finished fold. */
   progress?: number;
   /** Viewing angle in degrees. With onTurn, controls the angle. */
@@ -40,7 +40,7 @@ export function drawOrigami(
   ctx: CanvasRenderingContext2D,
   {
     model,
-    finish = model === "crane" ? "paper" : "ink",
+    finish = model === "crane" ? "sketch" : "ink",
     progress = 1,
     turn = 0,
   }: Pick<OrigamiProps, "model" | "progress" | "turn" | "finish">,
@@ -51,7 +51,7 @@ export function drawOrigami(
 
 export function Origami({
   model,
-  finish = model === "crane" ? "paper" : "ink",
+  finish = model === "crane" ? "sketch" : "ink",
   progress = 1,
   turn,
   onTurn,

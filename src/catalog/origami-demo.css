@@ -95,6 +95,9 @@
   filter: drop-shadow(1px 3px 2px rgb(37 43 46 / 15%))
     drop-shadow(2px 12px 9px rgb(37 43 46 / 13%));
 }
+.origami-demo .dm-origami[data-finish="sketch"] {
+  filter: none;
+}
 .origami-pair figcaption {
   margin-top: -6%;
   display: flex;
@@ -244,9 +247,20 @@
     padding-block: 12px;
   }
 }
-@container (max-width: 314px) {
+@container (max-width: 432px) {
   .origami-view button span {
     display: none;
+  }
+}
+@container (max-width: 350px) {
+  .origami-view legend {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }
 @media (max-height: 640px) {

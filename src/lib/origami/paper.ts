@@ -1,14 +1,17 @@
 // World coordinates are Y-up, with +Z toward the viewer. Each pose is a
 // function of progress, so reversing a scroll retraces exactly the same folds.
 export type Point = [number, number, number];
+export type Finish = "paper" | "ink" | "sketch";
 export type Stock = "blush" | "teal" | "sage";
-export type Face = { a: Point; b: Point; c: Point; tone: number };
+type Wash = number | "ochre" | "floral";
+export type Face = { a: Point; b: Point; c: Point; tone: number; wash?: Wash };
 export type Stroke = {
   a: Point;
   b: Point;
   weight: number;
   opacity: number;
   pencil?: boolean;
+  sketchInk?: Point;
 };
 
 export const clamp = (x: number) => Math.max(0, Math.min(1, x));
@@ -24,6 +27,7 @@ export function between(a: Point, b: Point, t: number): Point {
 export class Paper {
   faces: Face[] = [];
   strokes: Stroke[] = [];
+  washStrength = 1;
 
   constructor(
     readonly stock: Stock,
@@ -34,8 +38,9 @@ export class Paper {
     readonly zoom = 1,
   ) {}
 
-  face(a: Point, b: Point, c: Point, tone = 0) {
-    this.faces.push({ a, b, c, tone });
+  // A wash sets the amount of colored pencil on a panel in Sketch.
+  face(a: Point, b: Point, c: Point, tone = 0, wash?: Wash) {
+    this.faces.push({ a, b, c, tone, wash });
   }
 
   line(a: Point, b: Point, weight = 1, opacity = 0.85) {

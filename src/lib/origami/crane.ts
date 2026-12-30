@@ -132,6 +132,7 @@ export function crane(t: number) {
     -h + (SQRT2 / 2) * closed - ((1 - h) / 2) * petaled - 0.17 * spread,
     1 + 0.32 * spread,
   );
+  paper.washStrength = ease(t, narrowEnd, 0.82);
   if (t < squareEnd) square(paper, closed);
   else
     for (const side of sides)
@@ -197,22 +198,39 @@ function finish(
       -half * run * sin(a) + across * cos(a),
       half * (sin(PI * fold) + sin(PI * flip)) + 0.012 * flip,
     );
-    paper.face(crown, chin, bill, -0.125);
-    paper.face(collar, crown, chin, 0.05);
-    paper.face(collar, seam, chin, 0.042);
+    paper.face(crown, chin, bill, -0.125, "ochre");
+    paper.face(collar, crown, chin, 0.05, 0.12);
+    paper.face(collar, seam, chin, 0.042, 0.19);
     paper.line(crown, bill);
     paper.line(chin, bill);
     paper.line(crown, chin);
     paper.line(crown, collar);
     paper.line(chin, seam);
     paper.hatch(chin, crown, bill, 9, 0.63 * fold);
+    // A few quick pen flicks as the beak emerges.
+    if (face === 1) {
+      const [x, y, z] = crown;
+      for (const [dx, dy] of [
+        [-0.135, 0.05],
+        [-0.09, 0.14],
+        [0.022, 0.119],
+      ]) {
+        paper.strokes.push({
+          a: [x + dx * 0.54, y + dy * 0.54, z],
+          b: [x + dx, y + dy, z],
+          weight: 1.05,
+          opacity: fold,
+          sketchInk: [14, 124, 121],
+        });
+      }
+    }
   } else {
-    paper.face(collar, seam, tip, 0.03);
+    paper.face(collar, seam, tip, 0.03, 0.24);
     paper.line(collar, tip);
     paper.line(seam, tip);
   }
-  paper.face(f, knee, seam, -0.03);
-  paper.face(f, collar, seam, 0.016);
+  paper.face(f, knee, seam, -0.03, 0.78);
+  paper.face(f, collar, seam, 0.016, 0.22);
   paper.line(f, collar);
   paper.line(knee, seam);
   paper.line(knee, f);
@@ -239,8 +257,8 @@ function finish(
   ];
   const keel: Point = [0, -0.178 * open, face * 0.112 * open + thickness];
   paper.face(peak, f, g, -0.15);
-  paper.face(peak, root, g, 0.02);
-  paper.face(g, root, joint, -0.09);
+  paper.face(peak, root, g, 0.02, side < 0 ? 0.05 : 0.78);
+  paper.face(g, root, joint, -0.09, 0.82);
   paper.face(f, knee, g, -0.2);
   paper.face(knee, g, foot, -0.12);
   paper.face(f, foot, keel, -0.04);
@@ -266,9 +284,9 @@ function finish(
   const wing = feather(0, 1);
   const b = feather(side * slope * (1 + elbow), elbow, 0.012 * spread);
   const spine = feather(0, elbow, 0.079 * spread);
-  paper.face(root, joint, b, -0.038);
-  paper.face(root, b, spine, 0.015);
-  paper.face(spine, b, wing, 0.035);
+  paper.face(root, joint, b, -0.038, side < 0 ? 0.18 : 0.74);
+  paper.face(root, b, spine, 0.015, side < 0 ? 0.11 : 0.65);
+  paper.face(spine, b, wing, 0.035, side < 0 ? 0.06 : "floral");
   paper.line(joint, b);
   paper.line(wing, b);
   paper.line(root, spine, 0.75, 0.6);

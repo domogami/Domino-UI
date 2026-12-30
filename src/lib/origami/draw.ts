@@ -1,4 +1,12 @@
-import { clamp, mix, type Paper, type Point, type Stock } from "./paper";
+import { sketchWash, sketchLines } from "./sketch";
+import {
+  clamp,
+  mix,
+  type Paper,
+  type Finish,
+  type Point,
+  type Stock,
+} from "./paper";
 
 // Shadow, midtone and lit fibers. Keep a little of the ink in every shadow.
 const inks: Record<Stock, [Point, Point, Point]> = {
@@ -48,7 +56,7 @@ export function draw(
   ctx: CanvasRenderingContext2D,
   paper: Paper,
   degrees: number,
-  finish: "paper" | "ink" = "ink",
+  finish: Finish = "ink",
 ) {
   const size = ctx.canvas.width;
   if (!size) return;
@@ -85,6 +93,7 @@ export function draw(
   const { image, depth } = buffers(ctx, size);
   const pixels = image.data;
   depth.fill(-Infinity);
+  const sketch = finish === "sketch";
   const natural = finish === "paper";
   const [dark, mid, light] =
     natural && paper.stock === "teal" ? washi : inks[paper.stock];
@@ -120,6 +129,7 @@ export function draw(
     const ambient = bounce(face.a);
     const du = bounce(face.b) - ambient,
       dv = bounce(face.c) - ambient;
+    const wash = sketch ? sketchWash(paper, face, value, mid) : null;
     const xMin = Math.max(0, Math.ceil(Math.min(x, x1, x2)));
     const xMax = Math.min(size - 1, Math.floor(Math.max(x, x1, x2)));
     const yMin = Math.max(0, Math.ceil(Math.min(y, y1, y2)));
@@ -135,6 +145,10 @@ export function draw(
         // Compare at buffer precision so coincident layers have a stable order.
         if (Math.fround(d) < depth[i]) continue;
         depth[i] = d;
+        if (wash) {
+          wash(pixels, i, u, v);
+          continue;
+        }
         const light = 1 + ambient + u * du + v * dv;
         pixels[4 * i] = red * light;
         pixels[4 * i + 1] = green * light;
@@ -142,6 +156,12 @@ export function draw(
         pixels[4 * i + 3] = 255;
       }
     }
+  }
+
+  if (sketch) {
+    sketchLines(pixels, depth, size, paper.strokes, project);
+    ctx.putImageData(image, 0, 0);
+    return;
   }
 
   // Soft contact shade underneath overlapping paper, and a fixed tooth.
@@ -171,7 +191,8 @@ export function draw(
   // stroke as well, so hidden folds never show through the front of a petal.
   const pen = Math.max(1.1, size / 310);
   for (const stroke of paper.strokes) {
-    if ((natural && stroke.pencil) || stroke.opacity <= 0) continue;
+    if (stroke.sketchInk || (natural && stroke.pencil) || stroke.opacity <= 0)
+      continue;
     const [x, y, z] = project(stroke.a);
     const [x1, y1, z1] = project(stroke.b);
     const dx = x1 - x,
