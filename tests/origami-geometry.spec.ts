@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { crane } from "../src/lib/origami/crane";
-import type { Point } from "../src/lib/origami/paper";
+import type { Paper, Point } from "../src/lib/origami/paper";
+import { rose } from "../src/lib/origami/rose";
 
 const points = (t: number) =>
   crane(t).faces.flatMap(({ a, b, c }) => [a, b, c]);
@@ -81,16 +82,35 @@ test("the sheet closes immediately and the tips lift once without a turn-over", 
     expect(Math.abs(crane(n / 100).turn)).toBeLessThan(Math.PI / 4);
 });
 
+test("the loader switches drawings on the same four sheet corners", () => {
+  function corners({ faces, turn, tilt, lift, scale }: Paper) {
+    const projected = faces
+      .flatMap(({ a, b, c }) => [a, b, c])
+      .filter(([x, , z]) => Math.hypot(x, z) > 1.41)
+      .map(([x, y, z]) => {
+        const u = x * Math.cos(turn) + z * Math.sin(turn);
+        const depth = z * Math.cos(turn) - x * Math.sin(turn);
+        const v = (y + lift) * Math.cos(tilt) - depth * Math.sin(tilt);
+        return [u, v].map((n) => (n * scale).toFixed(5)).join(",");
+      });
+    return new Set(projected);
+  }
+  const sheet = corners(crane(0));
+  expect(sheet.size).toBe(4);
+  expect(corners(rose(0, true))).toEqual(sheet);
+});
+
 test("every fold fits the frame through a full turn", () => {
   let extent = 0;
   for (let tick = 0; tick <= 1000; tick++) {
     const t = tick / 1000;
-    const { scale, tilt, lift } = crane(t);
-    for (const [x, y, z] of points(t)) {
-      const radius = Math.hypot(x, z) * scale;
-      const height =
-        Math.abs(y + lift) * scale * Math.cos(tilt) + radius * Math.sin(tilt);
-      extent = Math.max(extent, radius, height);
+    for (const { scale, tilt, lift, faces } of [crane(t), rose(t, true)]) {
+      for (const [x, y, z] of faces.flatMap(({ a, b, c }) => [a, b, c])) {
+        const radius = Math.hypot(x, z) * scale;
+        const height =
+          Math.abs(y + lift) * scale * Math.cos(tilt) + radius * Math.sin(tilt);
+        extent = Math.max(extent, radius, height);
+      }
     }
   }
   expect(extent).toBeLessThan(0.49);

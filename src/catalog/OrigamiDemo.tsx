@@ -16,6 +16,12 @@ import { Icon } from "../Icons";
 import "./origami-demo.css";
 
 type Finish = NonNullable<OrigamiProps["finish"]>;
+const views = [
+  { id: "both", label: "Both", action: "Show both" },
+  { id: "rose", label: "Rose", action: "Enlarge rose" },
+  { id: "crane", label: "Crane", action: "Enlarge crane" },
+] as const;
+type View = (typeof views)[number]["id"];
 
 function Piece({
   model,
@@ -74,14 +80,14 @@ export function OrigamiDemo() {
   } = useOrigamiFold({ duration: 2400 });
   const [scroll, setScroll] = useState(false);
   const [finish, setFinish] = useState<Finish>("sketch");
-  const [enlarged, setEnlarged] = useState(
-    () =>
-      new URLSearchParams(window.location.search).get("origami") === "crane",
-  );
+  const [view, setView] = useState<View>(() => {
+    const subject = new URLSearchParams(window.location.search).get("origami");
+    return subject === "rose" || subject === "crane" ? subject : "both";
+  });
+  const enlarged = view !== "both";
   const scrolling = scroll && !quiet;
   const scrub = useOrigamiScroll(track, { enabled: scrolling });
   const progress = scrolling ? scrub : manual;
-  const viewLabel = enlarged ? "Show both" : "Enlarge crane";
 
   useEffect(() => {
     if (!enlarged || scrolling) return;
@@ -104,8 +110,23 @@ export function OrigamiDemo() {
       <div className="origami-track" ref={track} data-scroll={scrolling}>
         <div className="origami-stage">
           <div className="origami-view">
+            <div className="origami-subjects" role="group" aria-label="View">
+              {views.map(({ id, label, action }) => (
+                <button
+                  key={id}
+                  type="button"
+                  aria-label={action}
+                  title={action}
+                  aria-pressed={view === id}
+                  data-native-tap="none"
+                  onClick={() => setView(id)}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
             <RadioGroup
-              label="Crane finish"
+              label="Finish"
               orientation="horizontal"
               options={[
                 { label: "Sketch", value: "sketch" },
@@ -119,43 +140,20 @@ export function OrigamiDemo() {
                 )
               }
             />
-            <button
-              type="button"
-              aria-label={viewLabel}
-              title={viewLabel}
-              data-native-tap="none"
-              onClick={() => setEnlarged(!enlarged)}
-            >
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 20 20"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path
-                  d={
-                    enlarged
-                      ? "M3 8h5V3M12 3v5h5M3 12h5v5M12 17v-5h5"
-                      : "M3 8V3h5M12 3h5v5M3 12v5h5M12 17h5v-5"
-                  }
-                />
-              </svg>
-              <span>{viewLabel}</span>
-            </button>
           </div>
           <div className="origami-pair" data-enlarged={enlarged}>
             <Piece
               model="rose"
-              finish="ink"
+              finish={finish}
               progress={progress}
-              hidden={enlarged}
+              hidden={view === "crane"}
             />
-            <Piece model="crane" finish={finish} progress={progress} />
+            <Piece
+              model="crane"
+              finish={finish}
+              progress={progress}
+              hidden={view === "rose"}
+            />
             <span className="origami-turn" aria-hidden="true">
               Drag to turn
               <svg
@@ -207,6 +205,12 @@ export function OrigamiDemo() {
           </p>
         </div>
       </div>
+      <a
+        className="text-link origami-loader-link"
+        href="?origami=loading#component/origami"
+      >
+        Preview the full-screen loader <Icon name="arrow" size={16} />
+      </a>
       <div className="origami-letter">
         <OrigamiSprig size="24%" />
         <span>I folded you a garden.</span>

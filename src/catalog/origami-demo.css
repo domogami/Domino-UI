@@ -30,7 +30,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: space-between;
   gap: 4px 20px;
   width: min(100%, 680px);
   margin-inline: auto;
@@ -52,20 +52,31 @@
 .origami-view .dm-radio {
   margin: 0;
 }
-.origami-view button {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-  min-width: 44px;
+.origami-subjects {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--dm-border);
+  border-radius: 5px;
+  background: var(--dm-surface);
+}
+.origami-subjects button {
   min-height: 44px;
+  padding-inline: 12px;
   font-size: 12px;
   font-weight: 500;
-  color: var(--dm-accent);
+  color: var(--dm-muted);
+  border-radius: 4px;
 }
-.origami-view button:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+.origami-subjects button:hover {
+  color: var(--dm-ink);
+}
+.origami-subjects button[aria-pressed="true"] {
+  color: var(--dm-ink);
+  background: var(--dm-sage);
+  box-shadow: var(--dm-shadow);
+}
+.origami-subjects button:focus-visible {
+  outline-offset: -3px;
 }
 .origami-pair {
   position: relative;
@@ -151,6 +162,14 @@
   font-size: 12px;
   color: var(--dm-muted);
   margin: 10px 0;
+}
+.origami-loader-link {
+  display: flex;
+  justify-content: center;
+  margin-inline: auto;
+  width: fit-content;
+  min-height: 44px;
+  font-size: 12px;
 }
 .origami-letter {
   position: relative;
@@ -247,20 +266,19 @@
     padding-block: 12px;
   }
 }
-@container (max-width: 432px) {
-  .origami-view button span {
-    display: none;
+@container (max-width: 465px) {
+  .origami-view {
+    flex-direction: column;
+    gap: 0;
   }
-}
-@container (max-width: 350px) {
-  .origami-view legend {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: 0;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
+  .origami-subjects {
+    width: min(100%, 260px);
+  }
+  .origami-pair {
+    padding-top: 0;
+  }
+  .origami-track[data-scroll="true"] .origami-pair[data-enlarged="true"] {
+    max-width: max(200px, 100svh - 430px);
   }
 }
 @media (max-height: 640px) {

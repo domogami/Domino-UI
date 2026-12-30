@@ -1,0 +1,103 @@
+.dm-origami-loader {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  color: var(--dm-ink);
+}
+.dm-origami-loader[data-page="true"] {
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: clip;
+  padding: 24px;
+  background-color: var(--dm-surface);
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--dm-grid-color) 78%, transparent) 0.95px,
+    transparent 1.15px
+  );
+  background-size: 30px 30px;
+  background-position: center;
+}
+.dm-origami-loader__drawing {
+  position: relative;
+  width: 200px;
+  max-width: 100%;
+  isolation: isolate;
+}
+.dm-origami-loader[data-page="true"] .dm-origami-loader__drawing {
+  width: min(63vw, 47svh, 310px);
+}
+.dm-origami-loader__margins {
+  pointer-events: none;
+  position: absolute;
+  width: min(96vw, 167%);
+  top: -3.5%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: -1;
+}
+.dm-origami-loader[data-page="true"] .dm-origami-loader__label {
+  font-size: clamp(28px, 4.2vw, 36px);
+}
+@media (max-height: 490px) {
+  .dm-origami-loader[data-page="true"] .dm-origami-loader__drawing {
+    width: min(44svh, 48vw);
+  }
+  .dm-origami-loader[data-page="true"] .dm-origami-loader__label {
+    font-size: 22px;
+    margin-top: 0;
+  }
+}
+.dm-origami-loader__sheet {
+  position: absolute;
+  inset: 0;
+}
+.dm-origami-loader__label {
+  position: relative;
+  margin: 0.42em 0 0.5em;
+  font: 600 28px/1.2 var(--dm-font-hand);
+  text-align: center;
+  transform: rotate(-3deg);
+}
+.dm-origami-loader__label svg {
+  position: absolute;
+  width: 112%;
+  height: 0.36em;
+  top: 100%;
+  left: -6%;
+  color: var(--dm-accent);
+}
+.dm-origami-loader__label span {
+  color: var(--dm-accent);
+}
+.dm-origami-loader__dots i {
+  display: inline-block;
+  font-style: normal;
+  margin-left: 0.04em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dm-origami-loader[data-still="false"] .dm-origami-loader__dots i {
+    animation: dm-fold-dot 1.35s ease-in-out infinite;
+  }
+  .dm-origami-loader[data-still="false"]
+    .dm-origami-loader__dots
+    i:nth-child(2) {
+    animation-delay: 0.14s;
+  }
+  .dm-origami-loader[data-still="false"]
+    .dm-origami-loader__dots
+    i:nth-child(3) {
+    animation-delay: 0.28s;
+  }
+}
+@keyframes dm-fold-dot {
+  0%,
+  36%,
+  100% {
+    transform: translateY(0);
+  }
+  16% {
+    transform: translateY(-0.14em);
+  }
+}

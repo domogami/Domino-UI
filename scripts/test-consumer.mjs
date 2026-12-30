@@ -145,7 +145,7 @@ import { BookmarkDrawing, Button, Card, Chevron, Dialog, HairlineSketch, Noteboo
 import "@domlee/ui/styles.css";
 import "@domlee/ui/fonts.css";
 import { isNativeTapTargetEligible } from "@domlee/ui/native-tap-policy";
-import { Origami, OrigamiSprig, useOrigamiFold, useOrigamiScroll, drawOrigami } from "@domlee/ui";
+import { Origami, OrigamiLoader, OrigamiSprig, useOrigamiFold, useOrigamiScroll, drawOrigami } from "@domlee/ui";
 void isNativeTapTargetEligible;
 function App() {
   const fold = useOrigamiFold({ duration: 3200 });
@@ -167,6 +167,7 @@ function App() {
   const drawing: DrawingProps = { animate: true, quiet: false, speed: 1, replayKey: 0 };
   const pageTransition = useMemo(() => createPageTransition(), []);
   return <ThemeProvider><TouchFeedbackProvider><ThemeToggle /><Card title={heading} className="dm-page-transition"><Button ref={returnFocusRef} trailingIcon={<Chevron />} onClick={() => setOpen(true)}>Keep going</Button><Button variant="secondary" onClick={() => { void pageTransition.run(() => flushSync(() => setHeading("A new notebook page"))); }}>Turn page</Button><TaskCheckbox label="Finish the first draft" /><NotebookSketch variant="flight" replayOnClick /><HairlineSketch variant="branches" /><Skeleton width="70%" /><Waveform playing samples={[0, .8, .2, .6, 0]} decorative={false} label="Package amplitude envelope" />
+    <OrigamiLoader model="rose" fullPage progress={0.46} />
     <Origami model="rose" interactive progress={fold.progress} onTurn={degrees => void degrees} />
     <Origami model="leaf" progress={scroll} size={32} /><OrigamiSprig size={72} />
     <PolaroidStack photos={photos} label="Package photo stack" quiet aspectRatio={16 / 9} onIndexChange={(index, photo) => void [index, photo.id]} />
@@ -243,6 +244,7 @@ createRoot(document.getElementById("root")!).render(<App />);
     ".dm-triple-banner__band",
     ".dm-bookmark-drawing",
     ".dm-origami",
+    ".dm-origami-loader",
     ".dm-origami-sprig",
     ".dm-journal-art-line",
     ".dm-dialog--fold",
@@ -307,7 +309,7 @@ createRoot(document.getElementById("root")!).render(<App />);
     `import assert from "node:assert/strict";
 import { createElement as h } from "react";
 import { renderToString } from "react-dom/server";
-import { Origami, OrigamiSprig } from "@domlee/ui";
+import { Origami, OrigamiLoader, OrigamiSprig } from "@domlee/ui";
 import { BookmarkDrawing, Button, Card, Chevron, Dialog, HairlineSketch, NotebookSketch, NotificationCard, NavTrail, Paper, PolaroidStack, Popover, Skeleton, RadioGroup, Checkbox, RibbonBanner, TaskCheckbox, ThemeProvider, Timeline, TripleBanner, createPageTransition } from "@domlee/ui";
 assert.equal(typeof document, "undefined");
 const pageTransition = createPageTransition();
@@ -333,6 +335,14 @@ const html = renderToString(h(ThemeProvider, {}, h(Card, {title: "A shared noteb
 )));
 assert(html.includes('aria-label="Turn paper crane"'));
 assert(html.includes("dm-origami-sprig"));
+const loading = renderToString(h(OrigamiLoader, {model:"rose", fullPage:true, progress:0.46}));
+assert(loading.includes('role="progressbar"'));
+assert(loading.includes('aria-valuenow="46"'));
+assert(loading.includes('data-model="rose"'));
+assert(loading.includes("dm-origami-loader__margins"));
+const pending = renderToString(h(OrigamiLoader));
+assert(pending.includes('role="status"'));
+assert(!pending.includes("aria-valuenow"));
 assert(html.includes("A shared notebook"));
 assert(html.includes("dm-notebook-sketch"));
 assert(html.includes("dm-skeleton"));

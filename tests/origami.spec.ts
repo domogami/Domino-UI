@@ -112,73 +112,85 @@ test("turning either model by keyboard and dragging does not move its neighbor",
   }
 });
 
-test("crane close-up keeps the pose and exports the selected finish", async ({
-  page,
-  hasTouch,
-}) => {
-  await page.setViewportSize({ width: 320, height: 780 });
-  const { demo, rose, crane, progress } = await openOrigami(page);
-  const sketch = demo.getByRole("radio", { name: "Sketch" });
-  const paper = demo.getByRole("radio", { name: "Paper" });
-  const ink = demo.getByRole("radio", { name: "Ink" });
-  const enlarge = demo.getByRole("button", { name: "Enlarge crane" });
-  const save = async () => {
-    const download = page.waitForEvent("download");
-    await demo
-      .getByRole("button", { name: "Save paper crane as PNG" })
-      .press("Enter");
-    return readFile(await (await download).path());
-  };
+for (const model of ["rose", "crane"] as const) {
+  test(`${model} close-up keeps the pose and exports the selected finish`, async ({
+    page,
+    hasTouch,
+  }) => {
+    await page.setViewportSize({ width: 320, height: 780 });
+    const { demo, rose, crane, progress } = await openOrigami(page);
+    const sketch = demo.getByRole("radio", { name: "Sketch" });
+    const paper = demo.getByRole("radio", { name: "Paper" });
+    const ink = demo.getByRole("radio", { name: "Ink" });
+    const enlarge = demo.getByRole("button", { name: `Enlarge ${model}` });
+    const both = demo.getByRole("button", { name: "Show both" });
+    const [piece, neighbor] = model === "rose" ? [rose, crane] : [crane, rose];
+    const save = async () => {
+      const download = page.waitForEvent("download");
+      await demo
+        .getByRole("button", { name: `Save paper ${model} as PNG` })
+        .press("Enter");
+      return readFile(await (await download).path());
+    };
 
-  await expect(demo.getByRole("group", { name: "Crane finish" })).toBeVisible();
-  await expect(sketch).toBeChecked();
-  await expect(crane).toHaveAttribute("data-finish", "sketch");
-  await expect(crane).toHaveCSS("filter", "none");
-  await expect(demo.locator(".origami-letter > canvas")).toHaveAttribute(
-    "data-finish",
-    "sketch",
-  );
-  await expect(rose).toHaveAttribute("data-finish", "ink");
-  const centers = await Promise.all(
-    [sketch, paper, ink, enlarge].map(async (control) => {
-      const { y, height } = (await control.boundingBox())!;
-      return y + height / 2;
-    }),
-  );
-  expect(Math.max(...centers) - Math.min(...centers)).toBeLessThan(2);
-  await progress.fill("82");
-  await rose.press("ArrowRight");
-  await crane.press("ArrowLeft");
-  const width = (await crane.boundingBox())!.width;
-  if (hasTouch) await enlarge.tap();
-  else await enlarge.click();
-  await expect(rose).toBeHidden();
-  expect((await crane.boundingBox())!.width).toBeGreaterThan(width * 1.8);
-  expect(
-    await page.evaluate(() => document.documentElement.scrollWidth),
-  ).toBeLessThanOrEqual(321);
-  const pencil = await save();
-  await paper.check();
-  await expect(crane).toHaveAttribute("data-finish", "paper");
-  const natural = await save();
-  expect(natural.equals(pencil)).toBe(false);
-  await ink.check();
-  await expect(crane).toHaveAttribute("data-finish", "ink");
-  await expect(crane).toHaveAttribute("aria-valuenow", "350");
-  await expect(progress).toHaveValue("82");
-  const illustrated = await save();
-  expect(illustrated.equals(natural)).toBe(false);
-  expect(illustrated.equals(pencil)).toBe(false);
-  await sketch.check();
-  await expect(crane).toHaveAttribute("data-finish", "sketch");
-  expect((await save()).equals(pencil)).toBe(true);
-  await demo.getByRole("button", { name: "Show both" }).press("Enter");
-  await expect(rose).toBeVisible();
-  await expect(rose).toHaveAttribute("aria-valuenow", "10");
-  await expect(crane).toHaveAttribute("aria-valuenow", "350");
-  await expect(sketch).toBeChecked();
-  await expect(progress).toHaveValue("82");
-});
+    await expect(demo.getByRole("group", { name: "Finish" })).toBeVisible();
+    await expect(both).toHaveAttribute("aria-pressed", "true");
+    await expect(sketch).toBeChecked();
+    await expect(piece).toHaveAttribute("data-finish", "sketch");
+    await expect(piece).toHaveCSS("filter", "none");
+    await expect(demo.locator(".origami-letter > canvas")).toHaveAttribute(
+      "data-finish",
+      "sketch",
+    );
+    await expect(neighbor).toHaveAttribute("data-finish", "sketch");
+    await expect(
+      demo.getByRole("link", { name: "Preview the full-screen loader" }),
+    ).toHaveAttribute("href", "?origami=loading#component/origami");
+    const centers = await Promise.all(
+      [sketch, paper, ink].map(async (control) => {
+        const { y, height } = (await control.boundingBox())!;
+        return y + height / 2;
+      }),
+    );
+    expect(Math.max(...centers) - Math.min(...centers)).toBeLessThan(2);
+    await progress.fill("82");
+    await rose.press("ArrowRight");
+    await crane.press("ArrowLeft");
+    const width = (await piece.boundingBox())!.width;
+    if (hasTouch) await enlarge.tap();
+    else await enlarge.click();
+    await expect(enlarge).toHaveAttribute("aria-pressed", "true");
+    await expect(neighbor).toBeHidden();
+    expect((await piece.boundingBox())!.width).toBeGreaterThan(width * 1.8);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(321);
+    const pencil = await save();
+    await paper.check();
+    await expect(piece).toHaveAttribute("data-finish", "paper");
+    const natural = await save();
+    expect(natural.equals(pencil)).toBe(false);
+    await ink.check();
+    await expect(piece).toHaveAttribute("data-finish", "ink");
+    await expect(piece).toHaveAttribute(
+      "aria-valuenow",
+      model === "crane" ? "350" : "10",
+    );
+    await expect(progress).toHaveValue("82");
+    const illustrated = await save();
+    expect(illustrated.equals(natural)).toBe(false);
+    expect(illustrated.equals(pencil)).toBe(false);
+    await sketch.check();
+    await expect(piece).toHaveAttribute("data-finish", "sketch");
+    expect((await save()).equals(pencil)).toBe(true);
+    await both.press("Enter");
+    await expect(neighbor).toBeVisible();
+    await expect(rose).toHaveAttribute("aria-valuenow", "10");
+    await expect(crane).toHaveAttribute("aria-valuenow", "350");
+    await expect(sketch).toBeChecked();
+    await expect(progress).toHaveValue("82");
+  });
+}
 
 test("playback passes through intermediate folds and stops at both ends", async ({
   page,
@@ -360,35 +372,131 @@ test("a manual fold interrupts playback and quiet motion releases a pinned sheet
   await expect(demo.locator(".origami-stage")).toHaveCSS("position", "static");
 });
 
-test("the crane close-up scrubs directly from a sheet to the bird and back", async ({
-  page,
-}) => {
-  await page.goto("/?origami=crane#component/origami");
-  const demo = page.locator(".origami-demo");
-  const crane = demo.getByRole("slider", { name: "Turn paper crane" });
-  await expect(crane).toHaveAttribute("data-finish", "sketch");
-  await expect(demo.getByRole("button", { name: "Show both" })).toBeVisible();
-  await expect(crane).toBeInViewport({ ratio: 0.95 });
-  const slider = demo.getByRole("slider", { name: "Fold progress" });
-  for (const step of [100, 70, 40, 15, 0, 15, 40, 70, 100]) {
-    await slider.fill(String(step));
-    await expect.poll(() => foldValue(crane)).toBe(step / 100);
-    await expect(demo.locator("figure:visible figcaption")).toHaveText(
-      "Paper crane",
-    );
-    await expect.poll(() => drawing(crane)).not.toBeNull();
-  }
-  await demo.getByRole("switch", { name: "Fold on scroll" }).press("Space");
-  await expect(slider).toHaveValue("0");
-  await demo.locator(".origami-track").evaluate((track) => {
-    const stage = track.firstElementChild!;
-    window.scrollBy({
-      top:
-        track.getBoundingClientRect().height -
-        stage.getBoundingClientRect().height,
-      behavior: "instant",
+for (const model of ["rose", "crane"]) {
+  test(`the linked ${model} close-up scrubs from a sheet to the finished piece and back`, async ({
+    page,
+  }) => {
+    await page.goto(`/?origami=${model}#component/origami`);
+    const demo = page.locator(".origami-demo");
+    const piece = demo.getByRole("slider", { name: `Turn paper ${model}` });
+    await expect(piece).toHaveAttribute("data-finish", "sketch");
+    await expect(
+      demo.getByRole("button", { name: `Enlarge ${model}` }),
+    ).toHaveAttribute("aria-pressed", "true");
+    await expect(demo.getByRole("button", { name: "Show both" })).toBeVisible();
+    await expect(piece).toBeInViewport({ ratio: 0.95 });
+    const slider = demo.getByRole("slider", { name: "Fold progress" });
+    for (const step of [100, 70, 40, 15, 0, 15, 40, 70, 100]) {
+      await slider.fill(String(step));
+      await expect.poll(() => foldValue(piece)).toBe(step / 100);
+      await expect(demo.locator("figure:visible figcaption")).toHaveText(
+        `Paper ${model}`,
+      );
+      await expect.poll(() => drawing(piece)).not.toBeNull();
+    }
+    await demo.getByRole("switch", { name: "Fold on scroll" }).press("Space");
+    await expect(slider).toHaveValue("0");
+    await demo.locator(".origami-track").evaluate((track) => {
+      const stage = track.firstElementChild!;
+      window.scrollBy({
+        top:
+          track.getBoundingClientRect().height -
+          stage.getBoundingClientRect().height,
+        behavior: "instant",
+      });
     });
+    await expect(slider).toHaveValue("100");
+    await expect(piece).toBeInViewport({ ratio: 0.95 });
   });
-  await expect(slider).toHaveValue("100");
-  await expect(crane).toBeInViewport({ ratio: 0.95 });
+}
+
+const loadingPath = "/?origami=loading#component/origami";
+
+// On iOS the site's native touch feedback layer receives the tap and
+// forwards it to the button underneath. Exercise that path on touch screens.
+async function activate(control: Locator, touch: boolean) {
+  if (!touch) return control.click();
+  await expect(control).toBeVisible();
+  await control.scrollIntoViewIfNeeded();
+  const { x, y, width, height } = (await control.boundingBox())!;
+  await control.page().touchscreen.tap(x + width / 2, y + height / 2);
+}
+
+test("the page loader folds through both models and pauses on the current pose", async ({
+  page,
+  hasTouch,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto(loadingPath);
+  const loader = page.getByRole("status", { name: "Loading" });
+  const art = loader.locator("canvas").first();
+  await expect(art).toHaveAttribute("data-model", "crane");
+  await expect(art).toHaveAttribute("data-progress", "1");
+  await expect(art).toHaveAttribute("data-model", "rose", { timeout: 10000 });
+  await expect.poll(() => foldValue(art)).toBeGreaterThan(0);
+  await activate(
+    page.getByRole("button", { name: "Pause", exact: true }),
+    hasTouch,
+  );
+  const play = page.getByRole("button", { name: "Play", exact: true });
+  await expect(play).toBeVisible();
+  const pose = await foldValue(art);
+  await expect.poll(() => drawing(art)).not.toBeNull();
+  await page.waitForTimeout(250);
+  expect(await foldValue(art)).toBe(pose);
+  for (const name of ["Crane", "Rose"]) {
+    const option = page.getByRole("button", { name, exact: true });
+    await activate(option, hasTouch);
+    await expect(option).toHaveAttribute("aria-pressed", "true");
+    await expect(art).toHaveAttribute("data-model", name.toLowerCase());
+    expect(await foldValue(art)).toBe(pose);
+  }
+  await activate(play, hasTouch);
+  await expect.poll(() => foldValue(art)).not.toBe(pose);
+  await activate(
+    page.getByRole("link", { name: "Origami", exact: true }),
+    hasTouch,
+  );
+  await expect(page).toHaveURL(/\/#component\/origami$/);
+  await activate(
+    page.getByRole("link", { name: "Preview the full-screen loader" }),
+    hasTouch,
+  );
+  await expect(loader).toBeVisible();
+});
+
+test("reduced motion shows a finished still and fits a small screen in either orientation", async ({
+  page,
+  hasTouch,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.addInitScript(() => localStorage.setItem("domino-theme", "dark"));
+  await page.goto(loadingPath);
+  const loader = page.getByRole("status", { name: "Loading" });
+  const art = loader.locator("canvas");
+  const options = page.getByRole("group", { name: "Loading animation" });
+  await expect(loader).toHaveAttribute("data-still", "true");
+  await expect(page.getByText("Reduced motion", { exact: true })).toBeVisible();
+  await expect(art).toHaveAttribute("data-progress", "1");
+  await activate(options.getByRole("button", { name: "Rose" }), hasTouch);
+  await expect(art).toHaveAttribute("data-model", "rose");
+  await expect.poll(() => drawing(art)).not.toBeNull();
+  for (const [width, height] of [
+    [320, 568],
+    [844, 390],
+  ]) {
+    await page.setViewportSize({ width, height });
+    await expect(art).toBeInViewport({ ratio: 0.99 });
+    await expect(options).toBeInViewport({ ratio: 0.99 });
+    await expect(art).toHaveAttribute("data-progress", "1");
+    await expect
+      .poll(() =>
+        page.evaluate(
+          () =>
+            document.documentElement.scrollWidth <= innerWidth &&
+            document.documentElement.scrollHeight <= innerHeight,
+        ),
+      )
+      .toBe(true);
+  }
 });

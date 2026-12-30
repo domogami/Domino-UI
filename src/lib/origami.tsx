@@ -17,7 +17,7 @@ const models = { crane, rose, leaf };
 export type OrigamiModel = keyof typeof models;
 export interface OrigamiProps {
   model: OrigamiModel;
-  /** Sketch is the default for the crane. The rose and leaf use ink. */
+  /** Sketch is the default for the crane and rose. The leaf uses ink. */
   finish?: Finish;
   /** 0 is a flat sheet, 1 the finished fold. */
   progress?: number;
@@ -40,18 +40,23 @@ export function drawOrigami(
   ctx: CanvasRenderingContext2D,
   {
     model,
-    finish = model === "crane" ? "sketch" : "ink",
+    finish = model === "leaf" ? "ink" : "sketch",
     progress = 1,
     turn = 0,
   }: Pick<OrigamiProps, "model" | "progress" | "turn" | "finish">,
 ) {
   const fold = Number.isFinite(progress) ? clamp(progress) : 1;
-  draw(ctx, models[model](fold), Number.isFinite(turn) ? turn : 0, finish);
+  draw(
+    ctx,
+    models[model](fold, finish === "sketch"),
+    Number.isFinite(turn) ? turn : 0,
+    finish,
+  );
 }
 
 export function Origami({
   model,
-  finish = model === "crane" ? "sketch" : "ink",
+  finish = model === "leaf" ? "ink" : "sketch",
   progress = 1,
   turn,
   onTurn,

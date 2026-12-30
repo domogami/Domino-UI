@@ -11,9 +11,38 @@ The [crane close-up](https://ui.dominicklee.net/?origami=crane#component/origami
 <Origami model="crane" finish="ink" size={72} />
 ```
 
-The crane defaults to sketch. The rose and leaf default to ink. All three finishes work with `drawOrigami`.
+The crane and rose default to sketch. The leaf defaults to ink. All three finishes work with `drawOrigami`.
 
 The sheet collapses immediately along its existing creases. Both sides fold together, the neck and tail rise once, and the wings open as the beak turns down. Playback takes 2.4 seconds in the notebook. Dragging the slider or scrolling retraces that same motion. For the full sequence by hand, see the [traditional crane diagram](https://911memorial.org/sites/default/files/inline-files/origami-crane_0.pdf).
+
+## Sketch rose
+
+The [rose close-up](https://ui.dominicklee.net/?origami=rose#component/origami) opens on the finished bloom. Pull the slider back to see the cream edges tuck into the raspberry spiral. The two teal leaves fold under the petals. Drag to turn the drawing or switch on **Fold on scroll**.
+
+```tsx
+<Origami model="rose" finish="sketch" size={320} interactive />
+```
+
+## While a page loads
+
+The [full-screen preview](https://ui.dominicklee.net/?origami=loading#component/origami) lets you pause or choose a single model. Use the same drawing as a loading fallback in your app. The controls belong to the preview.
+
+```tsx
+import { OrigamiLoader } from "@domlee/ui";
+import "@domlee/ui/styles.css";
+
+export function LoadingPage() {
+  return <OrigamiLoader fullPage />;
+}
+
+export function Upload({ fraction }: { fraction: number }) {
+  return <OrigamiLoader model="rose" label="Uploading" progress={fraction} />;
+}
+```
+
+Mount the loader while data is pending and remove it as soon as the content is ready. By default it folds a crane, flattens it back to a square, then folds a rose. Pass `model="rose"` or `model="crane"` to repeat one piece. Omit `fullPage` for an inline drawing sized with `size`.
+
+When the app knows the fraction complete, pass `progress` between 0 and 1. A single fold follows that value, using the crane by default, and the label reports the percentage. Without a value the loader announces a simple loading status. Use `paused` to freeze the loop. Reduced motion or `quiet` shows the finished drawing and keeps any percentage up to date.
 
 ## In the margin
 
@@ -96,7 +125,7 @@ Use a document-scrolling section with a sticky first child. The hook reads its t
 
 The crane starts with a square two units wide. Each petal fold keeps the edge midpoint one unit from both free corners. The narrower folds bisect the angles at the two lower points. The renderer combines stacked layers, then uses articulated surfaces for the reverse folds and the opening of the back. These last steps approximate the flex of the paper and can allow layers to intersect. For a physical model, use the linked diagram.
 
-The rose gathers four nested square pleats into a spiral before the edges turn outward. Its petals can stretch as they open.
+The rose gathers four nested square pleats into a spiral before the edges turn outward. Its petals can stretch as they open. The two leaves in Sketch are separate folded shapes attached below the bloom.
 
 A small software renderer projects the moving triangles onto a square canvas, tests depth per pixel, shades the faces, then inks visible edges and pencil marks. It keeps the grain stable and spends extra resolution on settled poses. It runs only on changes. For your own square canvas, use `drawOrigami(context, { model: "rose", progress: 0.85, turn: 20 })`. For a page without JavaScript, use a saved PNG.
 

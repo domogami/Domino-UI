@@ -19,6 +19,7 @@ import type { DrawingSpeed } from "./lib/brand";
 import { DominoMark, Icon } from "./Icons";
 import { entries, groups, findEntry, type Entry } from "./catalog/entries";
 import { Demo } from "./catalog/Demo";
+import { OrigamiLoadingPage } from "./catalog/OrigamiLoadingPage";
 import { NavTrail } from "./lib/nav-trail";
 import { HapticsPage } from "./catalog/HapticsPage";
 import { SharedSystemPage } from "./catalog/SharedSystem";
@@ -144,6 +145,16 @@ function SiteTouchFeedback() {
 
 export default function App() {
   const route = useRoute();
+  if (
+    route === "component/origami" &&
+    new URLSearchParams(location.search).get("origami") === "loading"
+  ) {
+    return <OrigamiLoadingPage />;
+  }
+  return <Notebook route={route} />;
+}
+
+function Notebook({ route }: { route: string }) {
   const { theme } = useTheme();
   const navigation = useRef<HTMLDivElement>(null);
   const sidebarNav = useRef<HTMLElement>(null);

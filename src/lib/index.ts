@@ -30,3 +30,4 @@ export * from "./nav-trail";
 export * from "./native-tap-policy";
 
 export * from "./origami";
+export * from "./origami-loader";

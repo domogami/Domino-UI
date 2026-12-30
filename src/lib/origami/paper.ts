@@ -3,7 +3,7 @@
 export type Point = [number, number, number];
 export type Finish = "paper" | "ink" | "sketch";
 export type Stock = "blush" | "teal" | "sage";
-type Wash = number | "ochre" | "floral";
+type Wash = number | "ochre" | "floral" | "leaf" | "mint";
 export type Face = { a: Point; b: Point; c: Point; tone: number; wash?: Wash };
 export type Stroke = {
   a: Point;

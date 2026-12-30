@@ -5,15 +5,16 @@ const tau = 2 * Math.PI;
 
 // Six samples per side. Successive square pleats share their valleys. The
 // shorter inner pleats curl first, then the outer lips turn back on themselves.
-export function rose(t: number) {
+export function rose(t: number, sketch = false) {
   const twist = ease(t, 0, 0.76);
   const paper = new Paper(
     "blush",
-    mix(-0.08, 0.88, twist),
-    mix(1.25, 0.81, twist),
-    mix(0.32, 0.425, ease(t, 0.27, 0.8)),
+    mix(sketch ? Math.PI / 4 + 0.06 : -0.08, 0.88, twist),
+    mix(sketch ? 1.31 : 1.25, 0.81, twist),
+    mix(sketch ? 0.328 : 0.32, sketch ? 0.377 : 0.425, ease(t, 0.27, 0.8)),
     0.04 * twist,
   );
+  paper.washStrength = ease(t, 0.05, 0.58);
   const start: Point = [0, 0.12 * twist, 0];
   let valley: Point[] = Array(steps).fill(start);
   const open = [1.0, 0.95, 0.96, 1.0];
@@ -77,15 +78,21 @@ export function rose(t: number) {
     for (let i = 0; i < steps; i++) {
       const j = (i + 1) % steps;
       const tone = (layer === 0 ? -0.23 : (layer - 1.5) * 0.055) * gather;
-      const pleat = (a: Point[], b: Point[], shade: number) => {
-        paper.face(a[i], a[j], b[i], tone + shade * gather);
-        paper.face(b[i], a[j], b[j], tone + shade * gather);
+      // Leave an uncolored strip along the turned lip. A deeper pencil
+      // wash in the valley separates the overlapping petals.
+      const blush =
+        [0.86, 0.65, 0.53, 0.36][layer] +
+        0.1 * Math.sin(((i + layer) * Math.PI) / 3);
+      const pleat = (a: Point[], b: Point[], shade: number, wash: number) => {
+        paper.face(a[i], a[j], b[i], tone + shade * gather, wash);
+        paper.face(b[i], a[j], b[j], tone + shade * gather, wash);
       };
-      pleat(valley, rim, -0.025);
-      pleat(rim, lip, layer ? 0.08 : 0.33);
-      pleat(lip, bottom, -0.14);
-      paper.line(rim[i], rim[j], 0.85, 0.1 + 0.66 * gather);
-      paper.line(lip[i], lip[j], 0.82, 0.04 + 0.64 * gather);
+      pleat(valley, rim, -0.025, blush);
+      const seam = sketch && layer === 0 && j === 0;
+      pleat(rim, lip, layer ? 0.08 : 0.33, seam ? 0.82 : layer ? 0.08 : 0.22);
+      pleat(lip, bottom, -0.14, blush + 0.29);
+      paper.line(rim[i], rim[j], 0.85, seam ? 0.12 : 0.1 + 0.66 * gather);
+      paper.line(lip[i], lip[j], 0.82, seam ? 0.04 : 0.04 + 0.64 * gather);
       paper.line(
         bottom[i],
         bottom[j],
@@ -100,5 +107,57 @@ export function rose(t: number) {
     }
     valley = bottom;
   }
+  if (sketch) {
+    sepal(paper, 0.88 + 0.7, ease(t, 0.53, 0.96), -0.36);
+    sepal(paper, 0.88 + 2.92, ease(t, 0.57, 1), -0.34);
+    // Three little pencil strokes above the last unfurling petal.
+    for (const [dx, dy] of [
+      [-0.02, 0.12],
+      [0.065, 0.16],
+      [0.145, 0.06],
+    ]) {
+      paper.strokes.push({
+        a: [1.02 + dx * 0.42, 0.36 + dy * 0.42, -0.07],
+        b: [1.02 + dx, 0.36 + dy, -0.07],
+        weight: 1,
+        opacity: ease(t, 0.83, 1),
+        sketchInk: [195, 68, 86],
+      });
+    }
+  }
   return paper;
+}
+
+// Two folded leaves open from below the flower. Their shared midribs and
+// crease marks turn in model space so the petals can hide them.
+function sepal(paper: Paper, angle: number, open: number, height: number) {
+  if (!open) return;
+  const x = Math.cos(angle),
+    z = Math.sin(angle);
+  function point(r: number, w: number, y: number): Point {
+    const reach = 0.25 + (r - 0.25) * open;
+    return [
+      x * reach - z * w * open,
+      -0.37 + (y + 0.37) * open,
+      z * reach + x * w * open,
+    ];
+  }
+  const base = point(0.25, 0, -0.38);
+  const tip = point(1.225, 0, height);
+  const ridge = point(0.82, 0, height * 0.3 - 0.26);
+  paper.line(base, ridge);
+  paper.line(ridge, tip);
+  for (const side of [-1, 1]) {
+    const crease = point(0.74, side * 0.28, height * 0.56 - 0.235);
+    const edge = point(0.98, side * 0.197, height * 0.78 - 0.14);
+    const wash = side === 1 ? "mint" : "leaf";
+    paper.face(base, ridge, crease, 0, wash);
+    paper.face(crease, ridge, edge, 0, wash);
+    paper.face(edge, ridge, tip, 0, wash);
+    paper.line(base, crease);
+    paper.line(crease, edge);
+    paper.line(edge, tip);
+    paper.line(edge, ridge, 0.6, 0.46);
+    paper.hatch(crease, edge, ridge, 8, 0.67);
+  }
 }

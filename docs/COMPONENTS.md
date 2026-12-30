@@ -14,7 +14,7 @@ This inventory defines the scope of Domino UI and the states its visual website 
 | `src/lib/waveform.tsx`          | Decorative playback ink or caller-supplied amplitudes; no audio loading or analysis       |
 | `src/lib/journal-art.tsx`       | Original three-face ribbon and notched/pointed bookmark drawings                         |
 | `src/lib/patterns.tsx`          | Annotations and flower progress; compatibility re-exports for Timeline and PolaroidStack |
-| [`src/lib/origami.tsx`](ORIGAMI.md) | Foldable paper rose, crane and leaf, margin sprig, playback and scroll controls |
+| [`src/lib/origami.tsx`](ORIGAMI.md) | Foldable paper rose, crane and leaf, margin sprig, loading screen, playback and scroll controls |
 | `src/lib/timeline.tsx`          | Semantic ordered milestones, viewport ink drawing, quiet/reduced motion, and replay      |
 | `src/lib/paper.tsx`             | Native Paper surface, lined prose rhythm, measured safe rules, and unruled fallback      |
 | `src/lib/popover.tsx`           | Anchored nonmodal dialog, native top layer, viewport positioning, focus/dismissal        |

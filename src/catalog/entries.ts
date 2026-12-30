@@ -1366,7 +1366,11 @@ entries.push(
     summary:
       "Turn a paper rose and crane in 3D. Trace the folds with a slider or scroll from a flat sheet to the finished piece.",
     code: `import { useRef } from "react";
-import { Origami, OrigamiSprig, useOrigamiScroll } from "@domlee/ui";
+import { Origami, OrigamiLoader, OrigamiSprig, useOrigamiScroll } from "@domlee/ui";
+
+export function LoadingPage() {
+  return <OrigamiLoader fullPage />;
+}
 
 export function FoldAlong() {
   const track = useRef<HTMLDivElement>(null);
@@ -1391,7 +1395,7 @@ export function Margin() {
 }`,
     props: [
       ["model", "rose | crane | leaf", "required"],
-      ["finish", "sketch | paper | ink", "sketch for crane, ink for rose and leaf"],
+      ["finish", "sketch | paper | ink", "sketch for crane and rose, ink for leaf"],
       ["progress", "number · 0 sheet to 1 folded", "1"],
       ["turn", "number · degrees", "0"],
       ["interactive", "boolean · tap, drag or arrow keys", "false"],
@@ -1401,9 +1405,9 @@ export function Margin() {
       ["className", "string", "—"],
     ],
     guidance:
-      "Try a tiny bloom on a note, a leaf beside a date, or a crane above a chapter break. Reserve interactive folds for a larger surface. Enlarge the crane to see both sides of the sheet collapse together. Sketch adds loose pen lines, teal pencil and a tiny flower print. Paper softens the teal and catches light along the creases. Ink adds drawn outlines and pencil shading. The final opening of the body is approximate.",
+      "Try a tiny bloom on a note, a leaf beside a date, or a crane above a chapter break. Reserve interactive folds for a larger surface. Enlarge the crane to see both sides of the sheet collapse together. Sketch gives the crane a tiny flower print and the rose a raspberry spiral with two teal leaves. Paper catches light along the creases. Ink adds drawn outlines and pencil shading. The final opening of the body is approximate.",
     usage:
-      "Supply a progress value from a slider, useOrigamiFold() or useOrigamiScroll(). The scroll hook measures a sticky first child inside a taller section and returns the folded pose for reduced motion. Pass { quiet: true } to honor an app setting. Import @domlee/ui/styles.css once.",
+      "Mount OrigamiLoader while content loads. It alternates between a crane and a rose, or follows real progress from 0 to 1. For an interactive fold, supply a progress value from a slider, useOrigamiFold() or useOrigamiScroll(). The scroll hook measures a sticky first child inside a taller section and returns the folded pose for reduced motion. Pass { quiet: true } to honor an app setting. Import @domlee/ui/styles.css once.",
     origin: "Original",
   },
   {

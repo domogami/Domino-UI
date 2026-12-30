@@ -34,6 +34,8 @@ function pigment(row: number, noise: number) {
 }
 
 const teal: Point = [5, 124, 124];
+const raspberry: Point = [194, 48, 79];
+const weights = { ochre: 0.93, floral: 0.69, leaf: 0.8, mint: 0.29 };
 const ochre: Point = [234, 142, 67];
 
 // Prepare one triangle's pigment and pencil direction. Ease the printed
@@ -48,9 +50,15 @@ export function sketchWash(
   const { wash } = face;
   const floral = wash === "floral";
   const strength = paper.washStrength;
-  const pencilWeight = wash === "ochre" ? 0.93 : floral ? 0.69 : (wash ?? base);
+  const pencilWeight =
+    typeof wash === "string" ? weights[wash] : (wash ?? base);
   const weight = mix(base, pencilWeight, strength);
-  const dye = paper.stock === "teal" ? teal : mid;
+  const dye =
+    paper.stock === "teal" || wash === "leaf" || wash === "mint"
+      ? teal
+      : paper.stock === "blush"
+        ? raspberry
+        : mid;
   const stripe = pencil(face.a);
   const stripeU = pencil(face.b) - stripe,
     stripeV = pencil(face.c) - stripe;
