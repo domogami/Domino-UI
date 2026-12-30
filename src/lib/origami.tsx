@@ -17,6 +17,8 @@ const models = { crane, rose, leaf };
 export type OrigamiModel = keyof typeof models;
 export interface OrigamiProps {
   model: OrigamiModel;
+  /** Uninked paper or pencil outlines. Defaults to paper for the crane. */
+  finish?: "paper" | "ink";
   /** 0 is a flat sheet, 1 the finished fold. */
   progress?: number;
   /** Viewing angle in degrees. With onTurn, controls the angle. */
@@ -38,16 +40,18 @@ export function drawOrigami(
   ctx: CanvasRenderingContext2D,
   {
     model,
+    finish = model === "crane" ? "paper" : "ink",
     progress = 1,
     turn = 0,
-  }: Pick<OrigamiProps, "model" | "progress" | "turn">,
+  }: Pick<OrigamiProps, "model" | "progress" | "turn" | "finish">,
 ) {
   const fold = Number.isFinite(progress) ? clamp(progress) : 1;
-  draw(ctx, models[model](fold), Number.isFinite(turn) ? turn : 0);
+  draw(ctx, models[model](fold), Number.isFinite(turn) ? turn : 0, finish);
 }
 
 export function Origami({
   model,
+  finish = model === "crane" ? "paper" : "ink",
   progress = 1,
   turn,
   onTurn,
@@ -95,7 +99,7 @@ export function Origami({
     const paint = (resolution: number) => {
       if (canvas.width !== resolution || canvas.height !== resolution)
         canvas.width = canvas.height = resolution;
-      drawOrigami(ctx, { model, progress: fold, turn: rotation });
+      drawOrigami(ctx, { model, progress: fold, turn: rotation, finish });
     };
     // Bound the work per frame on high-DPI phones. Resolve fine pencil
     // strokes at double resolution once a drag or scroll has settled.
@@ -106,7 +110,7 @@ export function Origami({
       const id = window.setTimeout(() => paint(full), 120);
       return () => window.clearTimeout(id);
     }
-  }, [model, fold, rotation, width]);
+  }, [model, finish, fold, rotation, width]);
 
   return (
     <canvas
@@ -114,6 +118,7 @@ export function Origami({
       className={`dm-origami ${className}`.trim()}
       style={{ width: size }}
       data-model={model}
+      data-finish={finish}
       data-progress={fold}
       data-native-tap="none"
       aria-label={label ?? (interactive ? `Turn paper ${model}` : undefined)}

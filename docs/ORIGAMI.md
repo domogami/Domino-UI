@@ -2,6 +2,19 @@
 
 Open `#component/origami` in the component notebook. Each model starts folded. **Unfold** reveals its crease pattern. **Fold** reverses the motion, including partway through playback. Drag sideways to turn either piece, tap its left or right half, or use the arrow keys. The download beside each caption saves that exact pose as a transparent 1024 × 1024 PNG without the notebook background or CSS shadow.
 
+## Paper crane
+
+The [crane close-up](https://ui.dominicklee.net/?origami=crane#component/origami) names the folds as you scrub. **Paper** uses muted teal, soft shading and light along the creases. **Ink** uses the same geometry with outlined edges and pencil hatching. Switching finishes keeps the current pose and changes the PNG too.
+
+```tsx
+<Origami model="crane" finish="paper" size={360} interactive />
+<Origami model="crane" finish="ink" size={72} />
+```
+
+The crane defaults to paper. The rose and leaf default to ink. Both finishes work with `drawOrigami`.
+
+The motion follows the [traditional crane diagram](https://911memorial.org/sites/default/files/inline-files/origami-crane_0.pdf). Stop at 30% for the square base or 59% for the bird base. The split points narrow on both sides before the inside reverse folds lift the neck and tail. A smaller reverse fold makes the beak. The wings open last.
+
 ## In the margin
 
 ```tsx
@@ -81,7 +94,9 @@ Use a document-scrolling section with a sticky first child. The hook reads its t
 
 ## The drawing
 
-The crane turns its wings about the body and bends the beak relative to the neck. The rose gathers four nested square pleats into a spiral before the edges turn outward. Each model shares vertices between neighboring facets. This is an illustrated fold sequence. Some faces stretch or pass through one another, so the visible creases are unsuitable as physical folding instructions.
+The crane starts with a square two units wide. Each petal fold keeps the edge midpoint one unit from both free corners. The narrower folds bisect the angles at the two lower points. The renderer combines stacked layers, then uses articulated surfaces for the reverse folds and the opening of the back. These last steps approximate the flex of the paper and can allow layers to intersect. For a physical model, use the linked diagram.
+
+The rose gathers four nested square pleats into a spiral before the edges turn outward. Its petals can stretch as they open.
 
 A small software renderer projects the moving triangles onto a square canvas, tests depth per pixel, shades the faces, then inks visible edges and pencil marks. It keeps the grain stable and spends extra resolution on settled poses. It runs only on changes. For your own square canvas, use `drawOrigami(context, { model: "rose", progress: 0.85, turn: 20 })`. For a page without JavaScript, use a saved PNG.
 

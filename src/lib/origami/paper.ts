@@ -3,7 +3,13 @@
 export type Point = [number, number, number];
 export type Stock = "blush" | "teal" | "sage";
 export type Face = { a: Point; b: Point; c: Point; tone: number };
-export type Stroke = { a: Point; b: Point; weight: number; opacity: number };
+export type Stroke = {
+  a: Point;
+  b: Point;
+  weight: number;
+  opacity: number;
+  pencil?: boolean;
+};
 
 export const clamp = (x: number) => Math.max(0, Math.min(1, x));
 export const mix = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -25,6 +31,7 @@ export class Paper {
     readonly tilt: number,
     readonly scale: number,
     readonly lift: number,
+    readonly zoom = 1,
   ) {}
 
   face(a: Point, b: Point, c: Point, tone = 0) {
@@ -41,7 +48,13 @@ export class Paper {
       const t = i / (count + 1);
       const from = between(a, b, t);
       const length = (0.12 + 0.06 * Math.sin(i * 7.13)) * (1.35 - t);
-      this.line(from, between(from, c, length), 0.57, strength);
+      this.strokes.push({
+        a: from,
+        b: between(from, c, length),
+        weight: 0.57,
+        opacity: strength,
+        pencil: true,
+      });
     }
   }
 }

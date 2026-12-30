@@ -112,6 +112,52 @@ test("turning either model by keyboard and dragging does not move its neighbor",
   }
 });
 
+test("crane close-up keeps the pose and exports the selected finish", async ({
+  page,
+  hasTouch,
+}) => {
+  await page.setViewportSize({ width: 320, height: 780 });
+  const { demo, rose, crane, progress } = await openOrigami(page);
+  const paper = demo.getByRole("radio", { name: "Paper" });
+  const ink = demo.getByRole("radio", { name: "Ink" });
+  const enlarge = demo.getByRole("button", { name: "Enlarge crane" });
+  const save = async () => {
+    const download = page.waitForEvent("download");
+    await demo
+      .getByRole("button", { name: "Save paper crane as PNG" })
+      .press("Enter");
+    return readFile(await (await download).path());
+  };
+
+  await expect(paper).toBeChecked();
+  await expect(crane).toHaveAttribute("data-finish", "paper");
+  await expect(rose).toHaveAttribute("data-finish", "ink");
+  await progress.fill("82");
+  await rose.press("ArrowRight");
+  await crane.press("ArrowLeft");
+  const width = (await crane.boundingBox())!.width;
+  if (hasTouch) await enlarge.tap();
+  else await enlarge.click();
+  await expect(rose).toBeHidden();
+  expect((await crane.boundingBox())!.width).toBeGreaterThan(width * 1.8);
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(321);
+  const natural = await save();
+  await ink.check();
+  await expect(crane).toHaveAttribute("data-finish", "ink");
+  await expect(crane).toHaveAttribute("aria-valuenow", "350");
+  await expect(progress).toHaveValue("82");
+  const illustrated = await save();
+  expect(illustrated.equals(natural)).toBe(false);
+  await demo.getByRole("button", { name: "Show both" }).press("Enter");
+  await expect(rose).toBeVisible();
+  await expect(rose).toHaveAttribute("aria-valuenow", "10");
+  await expect(crane).toHaveAttribute("aria-valuenow", "350");
+  await expect(ink).toBeChecked();
+  await expect(progress).toHaveValue("82");
+});
+
 test("playback passes through intermediate folds and stops at both ends", async ({
   page,
   hasTouch,
@@ -290,4 +336,42 @@ test("a manual fold interrupts playback and quiet motion releases a pinned sheet
   await expect(toggle).not.toBeChecked();
   await expect(progress).toHaveValue("38");
   await expect(demo.locator(".origami-stage")).toHaveCSS("position", "static");
+});
+
+test("the crane link opens a paper close-up with reversible folding stages", async ({
+  page,
+}) => {
+  await page.goto("/?origami=crane#component/origami");
+  const demo = page.locator(".origami-demo");
+  const crane = demo.getByRole("slider", { name: "Turn paper crane" });
+  await expect(crane).toHaveAttribute("data-finish", "paper");
+  await expect(demo.getByRole("button", { name: "Show both" })).toBeVisible();
+  await expect(crane).toBeInViewport({ ratio: 0.95 });
+  const slider = demo.getByRole("slider", { name: "Fold progress" });
+  for (const [step, label] of [
+    [100, "Paper crane"],
+    [95, "Spread the wings"],
+    [85, "Reverse the beak"],
+    [59, "Bird base"],
+    [31, "Square base"],
+    [0, "Square sheet"],
+    [59, "Bird base"],
+  ] as const) {
+    await slider.fill(String(step));
+    await expect(demo.locator("figure:visible figcaption")).toHaveText(label);
+    await expect.poll(() => drawing(crane)).not.toBeNull();
+  }
+  await demo.getByRole("switch", { name: "Fold on scroll" }).press("Space");
+  await expect(slider).toHaveValue("0");
+  await demo.locator(".origami-track").evaluate((track) => {
+    const stage = track.firstElementChild!;
+    window.scrollBy({
+      top:
+        track.getBoundingClientRect().height -
+        stage.getBoundingClientRect().height,
+      behavior: "instant",
+    });
+  });
+  await expect(slider).toHaveValue("100");
+  await expect(crane).toBeInViewport({ ratio: 0.95 });
 });

@@ -19,6 +19,12 @@ const inks: Record<Stock, [Point, Point, Point]> = {
   ],
 };
 
+const washi: [Point, Point, Point] = [
+  [23, 47, 58],
+  [72, 125, 135],
+  [229, 247, 228],
+];
+
 // Both models can reuse the same scratch space between synchronous draws.
 // Retain just the small working buffers, never large stills or export images.
 let scratch: { image: ImageData; depth: Float32Array } | undefined;
@@ -42,10 +48,11 @@ export function draw(
   ctx: CanvasRenderingContext2D,
   paper: Paper,
   degrees: number,
+  finish: "paper" | "ink" = "ink",
 ) {
   const size = ctx.canvas.width;
   if (!size) return;
-  const scale = paper.scale * size;
+  let scale = paper.scale * size;
   const angle = paper.turn + (degrees * Math.PI) / 180;
   const cs = Math.cos(angle),
     sn = Math.sin(angle);
@@ -59,11 +66,33 @@ export function draw(
       scale * (y * st + depth * ct),
     ];
   };
+  // The open wings foreshorten in three-quarter view. Bring the camera
+  // closer only as far as the projected wingtips and beak allow.
+  if (paper.zoom > 1) {
+    let radius = 0;
+    for (const { a, b, c } of paper.faces) {
+      for (const point of [a, b, c]) {
+        const [x, y] = project(point);
+        radius = Math.max(
+          radius,
+          Math.abs(x - size / 2),
+          Math.abs(y - size / 2),
+        );
+      }
+    }
+    scale *= Math.min(paper.zoom, (0.47 * size) / radius);
+  }
   const { image, depth } = buffers(ctx, size);
   const pixels = image.data;
   depth.fill(-Infinity);
-  const [dark, mid, light] = inks[paper.stock];
+  const natural = finish === "paper";
+  const [dark, mid, light] =
+    natural && paper.stock === "teal" ? washi : inks[paper.stock];
 
+  // Less reflected light reaches the inner layers. Interpolate at shared
+  // corners so the gradient stays attached to the sheet during rotation.
+  const bounce = (p: Point) =>
+    natural ? Math.min(1, Math.hypot(...p)) * 0.38 - 0.25 : 0;
   for (const face of paper.faces) {
     const [x, y, z] = project(face.a);
     const [x1, y1, z1] = project(face.b);
@@ -88,6 +117,9 @@ export function draw(
     const red = mix(a[0], b[0], tone),
       green = mix(a[1], b[1], tone),
       blue = mix(a[2], b[2], tone);
+    const ambient = bounce(face.a);
+    const du = bounce(face.b) - ambient,
+      dv = bounce(face.c) - ambient;
     const xMin = Math.max(0, Math.ceil(Math.min(x, x1, x2)));
     const xMax = Math.min(size - 1, Math.floor(Math.max(x, x1, x2)));
     const yMin = Math.max(0, Math.ceil(Math.min(y, y1, y2)));
@@ -100,11 +132,13 @@ export function draw(
         if (u < -1e-8 || v < -1e-8 || u + v > 1 + 1e-8) continue;
         const d = z + u * az + v * bz;
         const i = row * size + col;
-        if (d < depth[i]) continue;
+        // Compare at buffer precision so coincident layers have a stable order.
+        if (Math.fround(d) < depth[i]) continue;
         depth[i] = d;
-        pixels[4 * i] = red;
-        pixels[4 * i + 1] = green;
-        pixels[4 * i + 2] = blue;
+        const light = 1 + ambient + u * du + v * dv;
+        pixels[4 * i] = red * light;
+        pixels[4 * i + 1] = green * light;
+        pixels[4 * i + 2] = blue * light;
         pixels[4 * i + 3] = 255;
       }
     }
@@ -127,7 +161,7 @@ export function draw(
       if (depth[i - step * size] > d + step * 1.75) occlusion++;
       if (i % size >= step && depth[i - step] > d + step * 1.75) occlusion++;
     }
-    const tooth = seed * 6e-9;
+    const tooth = seed * (natural ? 3e-9 : 6e-9);
     for (let j = i * 4; j < i * 4 + 3; j++) {
       pixels[j] = pixels[j] * (1 - occlusion * 0.04) + tooth;
     }
@@ -137,17 +171,17 @@ export function draw(
   // stroke as well, so hidden folds never show through the front of a petal.
   const pen = Math.max(1.1, size / 310);
   for (const stroke of paper.strokes) {
-    if (stroke.opacity <= 0) continue;
+    if ((natural && stroke.pencil) || stroke.opacity <= 0) continue;
     const [x, y, z] = project(stroke.a);
     const [x1, y1, z1] = project(stroke.b);
     const dx = x1 - x,
       dy = y1 - y;
     const length = Math.hypot(dx, dy);
     if (length < 0.5) continue;
-    const radius = pen * stroke.weight * 0.6;
+    const radius = pen * stroke.weight * (natural ? 0.41 : 0.6);
     for (let k = 0; k < length; k++) {
       const t = k / length;
-      const wobble = radius * Math.sin(t * 9) * 0.36;
+      const wobble = natural ? 0 : radius * Math.sin(t * 9) * 0.36;
       const cx = x + dx * t - (wobble * dy) / length;
       const cy = y + dy * t + (wobble * dx) / length;
       const d = mix(z, z1, t);
@@ -161,6 +195,14 @@ export function draw(
           if (distance >= (radius + 0.6) ** 2) continue;
           const coverage = clamp(radius + 0.6 - Math.sqrt(distance));
           const alpha = coverage * stroke.opacity * 0.65;
+          if (natural) {
+            // A hairline of light on the raised edge and shade below it.
+            if (depth[i] === -Infinity) continue;
+            const back = (col - cx) * dy - (row - cy) * dx;
+            const lift = back * (dy - dx) > 0 ? -0.33 : 0.34;
+            for (let j = 0; j < 3; j++) pixels[4 * i + j] += 170 * lift * alpha;
+            continue;
+          }
           for (let j = 0; j < 3; j++) {
             pixels[4 * i + j] = mix(pixels[4 * i + j], dark[j] * 0.65, alpha);
           }
