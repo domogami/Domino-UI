@@ -86,20 +86,24 @@ export function OrigamiDemo() {
   });
   const enlarged = view !== "both";
   const scrolling = scroll && !quiet;
-  const scrub = useOrigamiScroll(track, { enabled: scrolling });
-  const progress = scrolling ? scrub : manual;
+  const alignment = scrolling ? "track" : enlarged ? "stage" : null;
 
   useEffect(() => {
-    if (!enlarged || scrolling) return;
-    // Let the notebook reset its route before framing a linked close-up.
-    const frame = requestAnimationFrame(() =>
-      track.current?.firstElementChild?.scrollIntoView({
-        block: "start",
-        behavior: "instant",
-      }),
-    );
+    if (!alignment) return;
+    // Wait for the notebook's route reset or the last focus scroll, then
+    // align the paper before useOrigamiScroll measures the first fold.
+    const frame = requestAnimationFrame(() => {
+      const target =
+        alignment === "track"
+          ? track.current
+          : track.current?.firstElementChild;
+      target?.scrollIntoView({ block: "start", behavior: "instant" });
+    });
     return () => cancelAnimationFrame(frame);
-  }, [enlarged, scrolling]);
+  }, [alignment]);
+
+  const scrub = useOrigamiScroll(track, { enabled: scrolling });
+  const progress = scrolling ? scrub : manual;
 
   useEffect(() => {
     if (quiet) setScroll(false);
@@ -189,10 +193,12 @@ export function OrigamiDemo() {
               onChange={(event) => {
                 seek(progress);
                 setScroll(event.target.checked);
-                track.current?.scrollIntoView({
-                  block: "start",
-                  behavior: "instant",
-                });
+                if (!event.target.checked && !enlarged) {
+                  track.current?.scrollIntoView({
+                    block: "start",
+                    behavior: "instant",
+                  });
+                }
               }}
             />
           </div>
